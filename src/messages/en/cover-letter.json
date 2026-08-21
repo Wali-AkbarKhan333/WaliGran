@@ -1,0 +1,60 @@
+{
+  "CoverLetterBuilder": {
+    "form": {
+      "title": "Build a targeted cover letter",
+      "description": "Provide accurate details about your background, achievements, motivation, and target job. The generated letter should be reviewed and customized before submission.",
+      "applicantName": "Your full name",
+      "applicantNamePlaceholder": "Enter your full name",
+      "targetRole": "Target role",
+      "targetRolePlaceholder": "For example: Software Engineer",
+      "companyName": "Company name",
+      "companyNamePlaceholder": "Enter the employer or organization name",
+      "experienceLevel": "Experience level",
+      "tone": "Writing tone",
+      "professionalSummary": "Professional background",
+      "professionalSummaryPlaceholder": "Summarize your education, experience, specialization, and professional direction.",
+      "keySkills": "Relevant skills",
+      "keySkillsPlaceholder": "List the skills most relevant to the target role.",
+      "achievements": "Strongest achievements",
+      "achievementsPlaceholder": "Describe projects, results, responsibilities, measurable achievements, or practical evidence.",
+      "motivation": "Why you want this opportunity",
+      "motivationPlaceholder": "Explain why the role, company, industry, or work is relevant to your goals.",
+      "jobDescription": "Target job description",
+      "jobDescriptionPlaceholder": "Optional: paste the job description to improve terminology alignment."
+    },
+    "experience": {
+      "student": "Student",
+      "graduate": "Graduate",
+      "junior": "Junior professional",
+      "midLevel": "Mid-level professional",
+      "senior": "Senior professional"
+    },
+    "tones": {
+      "professional": "Professional",
+      "confident": "Confident",
+      "concise": "Concise",
+      "enthusiastic": "Enthusiastic"
+    },
+    "actions": {
+      "generate": "Generate cover letter",
+      "generating": "Generating letter",
+      "copy": "Copy letter",
+      "copied": "Copied",
+      "restart": "Create another letter"
+    },
+    "validation": {
+      "required": "Complete all required fields before generating the letter.",
+      "minimumDetail": "Provide at least 20 characters in each background, skills, achievement, and motivation field.",
+      "requestError": "The cover letter could not be generated. Review your information and try again."
+    },
+    "result": {
+      "title": "Your generated cover letter",
+      "wordCount": "Word count",
+      "generatedLetter": "Cover letter",
+      "matchedKeywords": "Included job keywords",
+      "missingKeywords": "Potentially missing job keywords",
+      "recommendations": "Review before submitting",
+      "noKeywords": "No job-description keywords were identified."
+    }
+  }
+}

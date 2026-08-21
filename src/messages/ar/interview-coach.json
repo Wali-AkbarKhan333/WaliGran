@@ -1,0 +1,83 @@
+{
+  "InterviewCoach": {
+    "setup": {
+      "title": "إعداد تدريب المقابلة",
+      "description": "اختر الوظيفة المستهدفة ومجالات المقابلة وعدد الأسئلة. سينشئ المدرب أسئلة منظمة ويقيم إجاباتك المكتوبة.",
+      "targetRole": "الوظيفة المستهدفة",
+      "targetRolePlaceholder": "مثال: مهندس برمجيات، محلل بيانات، منسق مشاريع",
+      "industry": "القطاع",
+      "industryPlaceholder": "مثال: التقنية، الرعاية الصحية، التمويل",
+      "experienceLevel": "مستوى الخبرة",
+      "focusAreas": "مجالات التركيز في المقابلة",
+      "jobDescription": "الوصف الوظيفي المستهدف",
+      "jobDescriptionPlaceholder": "اختياري: الصق الوصف الوظيفي لتوفير سياق إضافي عن الوظيفة.",
+      "backgroundSummary": "خلفيتك المهنية",
+      "backgroundSummaryPlaceholder": "لخص تعليمك وخبرتك ومشاريعك ومهاراتك واتجاهك المهني الحالي.",
+      "questionCount": "عدد الأسئلة"
+    },
+    "experience": {
+      "student": "طالب",
+      "graduate": "خريج",
+      "junior": "مهني مبتدئ",
+      "midLevel": "مهني متوسط الخبرة",
+      "senior": "مهني خبير"
+    },
+    "focus": {
+      "behavioral": "سلوكية",
+      "technical": "تقنية",
+      "situational": "موقفية",
+      "motivation": "الدافع والتوافق"
+    },
+    "session": {
+      "question": "السؤال",
+      "of": "من",
+      "purpose": "ما الذي يقيمه هذا السؤال",
+      "answerGuidance": "النقاط التي ينبغي تغطيتها",
+      "answerLabel": "إجابتك",
+      "answerPlaceholder": "اكتب إجابتك للمقابلة. استخدم موقفاً ومسؤولية وإجراء ونتيجة بصورة واضحة عند الحاجة."
+    },
+    "feedback": {
+      "title": "ملاحظات الإجابة",
+      "overallScore": "النتيجة الإجمالية",
+      "relevance": "مدى الصلة",
+      "structure": "الهيكل",
+      "evidence": "الأدلة",
+      "clarity": "الوضوح",
+      "length": "طول الإجابة",
+      "wordCount": "عدد الكلمات",
+      "strengths": "نقاط القوة الحالية",
+      "improvements": "التحسينات ذات الأولوية",
+      "recommendedStructure": "هيكل الإجابة المقترح",
+      "improvedGuidance": "كيفية تحسين الإجابة"
+    },
+    "summary": {
+      "title": "ملخص تدريب المقابلة",
+      "averageScore": "متوسط النتيجة",
+      "strongestArea": "أقوى مجال",
+      "developmentPriority": "أهم أولوية للتطوير",
+      "strengths": "نقاط قوة الجلسة",
+      "improvements": "تحسينات الجلسة",
+      "nextSteps": "الخطوات التالية المقترحة",
+      "answerReview": "مراجعة الإجابات",
+      "question": "السؤال",
+      "score": "النتيجة"
+    },
+    "actions": {
+      "start": "بدء تدريب المقابلة",
+      "starting": "جارٍ إعداد الأسئلة",
+      "submitAnswer": "تقييم الإجابة",
+      "evaluating": "جارٍ تقييم الإجابة",
+      "nextQuestion": "الانتقال إلى السؤال التالي",
+      "finishSession": "إنهاء جلسة التدريب",
+      "restart": "بدء جلسة أخرى"
+    },
+    "validation": {
+      "required": "أدخل الوظيفة المستهدفة قبل البدء.",
+      "focus": "اختر مجال تركيز واحداً على الأقل.",
+      "backgroundLength": "قدم 30 حرفاً على الأقل عن خلفيتك المهنية.",
+      "answerRequired": "اكتب إجابة قبل الإرسال.",
+      "answerLength": "الإجابة قصيرة جداً. اكتب 120 حرفاً على الأقل للحصول على مراجعة مفيدة.",
+      "requestError": "تعذر على مدرب المقابلة معالجة الطلب. راجع المعلومات وحاول مرة أخرى."
+    }
+  }
+}

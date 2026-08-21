@@ -1,0 +1,82 @@
+{
+  "CareerMatchAssessment": {
+    "progress": "Assessment progress",
+    "step": "Step",
+    "of": "of",
+    "actions": {
+      "previous": "Previous",
+      "next": "Continue",
+      "analyze": "Show my career matches",
+      "analyzing": "Analyzing matches"
+    },
+    "validation": {
+      "selectAtLeastOne": "Select at least one option before continuing.",
+      "required": "Complete all required fields before submitting the assessment.",
+      "requestError": "The assessment could not be processed. Review your answers and try again."
+    },
+    "steps": {
+      "interests": {
+        "title": "What type of work interests you?",
+        "description": "Select the activities and responsibilities that you would be interested in exploring."
+      },
+      "skills": {
+        "title": "Which skills currently describe you?",
+        "description": "Select the skills you can currently support with education, projects, work, or practical experience."
+      },
+      "environment": {
+        "title": "What work environment suits you?",
+        "description": "Choose the environments and working styles in which you expect to perform well."
+      },
+      "reflection": {
+        "title": "Add practical context",
+        "description": "Describe your achievements, preferred tasks, and main career concern to improve the comparison."
+      }
+    },
+    "fields": {
+      "interests": "Career interests",
+      "skills": "Current skills",
+      "environments": "Preferred work environments",
+      "strongestAchievement": "Strongest achievement or project",
+      "strongestAchievementPlaceholder": "Describe a project, academic task, work achievement, or responsibility you completed successfully.",
+      "preferredTasks": "Tasks you most enjoy",
+      "preferredTasksPlaceholder": "Describe the tasks you prefer, such as coding, analysis, planning, research, communication, design, or problem solving.",
+      "careerConcern": "Main career concern",
+      "careerConcernPlaceholder": "Explain what currently makes your career decision difficult or uncertain."
+    },
+    "interests": {
+      "buildTechnology": "Building software, applications, websites, or technical systems",
+      "analyzeInformation": "Analyzing information, identifying patterns, and working with evidence",
+      "protectSystems": "Protecting systems, investigating risks, and improving security",
+      "organizeDelivery": "Planning work, coordinating tasks, and helping teams deliver results",
+      "improveBusiness": "Understanding business problems and improving processes",
+      "communicateCreatively": "Creating messages, content, campaigns, and audience experiences"
+    },
+    "skills": {
+      "programming": "Programming and technical problem solving",
+      "dataAnalysis": "Data analysis, spreadsheets, statistics, or reporting",
+      "securityAwareness": "Security awareness, risk thinking, or network knowledge",
+      "planning": "Planning, organization, scheduling, and coordination",
+      "businessThinking": "Business understanding, requirements, and process thinking",
+      "communication": "Communication, writing, presentation, or creative work"
+    },
+    "environments": {
+      "independentFocus": "Focused independent work",
+      "teamCollaboration": "Frequent teamwork and collaboration",
+      "structuredProcess": "Structured procedures and clear standards",
+      "fastChanging": "Fast-changing and experimental environments",
+      "clientFacing": "Working directly with customers or stakeholders",
+      "researchOriented": "Research, investigation, and evidence-based work"
+    },
+    "results": {
+      "title": "Your career-match results",
+      "strongestMatches": "Strongest career matches",
+      "alignment": "alignment",
+      "whyMatch": "Why this matched",
+      "strengths": "Profile strengths",
+      "recommendations": "Exploration recommendations",
+      "cautions": "Important cautions",
+      "explorePath": "Explore career path",
+      "restart": "Restart assessment"
+    }
+  }
+}

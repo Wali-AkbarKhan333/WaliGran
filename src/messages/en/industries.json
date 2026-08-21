@@ -1,0 +1,54 @@
+{
+  "Industries": {
+    "metadata": {
+      "title": "Industries & Career Opportunities in Saudi Arabia | WaliGran",
+      "description": "Explore major industries in Saudi Arabia for students, graduates, and professionals. Compare career areas, industry trends, valued skills, work environments, and professional opportunities."
+    },
+    "hero": {
+      "eyebrow": "Industry exploration",
+      "title": "Explore Industries and Career Opportunities in Saudi Arabia",
+      "description": "Understand major Saudi industries, the career areas they contain, the skills they value, their work environments, and the trends shaping future opportunities."
+    },
+    "filters": {
+      "searchLabel": "Search industries",
+      "searchPlaceholder": "Search by industry, skill, trend, or career area",
+      "categoryLabel": "Industry category",
+      "allCategories": "All categories",
+      "submit": "Apply filters"
+    },
+    "results": {
+      "title": "Available industries"
+    },
+    "cards": {
+      "skills": "Common skills",
+      "view": "Explore industry"
+    },
+    "empty": {
+      "title": "No industries found",
+      "description": "No published industries match the current search and category filters.",
+      "clearFilters": "Clear filters"
+    }
+  },
+  "IndustryDetail": {
+    "breadcrumb": {
+      "home": "Home",
+      "industries": "Industries"
+    },
+    "sections": {
+      "overview": "Industry overview",
+      "careerAreas": "Major career areas",
+      "trends": "Industry trends",
+      "commonSkills": "Commonly valued skills",
+      "workEnvironments": "Typical work environments"
+    },
+    "actions": {
+      "backToIndustries": "View all industries"
+    },
+    "consultation": {
+      "title": "Need help choosing an industry direction?",
+      "description": "A structured career consultation can help you compare sectors, identify realistic options, and plan the skills needed for your target direction.",
+      "action": "Book a Consultation"
+    },
+    "disclaimer": "Industry information is provided for general career-planning purposes. Market conditions, hiring demand, requirements, and opportunities may change over time."
+  }
+}

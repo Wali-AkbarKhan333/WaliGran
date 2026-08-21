@@ -1,0 +1,110 @@
+{
+  "SkillsGapAssessment": {
+    "progress": "تقدم تقييم المهارات",
+    "step": "الخطوة",
+    "of": "من",
+    "actions": {
+      "previous": "السابق",
+      "next": "متابعة",
+      "analyze": "تحليل فجوة مهاراتي",
+      "analyzing": "جارٍ تحليل المهارات"
+    },
+    "validation": {
+      "required": "أكمل جميع المعلومات المطلوبة قبل المتابعة.",
+      "selectAtLeastOne": "اختر مهارة حالية واحدة على الأقل قبل المتابعة.",
+      "invalidHours": "أدخل عدداً للساعات الأسبوعية بين 1 و40.",
+      "requestError": "تعذر معالجة تقييم فجوة المهارات. راجع إجاباتك وحاول مرة أخرى."
+    },
+    "steps": {
+      "target": {
+        "title": "اختر الوظيفة المستهدفة",
+        "description": "حدد الوظيفة التي تريد مقارنة مهاراتك الحالية بمتطلباتها."
+      },
+      "skills": {
+        "title": "اختر مهاراتك الحالية",
+        "description": "اختر المهارات التي تمتلكها حالياً، وستحدد مستوى الأدلة في الخطوة التالية."
+      },
+      "evidence": {
+        "title": "قيّم أدلتك العملية",
+        "description": "قيّم كل مهارة بصدق وصف أقوى مشروع لديك وخبرتك الحالية."
+      },
+      "plan": {
+        "title": "حدد قدرتك على التطوير",
+        "description": "اختر إطاراً زمنياً واقعياً وعدد الساعات التي يمكنك استثمارها باستمرار كل أسبوع."
+      }
+    },
+    "fields": {
+      "targetRole": "الوظيفة المستهدفة",
+      "currentSkills": "المهارات الحالية",
+      "additionalSkills": "مهارات أخرى",
+      "additionalSkillsPlaceholder": "أضف مهارات ذات صلة غير موجودة في القائمة.",
+      "strongestProject": "أقوى مشروع أو مثال عملي",
+      "strongestProjectPlaceholder": "صف ما بنيته أو أكملته ودورك والأدوات المستخدمة والنتيجة.",
+      "currentExperience": "الخبرة والأدلة الحالية",
+      "currentExperiencePlaceholder": "صف التعليم أو المشاريع أو التدريب أو العمل أو الشهادات أو التعرض العملي ذي الصلة.",
+      "weeklyHours": "الساعات المتاحة أسبوعياً",
+      "timeline": "الإطار الزمني للتطوير",
+      "developmentGoal": "هدف التطوير",
+      "developmentGoalPlaceholder": "وضح ما تريد تحقيقه بنهاية الإطار الزمني المختار."
+    },
+    "roles": {
+      "softwareEngineer": "مهندس برمجيات",
+      "dataAnalyst": "محلل بيانات",
+      "cybersecuritySpecialist": "أخصائي أمن سيبراني",
+      "projectCoordinator": "منسق مشاريع",
+      "businessAnalyst": "محلل أعمال",
+      "digitalMarketingSpecialist": "أخصائي تسويق رقمي"
+    },
+    "skills": {
+      "programming": "البرمجة",
+      "webDevelopment": "تطوير الويب",
+      "databases": "قواعد البيانات وSQL",
+      "dataAnalysis": "تحليل البيانات",
+      "statistics": "الإحصاء",
+      "dataVisualization": "عرض البيانات",
+      "networking": "شبكات الحاسب",
+      "cybersecurity": "الأمن السيبراني",
+      "riskManagement": "إدارة المخاطر",
+      "projectPlanning": "تخطيط المشاريع",
+      "requirementsAnalysis": "تحليل المتطلبات",
+      "businessProcesses": "فهم إجراءات الأعمال",
+      "digitalMarketing": "التسويق الرقمي",
+      "contentCreation": "إنشاء المحتوى",
+      "communication": "التواصل المهني",
+      "english": "اللغة الإنجليزية المهنية",
+      "teamwork": "العمل الجماعي",
+      "problemSolving": "حل المشكلات"
+    },
+    "evidence": {
+      "none": "لا توجد معرفة حالية",
+      "basic": "معرفة أساسية",
+      "academic": "تمت دراستها في مقرر أو درجة علمية",
+      "project": "تم استخدامها في مشاريع",
+      "professional": "تم استخدامها في عمل مهني"
+    },
+    "timelines": {
+      "fourWeeks": "أربعة أسابيع",
+      "eightWeeks": "ثمانية أسابيع",
+      "twelveWeeks": "اثنا عشر أسبوعاً",
+      "sixMonths": "ستة أشهر"
+    },
+    "results": {
+      "title": "تحليل فجوة مهاراتك",
+      "readiness": "الجاهزية المقدرة",
+      "strengths": "نقاط القوة الحالية",
+      "developing": "المهارات قيد التطوير",
+      "priorityGaps": "فجوات المهارات ذات الأولوية",
+      "noStrengths": "لا توجد حالياً أدلة عملية قوية على مهارة مطلوبة.",
+      "noDevelopingSkills": "لا توجد مهارات حالياً ضمن فئة قيد التطوير.",
+      "noPriorityGaps": "لم يتم تحديد فجوات رئيسية ذات أولوية وفق المعلومات المختارة.",
+      "evidenceLevel": "مستوى الأدلة",
+      "requiredImportance": "أهمية المهارة للوظيفة",
+      "recommendations": "توصيات التطوير",
+      "developmentPlan": "خطة التطوير المقترحة",
+      "expectedOutcome": "النتيجة المتوقعة",
+      "cautions": "تنبيهات مهمة",
+      "explorePath": "استكشف المسار المهني المستهدف",
+      "restart": "إعادة التقييم"
+    }
+  }
+}

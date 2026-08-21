@@ -1,0 +1,64 @@
+{
+  "CvAnalyzer": {
+    "form": {
+      "title": "Analyze your CV",
+      "description": "Paste the complete text of your CV. Add a target role and optionally include a job description for a more relevant review.",
+      "cvText": "CV text",
+      "cvTextPlaceholder": "Paste the complete CV here, including headings, education, experience, skills, projects, and certifications.",
+      "targetRole": "Target role",
+      "targetRolePlaceholder": "For example: Software Engineer, Data Analyst, Project Coordinator",
+      "jobDescription": "Target job description",
+      "jobDescriptionPlaceholder": "Optional: paste the target job description to compare terminology and relevance.",
+      "experienceLevel": "Experience level"
+    },
+    "experience": {
+      "student": "Student",
+      "graduate": "Graduate",
+      "junior": "Junior professional",
+      "midLevel": "Mid-level professional",
+      "senior": "Senior professional"
+    },
+    "actions": {
+      "analyze": "Analyze my CV",
+      "analyzing": "Analyzing CV"
+    },
+    "validation": {
+      "required": "Paste your CV and enter a target role.",
+      "minimumLength": "The CV text is too short. Paste at least 250 characters for a meaningful analysis.",
+      "requestError": "The CV could not be analyzed. Review the content and try again."
+    },
+    "results": {
+      "title": "Your CV analysis",
+      "overallScore": "Estimated CV score",
+      "wordCount": "Word count",
+      "detectedSections": "Detected sections",
+      "missingSections": "Missing or unclear sections",
+      "sectionScores": "Detailed review",
+      "strengths": "Current strengths",
+      "improvements": "Priority improvements",
+      "recommendedActions": "Recommended revisions",
+      "matchedKeywords": "Matched target keywords",
+      "missingKeywords": "Potentially missing target keywords",
+      "noKeywords": "No keywords were identified.",
+      "restart": "Analyze another CV"
+    },
+    "documentUpload": {
+      "label": "Upload your CV",
+      "description": "Upload a PDF, DOCX, or TXT document. The readable text will be extracted and placed in the CV text field for review.",
+      "chooseFile": "Choose document",
+      "replaceFile": "Replace document",
+      "removeFile": "Remove document",
+      "extracting": "Extracting text",
+      "extracted": "Document text extracted",
+      "supportedFiles": "Supported: PDF, DOCX, TXT",
+      "maximumSize": "Maximum size: 5 MB",
+      "fileName": "File name",
+      "fileType": "File type",
+      "pageCount": "Pages",
+      "wordCount": "Extracted words",
+      "invalidType": "Only PDF, DOCX, and TXT files are supported.",
+      "tooLarge": "The selected file exceeds the 5 MB limit.",
+      "extractionError": "The document text could not be extracted."
+    }
+  }
+}

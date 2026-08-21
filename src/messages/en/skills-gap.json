@@ -1,0 +1,110 @@
+{
+  "SkillsGapAssessment": {
+    "progress": "Skills assessment progress",
+    "step": "Step",
+    "of": "of",
+    "actions": {
+      "previous": "Previous",
+      "next": "Continue",
+      "analyze": "Analyze my skills gap",
+      "analyzing": "Analyzing skills"
+    },
+    "validation": {
+      "required": "Complete all required information before continuing.",
+      "selectAtLeastOne": "Select at least one current skill before continuing.",
+      "invalidHours": "Enter weekly study hours between 1 and 40.",
+      "requestError": "The skills-gap assessment could not be processed. Review your answers and try again."
+    },
+    "steps": {
+      "target": {
+        "title": "Choose your target role",
+        "description": "Select the role against which you want to compare your current skills."
+      },
+      "skills": {
+        "title": "Select your current skills",
+        "description": "Choose skills you currently possess. You will describe the evidence level in the next step."
+      },
+      "evidence": {
+        "title": "Evaluate your practical evidence",
+        "description": "Rate each selected skill honestly and describe your strongest project and current experience."
+      },
+      "plan": {
+        "title": "Set your development capacity",
+        "description": "Choose a realistic timeline and the number of hours you can consistently invest each week."
+      }
+    },
+    "fields": {
+      "targetRole": "Target role",
+      "currentSkills": "Current skills",
+      "additionalSkills": "Other skills",
+      "additionalSkillsPlaceholder": "Add relevant skills not listed above.",
+      "strongestProject": "Strongest project or practical example",
+      "strongestProjectPlaceholder": "Describe what you built or completed, your role, the tools used, and the result.",
+      "currentExperience": "Current experience and evidence",
+      "currentExperiencePlaceholder": "Describe relevant education, projects, internships, work, certificates, or practical exposure.",
+      "weeklyHours": "Available hours per week",
+      "timeline": "Development timeline",
+      "developmentGoal": "Development goal",
+      "developmentGoalPlaceholder": "Explain what you want to achieve by the end of the selected timeline."
+    },
+    "roles": {
+      "softwareEngineer": "Software Engineer",
+      "dataAnalyst": "Data Analyst",
+      "cybersecuritySpecialist": "Cybersecurity Specialist",
+      "projectCoordinator": "Project Coordinator",
+      "businessAnalyst": "Business Analyst",
+      "digitalMarketingSpecialist": "Digital Marketing Specialist"
+    },
+    "skills": {
+      "programming": "Programming",
+      "webDevelopment": "Web development",
+      "databases": "Databases and SQL",
+      "dataAnalysis": "Data analysis",
+      "statistics": "Statistics",
+      "dataVisualization": "Data visualization",
+      "networking": "Computer networking",
+      "cybersecurity": "Cybersecurity",
+      "riskManagement": "Risk management",
+      "projectPlanning": "Project planning",
+      "requirementsAnalysis": "Requirements analysis",
+      "businessProcesses": "Business-process understanding",
+      "digitalMarketing": "Digital marketing",
+      "contentCreation": "Content creation",
+      "communication": "Professional communication",
+      "english": "Professional English",
+      "teamwork": "Team collaboration",
+      "problemSolving": "Problem solving"
+    },
+    "evidence": {
+      "none": "No current knowledge",
+      "basic": "Basic awareness",
+      "academic": "Studied in a course or degree",
+      "project": "Used in projects",
+      "professional": "Used in professional work"
+    },
+    "timelines": {
+      "fourWeeks": "Four weeks",
+      "eightWeeks": "Eight weeks",
+      "twelveWeeks": "Twelve weeks",
+      "sixMonths": "Six months"
+    },
+    "results": {
+      "title": "Your skills-gap analysis",
+      "readiness": "Estimated readiness",
+      "strengths": "Current strengths",
+      "developing": "Developing skills",
+      "priorityGaps": "Priority skill gaps",
+      "noStrengths": "No required skill currently has strong practical evidence.",
+      "noDevelopingSkills": "No skills currently fall within the developing category.",
+      "noPriorityGaps": "No major priority gaps were identified from the selected information.",
+      "evidenceLevel": "Evidence level",
+      "requiredImportance": "Role importance",
+      "recommendations": "Development recommendations",
+      "developmentPlan": "Suggested development plan",
+      "expectedOutcome": "Expected outcome",
+      "cautions": "Important cautions",
+      "explorePath": "Explore target career path",
+      "restart": "Restart assessment"
+    }
+  }
+}

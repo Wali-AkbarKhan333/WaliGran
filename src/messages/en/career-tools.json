@@ -1,0 +1,76 @@
+{
+  "CareerTools": {
+    "metadata": {
+      "title": "Career Tools for CV, ATS, Interviews & Skills | WaliGran",
+      "description": "Explore practical career tools for CV analysis, ATS scanning, career matching, career guidance, cover letters, interview practice, and skills-gap analysis."
+    },
+    "hero": {
+      "eyebrow": "Practical career tools",
+      "title": "Career Tools for Smarter Career Preparation",
+      "description": "Use structured tools to analyze your CV, check ATS alignment, explore career options, prepare cover letters, practice interviews, and identify skills gaps."
+    },
+    "filters": {
+      "searchLabel": "Search career tools",
+      "searchPlaceholder": "Search by tool, purpose, benefit, or interaction type",
+      "categoryLabel": "Tool category",
+      "allCategories": "All categories",
+      "availabilityLabel": "Availability",
+      "allAvailabilityTypes": "All availability types",
+      "submit": "Apply filters"
+    },
+    "results": {
+      "title": "Available career tools"
+    },
+    "cards": {
+      "benefits": "What this tool helps with",
+      "estimatedTime": "minutes",
+      "fileUpload": "Supports file upload",
+      "view": "Open tool"
+    },
+    "empty": {
+      "title": "No career tools found",
+      "description": "No published career tools match the current search, category, and availability filters.",
+      "clearFilters": "Clear filters"
+    }
+  },
+  "CareerToolDetail": {
+    "breadcrumb": {
+      "home": "Home",
+      "tools": "Career Tools"
+    },
+    "sections": {
+      "overview": "Tool overview",
+      "inputs": "Information you provide",
+      "outputs": "What the tool produces",
+      "steps": "How the tool works",
+      "benefits": "What this tool can help with",
+      "suitableFor": "Who this tool is suitable for",
+      "privacy": "Privacy guidance",
+      "limitations": "Important limitations",
+      "relatedTools": "Related career tools"
+    },
+    "labels": {
+      "required": "Required",
+      "optional": "Optional",
+      "step": "Step",
+      "estimatedTime": "minutes",
+      "fileUpload": "Supports file upload",
+      "noAccount": "No account required"
+    },
+    "actions": {
+      "openWorkspace": "Open tool workspace",
+      "backToTools": "View all career tools",
+      "viewRelated": "Open tool"
+    },
+    "workspace": {
+      "title": "Tool workspace",
+      "description": "Use the workspace to provide the required information and review the guidance or output produced by this career tool.",
+      "available": "Available",
+      "comingSoon": "Coming soon",
+      "maintenance": "Temporarily unavailable",
+      "privacy": "Review your information before submission",
+      "start": "Start tool"
+    },
+    "disclaimer": "Career-tool results are provided for general guidance and preparation. They do not guarantee admission, employment, interview selection, career suitability, or employer approval. Verify all generated content before using it."
+  }
+}

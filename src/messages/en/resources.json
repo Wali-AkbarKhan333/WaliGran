@@ -1,0 +1,60 @@
+{
+  "Resources": {
+    "metadata": {
+      "title": "Career Guides & Resources in Saudi Arabia | WaliGran",
+      "description": "Explore practical career guides and resources for students, graduates, and professionals in Saudi Arabia, covering CV writing, interviews, job search, LinkedIn, career planning, and professional development."
+    },
+    "hero": {
+      "eyebrow": "Career resources",
+      "title": "Career Guides and Resources for Students and Graduates",
+      "description": "Explore practical guides, articles, checklists, and templates for CV writing, interviews, job search, LinkedIn, career planning, and professional development."
+    },
+    "filters": {
+      "searchLabel": "Search resources",
+      "searchPlaceholder": "Search by title, topic, or keyword",
+      "categoryLabel": "Resource category",
+      "allCategories": "All categories",
+      "formatLabel": "Resource format",
+      "allFormats": "All formats",
+      "submit": "Apply filters"
+    },
+    "results": {
+      "title": "Available resources"
+    },
+    "cards": {
+      "readingTime": "min read",
+      "view": "Read resource"
+    },
+    "empty": {
+      "title": "No resources found",
+      "description": "No published resources match the current search, category, and format filters.",
+      "clearFilters": "Clear filters"
+    }
+  },
+  "ResourceDetail": {
+    "breadcrumb": {
+      "home": "Home",
+      "resources": "Resources"
+    },
+    "meta": {
+      "readingTime": "min read",
+      "published": "Published",
+      "updated": "Last updated",
+      "author": "Author"
+    },
+    "sections": {
+      "keyTakeaways": "Key takeaways",
+      "relatedResources": "Related resources"
+    },
+    "actions": {
+      "readRelated": "Read resource",
+      "backToResources": "Browse all resources"
+    },
+    "consultation": {
+      "title": "Need personalized career support?",
+      "description": "A professional consultation can help you apply general guidance to your own background, goals, and circumstances.",
+      "action": "Book a Consultation"
+    },
+    "disclaimer": "This resource is provided for general educational purposes. Career requirements and hiring practices can vary by employer, industry, role, and location."
+  }
+}

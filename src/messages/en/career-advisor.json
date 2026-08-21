@@ -1,0 +1,97 @@
+{
+  "CareerAdvisorQuestionnaire": {
+    "progress": "Questionnaire progress",
+    "step": "Step",
+    "of": "of",
+    "actions": {
+      "previous": "Previous",
+      "next": "Continue",
+      "analyze": "Analyze my answers",
+      "analyzing": "Analyzing answers"
+    },
+    "validation": {
+      "required": "Complete all required information before continuing.",
+      "selectAtLeastOne": "Select at least one option before continuing.",
+      "requestError": "The questionnaire could not be processed. Review your answers and try again."
+    },
+    "steps": {
+      "background": {
+        "title": "Tell us about your background",
+        "description": "Start with your education, field of study, and current experience level."
+      },
+      "interests": {
+        "title": "What type of work interests you?",
+        "description": "Select all activities and responsibilities that you would be interested in exploring."
+      },
+      "strengths": {
+        "title": "Where are your current strengths?",
+        "description": "Choose the areas that best describe your current abilities and natural strengths."
+      },
+      "preferences": {
+        "title": "What matters in your future career?",
+        "description": "Identify your priorities and describe the type of work environment you prefer."
+      },
+      "goals": {
+        "title": "Describe your skills and career goal",
+        "description": "Provide enough detail for a more useful and realistic career-direction analysis."
+      }
+    },
+    "fields": {
+      "educationLevel": "Highest education level",
+      "fieldOfStudy": "Field of study or specialization",
+      "fieldOfStudyPlaceholder": "For example: Computer Science, Finance, Mechanical Engineering",
+      "experienceLevel": "Professional experience",
+      "interests": "Professional interests",
+      "strengths": "Current strengths",
+      "priorities": "Career priorities",
+      "preferredEnvironment": "Preferred work environment",
+      "preferredEnvironmentPlaceholder": "Describe whether you prefer structured work, teamwork, independent tasks, creative work, office work, technical environments, or another setting.",
+      "currentSkills": "Current skills and evidence",
+      "currentSkillsPlaceholder": "List your technical, analytical, communication, business, and personal skills. Mention projects, courses, certificates, or experience where possible.",
+      "careerGoal": "Career goal",
+      "careerGoalPlaceholder": "Explain what you want to achieve, the roles or sectors you are considering, and your expected timeline."
+    },
+    "education": {
+      "secondary": "Secondary school",
+      "diploma": "Diploma",
+      "bachelor": "Bachelor's degree",
+      "master": "Master's degree",
+      "doctorate": "Doctorate",
+      "other": "Other"
+    },
+    "experience": {
+      "none": "No professional experience",
+      "lessThanOne": "Less than one year",
+      "oneToThree": "One to three years",
+      "threeToFive": "Three to five years",
+      "moreThanFive": "More than five years"
+    },
+    "preferences": {
+      "technicalProblems": "Solving technical problems and building systems",
+      "dataResearch": "Working with data, research, patterns, and evidence",
+      "securityRisk": "Protecting systems, controlling risk, and investigating problems",
+      "peopleLeadership": "Leading people, supporting teams, and making business decisions",
+      "planningCoordination": "Planning work, coordinating tasks, and managing delivery",
+      "communicationCreativity": "Communicating ideas, creating content, and understanding audiences"
+    },
+    "priorities": {
+      "growth": "Career growth",
+      "income": "Income potential",
+      "stability": "Job stability",
+      "flexibility": "Work flexibility",
+      "leadership": "Leadership opportunities",
+      "specialization": "Technical specialization"
+    },
+    "results": {
+      "title": "Your career-direction analysis",
+      "description": "The results summarize patterns found in your answers.",
+      "strongestDirections": "Strongest career directions",
+      "matchLabel": "alignment",
+      "strengths": "Current strengths",
+      "developmentPriorities": "Development priorities",
+      "nextSteps": "Recommended next steps",
+      "explorePath": "Explore career path",
+      "restart": "Restart questionnaire"
+    }
+  }
+}

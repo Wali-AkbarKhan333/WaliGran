@@ -1,0 +1,116 @@
+{
+  "Navigation": {
+    "homeLabel": "الصفحة الرئيسية لواليجران",
+  
+    "groups": {
+      "explore": "استكشف",
+      "services": "الخدمات",
+      "careerTools": "الأدوات المهنية",
+      "support": "الدعم"
+    },
+    "sections": {
+      "careerPlanning": "التخطيط المهني",
+      "applicationsBranding": "طلبات التوظيف والهوية المهنية",
+      "academicPortfolio": "المشاريع الأكاديمية وملف الأعمال"
+    },
+  
+    "links": {
+      "careerPaths": "المسارات المهنية",
+      "industries": "القطاعات",
+      "cities": "المدن",
+      "companies": "الشركات",
+      "universities": "الجامعات",
+  
+      "careerConsultation": "الاستشارة المهنية",
+      "cvWriting": "كتابة السيرة الذاتية",
+      "interviewPreparation": "التحضير للمقابلات",
+  
+      "careerAdvisor": "المستشار المهني",
+      "careerMatch": "مطابقة المسار المهني",
+      "cvAnalyzer": "تحليل السيرة الذاتية",
+      "atsScanner": "فحص توافق السيرة الذاتية",
+      "coverLetter": "إنشاء خطاب التغطية",
+      "interviewCoach": "مدرب المقابلات",
+      "skillsGap": "تقييم فجوات المهارات",
+  
+      "resources": "المصادر",
+      "consultation": "احجز استشارة",
+      "about": "عن واليجران",
+      "contact": "تواصل معنا",
+      "fypGuidance": "إرشاد مشروع التخرج",
+      "linkedinOptimization": "تحسين ملف لينكدإن",
+      "pricing": "الأسعار",
+      "jobInternshipSearch": "البحث عن الوظائف والتدريب",
+      "jobApplicationSupport": "دعم التقديم على الوظائف",
+      "careerRoadmap": "خارطة الطريق المهنية",
+      "courseSelection": "اختيار الدورات وربطها بالأهداف المهنية",
+"coverLetterWriting": "كتابة خطاب تغطية احترافي",
+"portfolioReview": "مراجعة GitHub وملف الأعمال"
+    },
+  
+    "consultation": "احجز استشارة",
+    "changeLanguage": "تغيير اللغة",
+    "openMenu": "فتح قائمة التنقل",
+    "closeMenu": "إغلاق قائمة التنقل",
+    "openSubmenu": "فتح القائمة الفرعية لـ {name}",
+    "closeSubmenu": "إغلاق القائمة الفرعية لـ {name}",
+    "primaryNavigation": "التنقل الرئيسي",
+    "mobileNavigation": "التنقل عبر الهاتف"
+  },
+  "Footer": {
+    "homeLabel": "الصفحة الرئيسية لواليجران",
+    "description": "منصة مهنية ثنائية اللغة في السعودية للإرشاد والتطوير المهني واستكشاف المسارات والجامعات والشركات والأدوات والمصادر المهنية العملية.",
+    "changeLanguage": "تغيير اللغة",
+    "footerNavigationLabel": "روابط تذييل الموقع",
+    "sections": {
+      "platform": "المنصة",
+      "explore": "استكشف",
+      "company": "واليجران",
+      "legal": "قانوني"
+    },
+    "links": {
+      "solutions": "الحلول",
+      "careerPaths": "المسارات المهنية",
+      "tools": "الأدوات المهنية",
+      "consultation": "الاستشارات",
+      "resources": "المصادر",
+      "companies": "الشركات",
+      "universities": "الجامعات",
+      "cities": "المدن",
+      "industries": "القطاعات",
+      "about": "عن واليجران",
+      "contact": "تواصل معنا",
+      "accessibility": "إمكانية الوصول",
+      "privacy": "سياسة الخصوصية",
+      "terms": "شروط الاستخدام"
+    },
+    "copyright": "© {year} واليجران. جميع الحقوق محفوظة.",
+    "tagline": "ابنِ مستقبلاً مهنياً أكثر وضوحاً."
+  },
+  "Metadata": {
+    "home": {
+      "title": "الإرشاد والتطوير المهني في السعودية | واليجران",
+      "description": "احصل على إرشاد وتطوير مهني للطلاب والخريجين والمهنيين في السعودية يشمل التخطيط المهني والسيرة الذاتية ولينكدإن والمقابلات ودعم التقديم على الوظائف."
+    }
+  },
+  "Errors": {
+    "loading": {
+      "title": "جار التحميل..."
+    },
+    "generic": {
+      "title": "حدث خطأ غير متوقع",
+      "description": "يرجى المحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    },
+    "404": {
+      "title": "الصفحة غير موجودة",
+      "description": "الصفحة المطلوبة غير موجودة.",
+      "button": "العودة للرئيسية"
+    }
+  },
+  "WhatsApp": {
+    "label": "تواصل مع واليجران عبر واتساب",
+    "expandedText": "تواصل معنا عبر واتساب",
+    "message": "مرحباً واليجران، أود الاستفسار عن خدماتكم المهنية."
+  }
+}

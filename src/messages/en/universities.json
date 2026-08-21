@@ -1,0 +1,64 @@
+{
+  "Universities": {
+    "metadata": {
+      "title": "Universities in Saudi Arabia & Career Paths | WaliGran",
+      "description": "Explore universities in Saudi Arabia, major academic program areas, skills students can develop, graduate career opportunities, and practical career considerations."
+    },
+    "hero": {
+      "eyebrow": "University career guides",
+      "title": "Explore Universities and Career Paths in Saudi Arabia",
+      "description": "Compare universities, major program areas, commonly developed skills, graduate career directions, student development environments, and practical career considerations."
+    },
+    "filters": {
+      "searchLabel": "Search universities",
+      "searchPlaceholder": "Search by university, program, skill, or opportunity",
+      "categoryLabel": "University category",
+      "allCategories": "All categories",
+      "ownershipLabel": "Ownership type",
+      "allOwnershipTypes": "All ownership types",
+      "submit": "Apply filters"
+    },
+    "results": {
+      "title": "Available university profiles"
+    },
+    "cards": {
+      "programAreas": "Major program areas",
+      "skills": "Commonly developed skills",
+      "view": "Explore university"
+    },
+    "empty": {
+      "title": "No universities found",
+      "description": "No published university profiles match the current search, category, and ownership filters.",
+      "clearFilters": "Clear filters"
+    }
+  },
+  "UniversityDetail": {
+    "breadcrumb": {
+      "home": "Home",
+      "universities": "Universities"
+    },
+    "meta": {
+      "founded": "Founded"
+    },
+    "sections": {
+      "overview": "University overview",
+      "programAreas": "Major program areas",
+      "careerConsiderations": "Career considerations",
+      "developedSkills": "Commonly developed skills",
+      "graduateOpportunities": "Graduate opportunity areas",
+      "studentEnvironments": "Student development environments",
+      "relatedUniversities": "Related university profiles"
+    },
+    "actions": {
+      "universityWebsite": "Visit university website",
+      "viewRelated": "Explore university",
+      "backToUniversities": "View all universities"
+    },
+    "consultation": {
+      "title": "Need help choosing a university or program?",
+      "description": "A structured consultation can help you compare academic options, connect programs with career outcomes, and identify the preparation needed for your target direction.",
+      "action": "Book a Consultation"
+    },
+    "disclaimer": "This university profile is provided for general educational and career-planning purposes. Programs, admissions requirements, fees, policies, and institutional information may change."
+  }
+}

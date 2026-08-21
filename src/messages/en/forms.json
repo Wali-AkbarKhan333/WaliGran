@@ -1,0 +1,191 @@
+{
+    "ContactForm": {
+      "name": "Full name",
+      "namePlaceholder": "Enter your name",
+  
+      "email": "Email address",
+      "emailPlaceholder": "name@example.com",
+  
+      "phone": "Phone or WhatsApp number",
+      "phonePlaceholder": "+966 5X XXX XXXX",
+      "phoneHelp": "Include the country code where possible.",
+  
+      "personType": "You are a",
+      "personTypePlaceholder": "Select an option",
+      "studentOption": "University student",
+      "employeeOption": "Employee",
+      "otherOption": "Other",
+  
+      "universityName": "University name",
+      "universityNamePlaceholder": "Enter your university name",
+  
+      "companyName": "Company name",
+      "companyNamePlaceholder": "Enter your company name",
+  
+      "otherOrganization": "Organization or status",
+      "otherOrganizationPlaceholder": "Enter the relevant organization or status",
+  
+      "optional": "optional",
+  
+      "subject": "Subject",
+      "subjectPlaceholder": "Enter a short subject",
+  
+      "message": "Message",
+      "messagePlaceholder": "Describe your question or feedback clearly.",
+  
+      "submit": "Send message",
+      "submitting": "Sending message",
+  
+      "requiredError": "Complete all required fields.",
+      "emailError": "Enter a valid email address.",
+      "phoneError": "Enter a valid phone or WhatsApp number.",
+      "personTypeError": "Select the option that describes you.",
+      "messageLengthError": "Write at least 30 characters in the message.",
+      "requestError": "The message could not be sent. Try again.",
+  
+      "successTitle": "Your message was received",
+      "successDescription": "The form was processed successfully.",
+      "sendAnother": "Send another message"
+    },
+    "ConsultationForm": {
+        "name": "Full name",
+        "namePlaceholder": "Enter your name",
+      
+        "email": "Email address",
+        "emailPlaceholder": "name@example.com",
+      
+        "phone": "Phone or WhatsApp number",
+        "phonePlaceholder": "+966 5X XXX XXXX",
+        "phoneHelp": "Include the country code where possible.",
+      
+        "userType": "You are a",
+        "userTypePlaceholder": "Select an option",
+        "studentOption": "University student",
+        "employeeOption": "Employee",
+        "graduateOption": "Graduate or job seeker",
+        "otherOption": "Other",
+      
+        "universityName": "University name",
+        "universityNamePlaceholder": "Enter your university name",
+      
+        "companyName": "Company name",
+        "companyNamePlaceholder": "Enter your company name",
+      
+        "otherOrganization": "Organization or status",
+        "otherOrganizationPlaceholder": "Enter the relevant organization or status",
+      
+        "optional": "optional",
+      
+        "service": "Service interested in",
+"servicePlaceholder": "Select a service",
+
+"careerConsultationOption": "Career Consultation & Guidance — 500 SAR",
+"careerRoadmapOption": "Career Roadmap — 300 SAR",
+"courseSelectionOption": "Course Selection & Career Alignment — 200 SAR",
+
+"cvWritingOption": "Professional ATS CV Writing — 250 SAR",
+"cvCustomizationOption": "CV Customization for a Specific Job — 250 SAR",
+"coverLetterWritingOption": "Professional Cover Letter Writing — 100 SAR",
+
+"linkedinCreationOption": "LinkedIn Creation + Optimization — 400 SAR",
+"linkedinReviewOption": "LinkedIn Review & Suggestions — 150 SAR",
+
+"jobSearchStrategyOption": "Job & Internship Search Strategy — 200 SAR",
+"applications5Option": "5 Job Applications — 250 SAR",
+"applications10Option": "10 Job Applications — 485 SAR",
+"applications20Option": "20 Job Applications — 900 SAR",
+
+"mockInterviewOption": "Mock Interview Session — 300 SAR",
+
+"fypDirectionOption": "Graduation / Senior Project Direction & Planning — 400 SAR",
+"fypEndToEndOption": "Graduation / Senior Project Mentoring — 1500–3000 SAR",
+
+"portfolioReviewOption": "GitHub & Portfolio Review — 200 SAR",
+
+"otherServiceOption": "Other / Not sure",
+
+"selectedPrice": "Service price",
+      
+        "targetArea": "Target role or career area",
+        "targetAreaPlaceholder": "For example: Software Engineering or Data Analysis",
+      
+        "preferredLanguage": "Preferred consultation language",
+        "preferredLanguagePlaceholder": "Select a language",
+        "englishOption": "English",
+        "arabicOption": "Arabic",
+      
+        "preferredContactMethod": "Preferred contact method",
+        "preferredContactMethodPlaceholder": "Select a contact method",
+        "whatsappOption": "WhatsApp",
+        "phoneOption": "Phone call",
+        "emailOption": "Email",
+      
+        "background": "Current background",
+        "backgroundPlaceholder": "Summarize your education, experience, skills, and current professional situation.",
+      
+        "goals": "What you want from the consultation",
+        "goalsPlaceholder": "Explain the decision, problem, or outcome you want help with.",
+      
+        "preferredDate": "Preferred date",
+        "preferredTime": "Preferred time",
+      
+        "consentLabel": "I agree that the information I provide may be used to contact me and process this consultation request.",
+      
+        "submit": "Submit consultation request",
+        "submitting": "Submitting request",
+      
+        "requiredError": "Complete all required fields.",
+        "emailError": "Enter a valid email address.",
+        "phoneError": "Enter a valid phone or WhatsApp number.",
+        "backgroundLengthError": "Write at least 40 characters about your background.",
+        "goalsLengthError": "Write at least 30 characters about your goals.",
+        "consentError": "You must agree to the information-use statement.",
+        "requestError": "The consultation request could not be sent. Try again.",
+      
+        "successTitle": "Your consultation request was received",
+        "successDescription": "The request was processed successfully. The appointment is not confirmed until you are contacted.",
+        "sendAnother": "Submit another request"
+      },
+      "SearchResults": {
+        "filters": {
+          "all": "All"
+        },
+        "results": {
+          "resultCount": "{count} results",
+          "viewResult": "View result"
+        },
+        "empty": {
+          "initialTitle": "Start searching",
+          "initialDescription": "Enter at least two characters to search across the platform.",
+          "noResultsTitle": "No results found",
+          "noResultsDescription": "Try a broader phrase, another spelling, or a different content type."
+        },
+        "types": {
+          "career-path": "Career path",
+          "career-tool": "Career tool",
+          "solution": "Solution",
+          "resource": "Resource",
+          "industry": "Industry",
+          "city": "City",
+          "company": "Company",
+          "university": "University"
+        }
+      },
+      "SearchForm": {
+        "searchLabel": "Search",
+        "searchPlaceholder": "Search by title, topic, skill, organization, or location",
+        "searchAction": "Search",
+        "typeLabel": "Content type",
+        "allTypes": "All content",
+        "types": {
+          "career-path": "Career paths",
+          "career-tool": "Career tools",
+          "solution": "Solutions",
+          "resource": "Resources",
+          "industry": "Industries",
+          "city": "Cities",
+          "company": "Companies",
+          "university": "Universities"
+        }
+      }
+  }

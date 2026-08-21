@@ -1,0 +1,83 @@
+{
+  "InterviewCoach": {
+    "setup": {
+      "title": "Set up your interview practice",
+      "description": "Choose the target role, interview areas, and number of questions. The coach will generate structured questions and evaluate your written answers.",
+      "targetRole": "Target role",
+      "targetRolePlaceholder": "For example: Software Engineer, Data Analyst, Project Coordinator",
+      "industry": "Industry",
+      "industryPlaceholder": "For example: Technology, Healthcare, Finance",
+      "experienceLevel": "Experience level",
+      "focusAreas": "Interview focus areas",
+      "jobDescription": "Target job description",
+      "jobDescriptionPlaceholder": "Optional: paste the job description to provide additional role context.",
+      "backgroundSummary": "Your professional background",
+      "backgroundSummaryPlaceholder": "Summarize your education, experience, projects, skills, and current professional direction.",
+      "questionCount": "Number of questions"
+    },
+    "experience": {
+      "student": "Student",
+      "graduate": "Graduate",
+      "junior": "Junior professional",
+      "midLevel": "Mid-level professional",
+      "senior": "Senior professional"
+    },
+    "focus": {
+      "behavioral": "Behavioral",
+      "technical": "Technical",
+      "situational": "Situational",
+      "motivation": "Motivation and fit"
+    },
+    "session": {
+      "question": "Question",
+      "of": "of",
+      "purpose": "What this question evaluates",
+      "answerGuidance": "Points to cover",
+      "answerLabel": "Your answer",
+      "answerPlaceholder": "Write your interview answer. Use a clear situation, responsibility, action, and result where relevant."
+    },
+    "feedback": {
+      "title": "Answer feedback",
+      "overallScore": "Overall score",
+      "relevance": "Relevance",
+      "structure": "Structure",
+      "evidence": "Evidence",
+      "clarity": "Clarity",
+      "length": "Answer length",
+      "wordCount": "Word count",
+      "strengths": "Current strengths",
+      "improvements": "Priority improvements",
+      "recommendedStructure": "Recommended answer structure",
+      "improvedGuidance": "How to improve this answer"
+    },
+    "summary": {
+      "title": "Interview practice summary",
+      "averageScore": "Average score",
+      "strongestArea": "Strongest area",
+      "developmentPriority": "Main development priority",
+      "strengths": "Session strengths",
+      "improvements": "Session improvements",
+      "nextSteps": "Recommended next steps",
+      "answerReview": "Answer review",
+      "question": "Question",
+      "score": "Score"
+    },
+    "actions": {
+      "start": "Start interview practice",
+      "starting": "Preparing questions",
+      "submitAnswer": "Evaluate answer",
+      "evaluating": "Evaluating answer",
+      "nextQuestion": "Continue to next question",
+      "finishSession": "Finish practice session",
+      "restart": "Start another session"
+    },
+    "validation": {
+      "required": "Enter the target role before starting.",
+      "focus": "Select at least one interview focus area.",
+      "backgroundLength": "Provide at least 30 characters about your professional background.",
+      "answerRequired": "Write an answer before submitting.",
+      "answerLength": "The answer is too short. Write at least 120 characters for a meaningful review.",
+      "requestError": "The interview coach could not process the request. Review the information and try again."
+    }
+  }
+}

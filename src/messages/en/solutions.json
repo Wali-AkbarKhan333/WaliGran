@@ -1,0 +1,64 @@
+{
+  "Solutions": {
+    "metadata": {
+      "title": "Career Services in Saudi Arabia | WaliGran",
+      "description": "Explore career services in Saudi Arabia for students, graduates, and professionals, including career consultation, CV writing, LinkedIn optimization, interview preparation, and job application support."
+    },
+    "hero": {
+      "eyebrow": "Career services",
+      "title": "Career Services and Professional Support in Saudi Arabia",
+      "description": "Get structured support for career planning, CVs, LinkedIn, interviews, job applications, and professional positioning based on your goals and next career step."
+    },
+    "filters": {
+      "searchLabel": "Search solutions",
+      "searchPlaceholder": "Search by service, outcome, or category",
+      "categoryLabel": "Solution category",
+      "allCategories": "All categories",
+      "submit": "Apply filters"
+    },
+    "results": {
+      "title": "Available solutions"
+    },
+    "cards": {
+      "outcomes": "Expected outcomes",
+      "view": "View solution"
+    },
+    "empty": {
+      "title": "No solutions found",
+      "description": "No published solutions match the current search and category filters.",
+      "clearFilters": "Clear filters"
+    }
+  },
+  "SolutionDetail": {
+    "breadcrumb": {
+      "home": "Home",
+      "solutions": "Solutions"
+    },
+    "pricing": {
+      "title": "Service Pricing",
+      "description": "Choose the option that best matches the support you need.",
+      "includedLabel": "CV customized for each vacancy",
+      "action": "Get started",
+      "note": ""
+    },
+    "sections": {
+      "overview": "Solution overview",
+      "audience": "Who this solution supports",
+      "outcomes": "Expected outcomes",
+      "features": "What the solution includes",
+      "process": "How the process works",
+      "deliverables": "What you receive"
+    },
+    "actions": {
+      "backToSolutions": "View all solutions"
+    },
+    "consultation": {
+      "title": "Ready to take the next step?",
+      "description": "Book a consultation to discuss your needs, objectives, and the most suitable professional support.",
+      "action": "Book a Consultation"
+    },
+    "disclaimer": "Service scope, delivery format, timelines, and final deliverables may vary according to the client's needs and the information available."
+  }
+}
+
+

@@ -1,0 +1,63 @@
+{
+  "CareerPaths": {
+    "metadata": {
+      "title": "Career Paths in Saudi Arabia | WaliGran",
+      "description": "Explore career paths in Saudi Arabia for students and graduates. Understand roles, skills, qualifications, certifications, work environments, and career progression."
+    },
+    "hero": {
+      "eyebrow": "Career exploration",
+      "title": "Explore Career Paths in Saudi Arabia",
+      "description": "Explore professional roles, required skills, qualifications, certifications, work environments, and career progression to make a more informed career choice."
+    },
+    "filters": {
+      "searchLabel": "Search career paths",
+      "searchPlaceholder": "Search by career, skill, or field",
+      "familyLabel": "Career family",
+      "allFamilies": "All career families",
+      "submit": "Apply filters"
+    },
+    "results": {
+      "title": "Available career paths"
+    },
+    "cards": {
+      "skills": "Core skills",
+      "view": "Explore career path"
+    },
+    "empty": {
+      "title": "No career paths found",
+      "description": "No published career paths match the current search and filtering options.",
+      "clearFilters": "Clear filters"
+    }
+  },
+  "CareerPathDetail": {
+    "breadcrumb": {
+      "home": "Home",
+      "careers": "Career Paths"
+    },
+    "sections": {
+      "overview": "Career overview",
+      "responsibilities": "Typical responsibilities",
+      "skills": "Skills and competencies",
+      "technicalSkills": "Technical skills",
+      "professionalSkills": "Professional skills",
+      "qualifications": "Qualifications",
+      "certifications": "Professional certifications",
+      "workEnvironment": "Typical work environments",
+      "progression": "Career progression",
+      "relatedCareers": "Related career paths"
+    },
+    "labels": {
+      "required": "Commonly required",
+      "useful": "Often useful"
+    },
+    "actions": {
+      "viewRelated": "Explore career path"
+    },
+    "consultation": {
+      "title": "Need help choosing your direction?",
+      "description": "A structured career consultation can help you assess your current position, clarify suitable paths, and create a practical development plan.",
+      "action": "Book a Consultation"
+    },
+    "disclaimer": "Career information is provided for educational and planning purposes. Responsibilities, qualifications, and progression can vary by employer, industry, and location."
+  }
+}

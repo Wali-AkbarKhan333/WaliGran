@@ -1,0 +1,116 @@
+{"Navigation": {
+  "homeLabel": "WaliGran homepage",
+
+  "groups": {
+    "explore": "Explore",
+    "services": "Services",
+    "careerTools": "Career Tools",
+    "support": "Support"
+  },
+  "sections": {
+    "careerPlanning": "Career Planning",
+    "applicationsBranding": "Applications & Branding",
+    "academicPortfolio": "Academic & Portfolio"
+  },
+
+  "links": {
+    "careerPaths": "Career Paths",
+    "industries": "Industries",
+    "cities": "Cities",
+    "companies": "Companies",
+    "universities": "Universities",
+
+    "careerConsultation": "Career Consultation",
+    "cvWriting": "CV Writing",
+    "interviewPreparation": "Interview Preparation",
+
+    "careerAdvisor": "Career Advisor",
+    "careerMatch": "Career Match",
+    "cvAnalyzer": "CV Analyzer",
+    "atsScanner": "ATS Scanner",
+    "coverLetter": "Cover Letter Builder",
+    "interviewCoach": "Interview Coach",
+    "skillsGap": "Skills Gap Assessment",
+
+    "resources": "Resources",
+    "consultation": "Book a Consultation",
+    "about": "About WaliGran",
+    "contact": "Contact Us",
+    "fypGuidance": "Graduation / Senior Project Guidance",
+    "linkedinOptimization": "LinkedIn Profile Optimization",
+    "pricing": "Pricing",
+    "jobInternshipSearch": "Job & Internship Search",
+    "jobApplicationSupport": "Job Application Support",
+    "careerRoadmap": "Career Roadmap",
+
+    "courseSelection": "Course Selection & Career Alignment",
+"coverLetterWriting": "Professional Cover Letter Writing",
+"portfolioReview": "GitHub & Portfolio Review"
+  },
+
+  "consultation": "Book a Consultation",
+  "changeLanguage": "Change language",
+  "openMenu": "Open navigation menu",
+  "closeMenu": "Close navigation menu",
+  "openSubmenu": "Open {name} submenu",
+  "closeSubmenu": "Close {name} submenu",
+  "primaryNavigation": "Primary navigation",
+  "mobileNavigation": "Mobile navigation"
+},
+  "Footer": {
+    "homeLabel": "WaliGran homepage",
+    "description": "A bilingual career platform in Saudi Arabia for career guidance, professional development, career paths, universities, companies, tools, and practical resources.",
+    "changeLanguage": "Change language",
+    "footerNavigationLabel": "Footer navigation",
+    "sections": {
+      "platform": "Platform",
+      "explore": "Explore",
+      "company": "Company",
+      "legal": "Legal"
+    },
+    "links": {
+      "solutions": "Solutions",
+      "careerPaths": "Career Paths",
+      "tools": "Career Tools",
+      "consultation": "Consultation",
+      "resources": "Resources",
+      "companies": "Companies",
+      "universities": "Universities",
+      "cities": "Cities",
+      "industries": "Industries",
+      "about": "About WaliGran",
+      "contact": "Contact",
+      "accessibility": "Accessibility",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use"
+    },
+    "copyright": "© {year} WaliGran. All rights reserved.",
+    "tagline": "Build a clearer professional future."
+  },
+  "Metadata": {
+    "home": {
+      "title": "Career Guidance in Saudi Arabia | WaliGran",
+      "description": "Get career guidance in Saudi Arabia for students, graduates, and professionals, including career planning, CV writing, LinkedIn, interviews, and job application support."
+    }
+  },
+  "Errors": {
+    "loading": {
+      "title": "Loading..."
+    },
+    "generic": {
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred.",
+      "retry": "Try again"
+    },
+    "404": {
+      "title": "Page not found",
+      "description": "The page you requested does not exist.",
+      "button": "Return Home"
+    }
+  },
+  "WhatsApp": {
+    "label": "Contact WaliGran on WhatsApp",
+    "expandedText": "Chat with us on WhatsApp",
+    "message": "Hello WaliGran, I would like to ask about your career services."
+  }
+}

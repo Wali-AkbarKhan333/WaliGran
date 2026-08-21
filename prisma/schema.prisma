@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ConsultationStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+model ConsultationRequest {
+  id String @id @default(cuid())
+
+  locale String
+
+  name  String
+  email String
+  phone String
+
+  userType         String
+  organizationName String?
+
+  service    String
+  targetArea String
+
+  preferredLanguage      String
+  preferredContactMethod String
+
+  background String
+  goals      String
+
+  preferredDate String?
+  preferredTime String?
+
+  status ConsultationStatus @default(NEW)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([phone])
+  @@index([service])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model ContactMessage {
+  id String @id @default(cuid())
+
+  locale String
+
+  name  String
+  email String
+  phone String
+
+  personType       String
+  organizationName String?
+
+  subject String
+  message String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([createdAt])
+}
+
+model NewsletterSubscriber {
+  id String @id @default(cuid())
+
+  email    String  @unique
+  locale   String
+  isActive Boolean @default(true)
+
+  subscribedAt   DateTime  @default(now())
+  unsubscribedAt DateTime?
+
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive])
+  @@index([subscribedAt])
+}

@@ -1,0 +1,55 @@
+{
+  "Cities": {
+    "metadata": {
+      "title": "Career Opportunities by City in Saudi Arabia | WaliGran",
+      "description": "Explore career opportunities by city in Saudi Arabia for students and graduates. Compare major industries, employers, skills, work environments, and career considerations."
+    },
+    "hero": {
+      "eyebrow": "City career guides",
+      "title": "Explore Career Opportunities by City in Saudi Arabia",
+      "description": "Compare major industries, employers, career areas, commonly valued skills, work environments, and practical considerations across Saudi cities."
+    },
+    "filters": {
+      "searchLabel": "Search cities",
+      "searchPlaceholder": "Search by city, industry, skill, or career area",
+      "regionLabel": "Region",
+      "allRegions": "All regions",
+      "submit": "Apply filters"
+    },
+    "results": {
+      "title": "Available city guides"
+    },
+    "cards": {
+      "careerAreas": "Major career areas",
+      "skills": "Commonly valued skills",
+      "view": "Explore city"
+    },
+    "empty": {
+      "title": "No cities found",
+      "description": "No published city guides match the current search and region filters.",
+      "clearFilters": "Clear filters"
+    }
+  },
+  "CityDetail": {
+    "breadcrumb": {
+      "home": "Home",
+      "cities": "Cities"
+    },
+    "sections": {
+      "overview": "City career overview",
+      "careerAreas": "Major career areas",
+      "considerations": "Professional and living considerations",
+      "commonSkills": "Commonly valued skills",
+      "workEnvironments": "Typical work environments"
+    },
+    "actions": {
+      "backToCities": "View all city guides"
+    },
+    "consultation": {
+      "title": "Considering a career move?",
+      "description": "A structured career consultation can help you compare locations, industries, opportunities, and development requirements before making a decision.",
+      "action": "Book a Consultation"
+    },
+    "disclaimer": "City and employment information is provided for general career-planning purposes. Opportunities, costs, requirements, and market conditions may change over time."
+  }
+}

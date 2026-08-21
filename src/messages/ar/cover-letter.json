@@ -1,0 +1,60 @@
+{
+  "CoverLetterBuilder": {
+    "form": {
+      "title": "أنشئ خطاب تقديم مخصصاً",
+      "description": "قدم معلومات صحيحة عن خلفيتك وإنجازاتك ودافعك والوظيفة المستهدفة. راجع الخطاب الناتج وخصصه قبل التقديم.",
+      "applicantName": "الاسم الكامل",
+      "applicantNamePlaceholder": "أدخل اسمك الكامل",
+      "targetRole": "الوظيفة المستهدفة",
+      "targetRolePlaceholder": "مثال: مهندس برمجيات",
+      "companyName": "اسم الشركة",
+      "companyNamePlaceholder": "أدخل اسم جهة العمل أو المؤسسة",
+      "experienceLevel": "مستوى الخبرة",
+      "tone": "أسلوب الكتابة",
+      "professionalSummary": "الخلفية المهنية",
+      "professionalSummaryPlaceholder": "لخص تعليمك وخبرتك وتخصصك واتجاهك المهني.",
+      "keySkills": "المهارات ذات الصلة",
+      "keySkillsPlaceholder": "اذكر المهارات الأكثر ارتباطاً بالوظيفة المستهدفة.",
+      "achievements": "أقوى الإنجازات",
+      "achievementsPlaceholder": "صف المشاريع أو النتائج أو المسؤوليات أو الإنجازات القابلة للقياس أو الأدلة العملية.",
+      "motivation": "سبب اهتمامك بالفرصة",
+      "motivationPlaceholder": "وضح سبب ارتباط الوظيفة أو الشركة أو القطاع أو طبيعة العمل بأهدافك.",
+      "jobDescription": "الوصف الوظيفي المستهدف",
+      "jobDescriptionPlaceholder": "اختياري: الصق الوصف الوظيفي لتحسين توافق المصطلحات."
+    },
+    "experience": {
+      "student": "طالب",
+      "graduate": "خريج",
+      "junior": "مهني مبتدئ",
+      "midLevel": "مهني متوسط الخبرة",
+      "senior": "مهني خبير"
+    },
+    "tones": {
+      "professional": "مهني",
+      "confident": "واثق",
+      "concise": "مختصر",
+      "enthusiastic": "متحمس"
+    },
+    "actions": {
+      "generate": "إنشاء خطاب التقديم",
+      "generating": "جارٍ إنشاء الخطاب",
+      "copy": "نسخ الخطاب",
+      "copied": "تم النسخ",
+      "restart": "إنشاء خطاب آخر"
+    },
+    "validation": {
+      "required": "أكمل جميع الحقول المطلوبة قبل إنشاء الخطاب.",
+      "minimumDetail": "قدم 20 حرفاً على الأقل في حقول الخلفية والمهارات والإنجازات والدافع.",
+      "requestError": "تعذر إنشاء خطاب التقديم. راجع المعلومات وحاول مرة أخرى."
+    },
+    "result": {
+      "title": "خطاب التقديم الناتج",
+      "wordCount": "عدد الكلمات",
+      "generatedLetter": "خطاب التقديم",
+      "matchedKeywords": "كلمات وظيفية تم تضمينها",
+      "missingKeywords": "كلمات وظيفية قد تكون مفقودة",
+      "recommendations": "راجع قبل التقديم",
+      "noKeywords": "لم يتم تحديد كلمات من الوصف الوظيفي."
+    }
+  }
+}

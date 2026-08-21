@@ -1,0 +1,71 @@
+{
+  "AtsScanner": {
+    "form": {
+      "title": "Scan your CV against a job description",
+      "description": "Paste the complete CV and target job description. The scanner will compare terminology, evidence, readability, and common formatting risks.",
+      "cvText": "CV text",
+      "cvTextPlaceholder": "Paste the complete CV text, including headings, experience, education, skills, projects, and certifications.",
+      "targetRole": "Target role",
+      "targetRolePlaceholder": "For example: Software Engineer, Data Analyst, Project Coordinator",
+      "jobDescription": "Target job description",
+      "jobDescriptionPlaceholder": "Paste the complete job description, including responsibilities, required skills, qualifications, and preferred experience.",
+      "experienceLevel": "Experience level"
+    },
+    "experience": {
+      "student": "Student",
+      "graduate": "Graduate",
+      "junior": "Junior professional",
+      "midLevel": "Mid-level professional",
+      "senior": "Senior professional"
+    },
+    "actions": {
+      "scan": "Scan CV",
+      "scanning": "Scanning CV"
+    },
+    "validation": {
+      "required": "Paste the CV and job description and enter the target role.",
+      "cvLength": "The CV text is too short. Paste at least 250 characters.",
+      "jobLength": "The job description is too short. Paste at least 150 characters.",
+      "requestError": "The ATS comparison could not be processed. Review the content and try again."
+    },
+    "results": {
+      "title": "Your ATS comparison",
+      "overallScore": "Estimated ATS alignment",
+      "keywordScore": "Keyword alignment",
+      "formattingScore": "Formatting and parsing",
+      "evidenceScore": "Evidence and achievements",
+      "readabilityScore": "Readability and clarity",
+      "cvWordCount": "CV word count",
+      "jobWordCount": "Job-description word count",
+      "detailedReview": "Detailed comparison",
+      "strengths": "Current strengths",
+      "improvements": "Priority improvements",
+      "recommendations": "Recommended revisions",
+      "matchedKeywords": "Matched keywords",
+      "missingKeywords": "Potentially missing keywords",
+      "keywordImportance": "Importance",
+      "cvOccurrences": "CV count",
+      "jobOccurrences": "Job count",
+      "noKeywords": "No relevant keywords were identified.",
+      "restart": "Scan another CV"
+    },
+    "documentUpload": {
+      "label": "Upload your CV",
+      "description": "Upload a PDF, DOCX, or TXT document. The readable text will be extracted and placed in the CV text field for review.",
+      "chooseFile": "Choose document",
+      "replaceFile": "Replace document",
+      "removeFile": "Remove document",
+      "extracting": "Extracting text",
+      "extracted": "Document text extracted",
+      "supportedFiles": "Supported: PDF, DOCX, TXT",
+      "maximumSize": "Maximum size: 5 MB",
+      "fileName": "File name",
+      "fileType": "File type",
+      "pageCount": "Pages",
+      "wordCount": "Extracted words",
+      "invalidType": "Only PDF, DOCX, and TXT files are supported.",
+      "tooLarge": "The selected file exceeds the 5 MB limit.",
+      "extractionError": "The document text could not be extracted."
+    }
+  }
+}

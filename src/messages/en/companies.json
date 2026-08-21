@@ -1,0 +1,64 @@
+{
+  "Companies": {
+    "metadata": {
+      "title": "Companies and Employers in Saudi Arabia | WaliGran",
+      "description": "Explore companies and major employers in Saudi Arabia for students, graduates, and professionals. Compare career areas, valued skills, work environments, candidate profiles, and hiring considerations."
+    },
+    "hero": {
+      "eyebrow": "Company career profiles",
+      "title": "Explore Companies and Employers in Saudi Arabia",
+      "description": "Understand major employers, the career areas they offer, the skills they value, their work environments, and important considerations before targeting an organization."
+    },
+    "filters": {
+      "searchLabel": "Search companies",
+      "searchPlaceholder": "Search by company, skill, career area, or sector",
+      "categoryLabel": "Company category",
+      "allCategories": "All categories",
+      "ownershipLabel": "Ownership type",
+      "allOwnershipTypes": "All ownership types",
+      "submit": "Apply filters"
+    },
+    "results": {
+      "title": "Available company profiles"
+    },
+    "cards": {
+      "careerAreas": "Major career areas",
+      "skills": "Commonly valued skills",
+      "view": "Explore company"
+    },
+    "empty": {
+      "title": "No companies found",
+      "description": "No published company profiles match the current search, category, and ownership filters.",
+      "clearFilters": "Clear filters"
+    }
+  },
+  "CompanyDetail": {
+    "breadcrumb": {
+      "home": "Home",
+      "companies": "Companies"
+    },
+    "meta": {
+      "founded": "Founded"
+    },
+    "sections": {
+      "overview": "Company overview",
+      "careerAreas": "Major career areas",
+      "hiringConsiderations": "Hiring considerations",
+      "commonSkills": "Commonly valued skills",
+      "candidateProfiles": "Relevant candidate profiles",
+      "workEnvironments": "Typical work environments",
+      "relatedCompanies": "Related company profiles"
+    },
+    "actions": {
+      "companyWebsite": "Visit company website",
+      "viewRelated": "Explore company",
+      "backToCompanies": "View all companies"
+    },
+    "consultation": {
+      "title": "Preparing to target this employer?",
+      "description": "A structured consultation can help you assess your suitability, identify gaps, strengthen your professional positioning, and prepare a focused application.",
+      "action": "Book a Consultation"
+    },
+    "disclaimer": "This profile is provided for general career-planning purposes and does not represent the employer. Hiring requirements, vacancies, processes, and organizational information may change."
+  }
+}

@@ -1,0 +1,177 @@
+﻿{
+  "PricingPage": {
+    "metadata": {
+      "title": "Career Services Pricing in Saudi Arabia | WaliGran",
+      "description": "View WaliGran pricing for career consultation, CV writing, LinkedIn optimization, job search support, interview preparation, project guidance, and career tools in Saudi Arabia."
+    },
+    
+    "eyebrow": "Career services pricing",
+    "title": "Clear Pricing for Career and Professional Support",
+    "description": "Compare career consultation, CV, LinkedIn, job-search, interview, portfolio, academic-project guidance, and career-tool options based on the support you need.",
+    "categories": {
+      "career": {
+        "eyebrow": "Career Strategy",
+        "title": "Career guidance and planning",
+        "description": "Structured support for choosing your direction, building a roadmap, and making better education and career decisions."
+      },
+      "branding": {
+        "eyebrow": "CV & Professional Branding",
+        "title": "Strengthen how you present yourself",
+        "description": "Professional CV, cover letter, LinkedIn, and job-specific application support."
+      },
+      "jobSearch": {
+        "eyebrow": "Job Search",
+        "title": "Find and apply to better opportunities",
+        "description": "Support for job and internship search, applications, and interview preparation."
+      },
+      "academic": {
+        "eyebrow": "Graduation & Senior Projects",
+        "title": "Turn academic projects into career value",
+        "description": "Structured guidance for graduation and senior projects covering direction, scope, implementation planning, documentation review, presentation preparation, and career alignment."
+      },
+      "portfolio": {
+        "eyebrow": "Portfolio",
+        "title": "Improve your professional portfolio",
+        "description": "Review and improve how your projects, GitHub profile, and technical work are presented."
+      },
+      "freeTools": {
+        "eyebrow": "Career Tools",
+        "title": "Explore WaliGran career tools",
+        "description": "Use available career tools to explore career options, review your CV, identify skills gaps, and prepare for applications and interviews without a service fee."
+      }
+    },
+
+    "services": {
+      "careerConsultation": {
+        "title": "Career Consultation & Guidance",
+        "description": "One-to-one guidance for clarifying your direction, evaluating options, and planning practical next steps."
+      },
+      "careerRoadmap": {
+        "title": "Career Roadmap",
+        "description": "A structured 12–24 month roadmap covering skills, certifications, projects, internships, and career milestones."
+      },
+      "courseSelection": {
+        "title": "Course Selection & Career Alignment",
+        "description": "Choose courses and learning paths that support your target role and long-term career goals."
+      },
+
+      "cvWriting": {
+        "title": "Professional ATS-Friendly CV Writing",
+        "description": "A clear, professional, ATS-friendly CV structured around your background, achievements, strengths, and target roles."
+      },
+      "cvCustomization": {
+        "title": "CV Customization for a Specific Job",
+        "description": "Tailor your CV for a specific vacancy using the role description, requirements, and relevant keywords."
+      },
+      "coverLetterWriting": {
+        "title": "Cover Letter Writing",
+        "description": "A tailored professional cover letter written for a specific role or opportunity."
+      },
+      "linkedinCreation": {
+        "title": "LinkedIn Creation + Optimization",
+        "description": "Create or fully optimize your LinkedIn headline, About section, experience, projects, skills, and positioning."
+      },
+      "linkedinReview": {
+        "title": "LinkedIn Review & Suggestions",
+        "description": "Review your existing LinkedIn profile and receive practical recommendations for improvement."
+      },
+
+      "jobSearchStrategy": {
+        "title": "Job & Internship Search Strategy",
+        "description": "Define target roles, suitable employers, search channels, and a practical weekly search routine."
+      },
+      "applications5": {
+        "title": "5 Targeted Job Applications",
+        "description": "We identify suitable roles and, with your approval, prepare and submit 5 targeted applications with job-specific CV customization."
+      },
+      "applications10": {
+        "title": "10 Targeted Job Applications",
+        "description": "We identify suitable roles and, with your approval, prepare and submit 10 targeted applications with job-specific CV customization."
+      },
+      "applications20": {
+        "title": "20 Targeted Job Applications",
+        "description": "We identify suitable roles and, with your approval, prepare and submit 20 targeted applications with job-specific CV customization."
+      },
+      "mockInterview": {
+        "title": "Mock Interview Session",
+        "description": "One-to-one interview preparation covering HR questions, role-related questions, feedback, and improvement guidance."
+      },
+
+      "fypDirection": {
+        "title": "Graduation / Senior Project Direction & Planning",
+        "description": "Choose an industry-relevant project, define a realistic scope, plan the research or technical direction, and align the project with your skills and career goals."
+      },
+      "fypEndToEnd": {
+        "title": "Graduation / Senior Project Mentoring",
+        "description": "Structured mentoring from project planning through implementation reviews, documentation feedback, testing guidance, and presentation preparation while the student remains responsible for completing and submitting the academic work."
+      },
+
+      "portfolioReview": {
+        "title": "GitHub & Portfolio Review",
+        "description": "Review projects, GitHub repositories, README files, portfolio presentation, and recommendations for improvement."
+      },
+
+      "careerAdvisor": {
+        "title": "Career Advisor",
+        "description": "Get structured career guidance using the WaliGran career advisor tool."
+      },
+      "careerMatch": {
+        "title": "Career Match",
+        "description": "Explore career paths that align with your interests, strengths, and preferences."
+      },
+      "atsScanner": {
+        "title": "ATS Scanner",
+        "description": "Review your CV for common ATS-friendly formatting, content alignment, and job-related requirements."
+      },
+      "cvAnalyzer": {
+        "title": "CV Analyzer",
+        "description": "Analyze your CV structure, content, strengths, and areas for improvement."
+      },
+      "skillsGap": {
+        "title": "Skills Gap Assessment",
+        "description": "Identify the gap between your current skills and your target role."
+      },
+      "interviewCoach": {
+        "title": "Interview Coach",
+        "description": "Practice interview questions and receive structured feedback on your answers."
+      },
+      "coverLetterGenerator": {
+        "title": "Cover Letter Generator",
+        "description": "Generate a structured starting point for a job-specific cover letter."
+      }
+    },
+
+    "labels": {
+      "free": "Free",
+      "sar": "SAR",
+      "from": "From",
+      "to": "to",
+      "popular": "Popular"
+    },
+
+    "actions": {
+      "viewService": "View Service",
+      "availService": "Avail Service",
+      "openTool": "Open Tool"
+    },
+
+    "notes": {
+      "applicationCvNote": "Each application package includes job-specific customization of an existing professional base CV. If a new ATS-friendly base CV must be prepared first, the 250 SAR CV writing fee applies separately.",
+      "fypScopeNote": "Graduation and senior project mentoring fees depend on the project scope, required technologies, complexity, mentoring requirements, and expected support."
+    },
+
+    "important": {
+      "title": "Important pricing notes",
+      "cvRule": "Job application packages include tailoring an existing professional base CV for each vacancy. If a new ATS-friendly base CV must be created first, professional CV writing is charged separately at 250 SAR.",
+"fypRule": "Graduation and senior project mentoring ranges from 1500 to 3000 SAR depending on the requirements, scope, technologies, complexity, and level of guidance needed. Students remain responsible for completing and submitting their assessed academic work.",
+      "scopeRule": "Prices listed here cover the stated scope. Additional requirements or substantially expanded work may require a separate quotation."
+    },
+
+    "cta": {
+      "title": "Not sure which service you need?",
+      "description": "Tell us your current situation and goal. We can help you choose the most suitable service before you pay.",
+      "consultation": "Book a Consultation",
+      "contact": "Contact Us"
+    }
+  }
+}
