@@ -34,7 +34,7 @@ export async function generateMetadata({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://waligran.com";
+    "https://www.waligran.com";
 
   const pageUrl =
     `${siteUrl}/${currentLocale}/resources`;
@@ -143,4 +143,3 @@ export default async function ResourcesRoute({
     />
   );
 }
-

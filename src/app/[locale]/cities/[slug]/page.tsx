@@ -22,6 +22,8 @@ interface CityRouteProps {
   }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const cities =
     await cityRepository.getAll();
@@ -55,7 +57,7 @@ export async function generateMetadata({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://waligran.com";
+    "https://www.waligran.com";
 
   const pageUrl =
     `${siteUrl}/${currentLocale}/cities/${city.slug}`;
@@ -184,7 +186,7 @@ export default async function CityRoute({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://waligran.com";
+    "https://www.waligran.com";
 
   const pageUrl =
     `${siteUrl}/${currentLocale}/cities/${city.slug}`;

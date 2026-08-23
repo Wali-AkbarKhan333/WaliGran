@@ -26,6 +26,8 @@ interface SolutionRouteProps {
   }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const solutions =
     await solutionRepository.getAll();
@@ -59,7 +61,7 @@ export async function generateMetadata({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://waligran.com";
+    "https://www.waligran.com";
 
   const pageUrl =
     `${siteUrl}/${currentLocale}/solutions/${solution.slug}`;
@@ -187,7 +189,7 @@ export default async function SolutionRoute({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://waligran.com";
+    "https://www.waligran.com";
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -472,4 +474,3 @@ function formatSolutionPrice(
 
   return `${item.price ?? 0} ${currency}`;
 }
-

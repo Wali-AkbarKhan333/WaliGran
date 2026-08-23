@@ -23,6 +23,8 @@ interface UniversityRouteProps {
   }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const universities =
     await universityRepository.getAll();
@@ -58,7 +60,7 @@ export async function generateMetadata({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://waligran.com";
+    "https://www.waligran.com";
 
   const pageUrl =
     `${siteUrl}/${currentLocale}/universities/${university.slug}`;
@@ -194,7 +196,7 @@ export default async function UniversityRoute({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://waligran.com";
+    "https://www.waligran.com";
 
   const pageUrl =
     `${siteUrl}/${currentLocale}/universities/${university.slug}`;

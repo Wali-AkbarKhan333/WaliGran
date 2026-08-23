@@ -22,6 +22,8 @@ interface ResourceRouteProps {
   }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const resources =
     await resourceRepository.getAll();
@@ -54,7 +56,7 @@ export async function generateMetadata({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://waligran.com";
+    "https://www.waligran.com";
 
   const pageUrl =
     `${siteUrl}/${currentLocale}/resources/${resource.slug}`;
@@ -194,7 +196,7 @@ export default async function ResourceRoute({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://waligran.com";
+    "https://www.waligran.com";
 
   const structuredData = {
     "@context": "https://schema.org",

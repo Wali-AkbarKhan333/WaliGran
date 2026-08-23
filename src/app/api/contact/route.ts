@@ -144,10 +144,17 @@ export async function POST(
     console.error(
       "CONTACT API ERROR:",
       error
-    ),
+    );
+
+    return NextResponse.json(
+      {
+        error:
+          "The contact message could not be processed.",
+      },
       {
         status: 500,
-      };
+      }
+    );
 
   }
   

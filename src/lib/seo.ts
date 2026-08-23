@@ -14,7 +14,7 @@ const SITE_NAME = "WaliGran";
 
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://waligran.com"
+  "https://www.waligran.com"
 ).replace(/\/+$/, "");
 
 const SOCIAL_IMAGE =

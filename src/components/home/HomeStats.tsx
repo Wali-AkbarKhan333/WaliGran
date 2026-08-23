@@ -179,7 +179,7 @@ function AnimatedStatValue({
   isVisible,
   delay,
 }: Readonly<AnimatedStatValueProps>) {
-  const [displayValue, setDisplayValue] = useState("0");
+  const [displayValue, setDisplayValue] = useState(value);
 
   useEffect(() => {
     if (!isVisible) {
@@ -206,6 +206,7 @@ function AnimatedStatValue({
 
   return (
     <Typography
+      as="span"
       variant="display"
       className={cn(
         "break-words",

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import {
@@ -16,12 +17,38 @@ import { getTranslations } from "next-intl/server";
 
 import { FloatingWhatsAppButton } from "@/components/common/FloatingWhatsAppButton";
 
+import "../globals.css";
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://www.waligran.com";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  applicationName: "WaliGran",
+  authors: [
+    {
+      name: "WaliGran",
+      url: siteUrl,
+    },
+  ],
+  creator: "WaliGran",
+  publisher: "WaliGran",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+};
+
 interface LocaleLayoutProps {
   children: ReactNode;
   params: Promise<{
     locale: string;
   }>;
 }
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({
@@ -51,25 +78,32 @@ export default async function LocaleLayout({
     locale === "ar" ? "ar" : "en";
 
   return (
-    <NextIntlClientProvider messages={messages}>
-  <div className="flex min-h-screen flex-col">
-    <Header locale={locale} />
+    <html
+      lang={safeLocale}
+      dir={safeLocale === "ar" ? "rtl" : "ltr"}
+    >
+      <body>
+        <NextIntlClientProvider messages={messages}>
+          <div className="flex min-h-screen flex-col">
+            <Header locale={safeLocale} />
 
-    <div className="flex-1">
-      {children}
-    </div>
+            <div className="flex-1">
+              {children}
+            </div>
 
-    <Footer locale={locale} />
+            <Footer locale={safeLocale} />
 
-    <FloatingWhatsAppButton
-  locale={safeLocale}
-  label={whatsappT("label")}
-  expandedText={whatsappT(
-    "expandedText"
-  )}
-  message={whatsappT("message")}
-/>
-  </div>
-</NextIntlClientProvider>
+            <FloatingWhatsAppButton
+              locale={safeLocale}
+              label={whatsappT("label")}
+              expandedText={whatsappT(
+                "expandedText"
+              )}
+              message={whatsappT("message")}
+            />
+          </div>
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }

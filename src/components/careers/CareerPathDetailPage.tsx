@@ -27,7 +27,6 @@ import {
     getLocalizedList,
     getLocalizedText,
   } from "@/lib/localization";
-  import { cn } from "@/lib/utils";
   import type { CareerPath } from "@/types/career-path";
   import type { Locale } from "@/types/common";
   
@@ -86,23 +85,23 @@ import {
             >
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
-                  <a
+                  <Link
                     href="/"
                     className="hover:text-[var(--color-primary)]"
                   >
                     {translations.breadcrumbHome}
-                  </a>
+                  </Link>
                 </li>
   
                 <li aria-hidden="true">/</li>
   
                 <li>
-                  <a
+                  <Link
                     href="/career-paths"
                     className="hover:text-[var(--color-primary)]"
                   >
                     {translations.breadcrumbCareers}
-                  </a>
+                  </Link>
                 </li>
   
                 <li aria-hidden="true">/</li>

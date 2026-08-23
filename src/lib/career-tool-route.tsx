@@ -59,7 +59,7 @@ export async function createCareerToolMetadata({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://waligran.com";
+    "https://www.waligran.com";
 
   const pageUrl =
     `${siteUrl}/${currentLocale}/tools/${tool.slug}`;
@@ -254,7 +254,7 @@ export async function renderCareerToolPage({
     disclaimer: t("disclaimer"),
   };
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://waligran.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.waligran.com";
 
   const pageUrl = `${siteUrl}/${currentLocale}/tools/${tool.slug}`;
 

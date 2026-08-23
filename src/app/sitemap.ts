@@ -14,7 +14,7 @@ import {
 
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://waligran.com"
+  "https://www.waligran.com"
 ).replace(/\/+$/, "");
 
 const locales = [
@@ -71,65 +71,83 @@ export default async function sitemap():
 
   const dynamicRoutes = [
     ...careerPaths.map(
-      (item) =>
-        `/career-paths/${item.slug}`
+      (item) => ({
+        path: `/career-paths/${item.slug}`,
+        lastModified: new Date(item.updatedAt),
+      })
     ),
 
     ...cities.map(
-      (item) =>
-        `/cities/${item.slug}`
+      (item) => ({
+        path: `/cities/${item.slug}`,
+        lastModified: new Date(item.updatedAt),
+      })
     ),
 
     ...companies.map(
-      (item) =>
-        `/companies/${item.slug}`
+      (item) => ({
+        path: `/companies/${item.slug}`,
+        lastModified: new Date(item.updatedAt),
+      })
     ),
 
     ...industries.map(
-      (item) =>
-        `/industries/${item.slug}`
+      (item) => ({
+        path: `/industries/${item.slug}`,
+        lastModified: new Date(item.updatedAt),
+      })
     ),
 
     ...resources.map(
-      (item) =>
-        `/resources/${item.slug}`
+      (item) => ({
+        path: `/resources/${item.slug}`,
+        lastModified: new Date(item.updatedAt),
+      })
     ),
 
     ...solutions.map(
-      (item) =>
-        `/solutions/${item.slug}`
+      (item) => ({
+        path: `/solutions/${item.slug}`,
+        lastModified: new Date(item.updatedAt),
+      })
     ),
 
     ...universities.map(
-      (item) =>
-        `/universities/${item.slug}`
+      (item) => ({
+        path: `/universities/${item.slug}`,
+        lastModified: new Date(item.updatedAt),
+      })
     ),
   ];
 
   const routes = [
-    ...staticRoutes,
+    ...staticRoutes.map((path) => ({
+      path,
+      lastModified: undefined,
+    })),
     ...dynamicRoutes,
   ];
 
   return routes.flatMap(
-    (route): MetadataRoute.Sitemap =>
+    ({ path, lastModified }): MetadataRoute.Sitemap =>
       locales.map((locale) => {
         const url =
-          `${siteUrl}/${locale}${route}`;
+          `${siteUrl}/${locale}${path}`;
 
         return {
           url,
+          lastModified,
 
           alternates: {
             languages: {
               en:
-                `${siteUrl}/en${route}`,
+                `${siteUrl}/en${path}`,
 
               ar:
-                `${siteUrl}/ar${route}`,
+                `${siteUrl}/ar${path}`,
 
               "x-default":
-                `${siteUrl}/ar${route}`,
+                `${siteUrl}/ar${path}`,
             },
           },
         };

@@ -24,6 +24,8 @@ interface CareerPathRouteProps {
   }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const careerPaths =
     await careerPathRepository.getAll();
@@ -56,7 +58,7 @@ export async function generateMetadata({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://waligran.com";
+    "https://www.waligran.com";
 
   const pageUrl =
     `${siteUrl}/${currentLocale}/career-paths/${careerPath.slug}`;
@@ -189,7 +191,7 @@ export default async function CareerPathRoute({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://waligran.com";
+    "https://www.waligran.com";
 
   const structuredData = {
     "@context": "https://schema.org",

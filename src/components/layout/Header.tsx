@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 
 import { Container } from "@/components/layout/Container";
 import { DesktopNavigation } from "@/components/navigation/DesktopNavigation";
@@ -147,11 +148,13 @@ export async function Header({ locale }: Readonly<HeaderProps>) {
               <Search aria-hidden="true" className="h-5 w-5" />
             </Link>
 
-            <LanguageSwitcher
-              locale={locale}
-              label={t("changeLanguage")}
-              className="hidden sm:inline-flex"
-            />
+            <Suspense fallback={null}>
+              <LanguageSwitcher
+                locale={locale}
+                label={t("changeLanguage")}
+                className="hidden sm:inline-flex"
+              />
+            </Suspense>
 
             <Link
               href="/consultation"
@@ -188,11 +191,13 @@ export async function Header({ locale }: Readonly<HeaderProps>) {
           </div>
         </div>
 
-        <LanguageSwitcher
-          locale={locale}
-          label={t("changeLanguage")}
-          className="mb-3 sm:hidden"
-        />
+        <Suspense fallback={null}>
+          <LanguageSwitcher
+            locale={locale}
+            label={t("changeLanguage")}
+            className="mb-3 sm:hidden"
+          />
+        </Suspense>
       </Container>
     </header>
   );

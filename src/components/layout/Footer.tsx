@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 
 import { Container } from "@/components/layout/Container";
 import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher";
@@ -75,18 +76,20 @@ export async function Footer({
             </p>
 
             <div className="mt-6">
-              <LanguageSwitcher
-                locale={locale}
-                label={t("changeLanguage")}
-                className={cn(
-                  "border border-[var(--gray-700)]",
-                  "text-[var(--gray-200)]",
-                  "hover:bg-[var(--gray-800)]",
-                  "hover:text-white",
-                  "focus-visible:ring-white",
-                  "focus-visible:ring-offset-[var(--gray-900)]"
-                )}
-              />
+              <Suspense fallback={null}>
+                <LanguageSwitcher
+                  locale={locale}
+                  label={t("changeLanguage")}
+                  className={cn(
+                    "border border-[var(--gray-700)]",
+                    "text-[var(--gray-200)]",
+                    "hover:bg-[var(--gray-800)]",
+                    "hover:text-white",
+                    "focus-visible:ring-white",
+                    "focus-visible:ring-offset-[var(--gray-900)]"
+                  )}
+                />
+              </Suspense>
             </div>
           </div>
 

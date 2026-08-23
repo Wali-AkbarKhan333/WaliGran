@@ -8,6 +8,7 @@ import {
   getTranslations,
   setRequestLocale,
 } from "next-intl/server";
+import { Suspense } from "react";
 import { createPageMetadata } from "@/lib/seo";
 
 import {
@@ -274,10 +275,19 @@ selectedPrice: formT(
           />
         </aside>
 
-        <ConsultationForm
-          locale={safeLocale}
-          translations={formTranslations}
-        />
+        <Suspense
+          fallback={
+            <div
+              aria-hidden="true"
+              className="min-h-[40rem] rounded-[var(--radius-lg)] border border-[var(--border-color)] bg-[var(--background-card)]"
+            />
+          }
+        >
+          <ConsultationForm
+            locale={safeLocale}
+            translations={formTranslations}
+          />
+        </Suspense>
       </section>
     </main>
   );
