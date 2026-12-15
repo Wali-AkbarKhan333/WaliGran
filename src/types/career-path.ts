@@ -1,4 +1,5 @@
 import type {
+    GuideContent,
     EntityReference,
     LocalizedStringList,
     LocalizedText,
@@ -32,7 +33,7 @@ import type {
     description?: LocalizedText;
   }
   
-  export interface CareerPath {
+  export interface CareerPath extends GuideContent {
     id: string;
     slug: string;
     status: PublicationStatus;

@@ -1,4 +1,5 @@
 import type {
+    GuideContent,
     LocalizedStringList,
     LocalizedText,
     PublicationStatus,
@@ -43,7 +44,7 @@ import type {
     description: LocalizedText;
   }
   
-  export interface CareerTool {
+  export interface CareerTool extends GuideContent {
     id: string;
     slug: string;
     status: PublicationStatus;

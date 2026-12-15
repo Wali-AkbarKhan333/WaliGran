@@ -1,4 +1,5 @@
 import type {
+    GuideContent,
     LocalizedStringList,
     LocalizedText,
     PublicationStatus,
@@ -31,7 +32,7 @@ import type {
     role: LocalizedText;
   }
   
-  export interface Resource {
+  export interface Resource extends GuideContent {
     id: string;
     slug: string;
     status: PublicationStatus;

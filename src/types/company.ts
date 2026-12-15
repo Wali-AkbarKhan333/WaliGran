@@ -1,4 +1,5 @@
 import type {
+    GuideContent,
     LocalizedStringList,
     LocalizedText,
     PublicationStatus,
@@ -33,7 +34,7 @@ import type {
     description: LocalizedText;
   }
   
-  export interface Company {
+  export interface Company extends GuideContent {
     id: string;
     slug: string;
     status: PublicationStatus;

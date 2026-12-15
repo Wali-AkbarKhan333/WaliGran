@@ -8,6 +8,8 @@ import type {
   import { Link } from "@/i18n/navigation";
   
   export type ButtonVariant =
+    | "accent"
+    | "onDark"
     | "primary"
     | "secondary"
     | "outline"
@@ -60,6 +62,24 @@ import type {
   ].join(" ");
   
   const variantClasses: Record<ButtonVariant, string> = {
+    /** Main action on dark backgrounds. */
+    accent: [
+      "border-[var(--color-accent)]",
+      "bg-[var(--color-accent)]",
+      "text-[#1b1304]",
+      "hover:border-[#ffc861]",
+      "hover:bg-[#ffc861]",
+    ].join(" "),
+    
+    /** Second action on dark backgrounds. */
+    onDark: [
+      "border-white/60",
+      "bg-transparent",
+      "text-white",
+      "hover:border-white",
+      "hover:bg-white/10",
+    ].join(" "),
+    
     primary: [
       "border-[var(--color-primary)]",
       "bg-[var(--color-primary)]",
