@@ -7,6 +7,8 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+import { trackEvent } from "@/lib/analytics";
+
 type ContactPersonType =
   | "student"
   | "employee"
@@ -176,6 +178,10 @@ export function ContactForm({
             translations.requestError
         );
       }
+
+      trackEvent("contact_submitted", {
+        locale,
+      });
 
       setIsSubmitted(true);
       setValues(initialValues);

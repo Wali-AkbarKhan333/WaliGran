@@ -1,4 +1,5 @@
 ﻿import { NextResponse } from "next/server";
+import { notifyNewLead } from "@/lib/lead-notifications";
 import { prisma } from "@/lib/prisma";
 
 type ContactPersonType =
@@ -81,21 +82,6 @@ export async function POST(
       );
     }
 
-    /*
-     * Validated payload:
-     *
-     * name
-     * email
-     * phone
-     * personType
-     * organizationName
-     * subject
-     * message
-     *
-     * Connect this data to an email provider,
-     * CRM, WhatsApp workflow, or database
-     * before production deployment.
-     */
     const contactData = {
       locale:
         body.locale === "ar"
@@ -125,15 +111,47 @@ export async function POST(
         String(body.message).trim(),
     };
     
-    const contactMessage =
-      await prisma.contactMessage.create({
-        data: contactData,
-      });
-    
+    let messageId: string | null = null;
+
+    try {
+      const contactMessage =
+        await prisma.contactMessage.create({
+          data: contactData,
+        });
+
+      messageId = contactMessage.id;
+    } catch (databaseError) {
+      console.error(
+        "CONTACT API DATABASE ERROR:",
+        databaseError
+      );
+    }
+
+    const notification = await notifyNewLead({
+      kind: "contact",
+      name: contactData.name,
+      email: contactData.email,
+      phone: contactData.phone,
+      locale: contactData.locale,
+      recordId: messageId,
+      fields: [
+        ["Person type", contactData.personType],
+        ["Organization", contactData.organizationName],
+        ["Subject", contactData.subject],
+        ["Message", contactData.message],
+      ],
+    });
+
+    if (!messageId && !notification.delivered) {
+      throw new Error(
+        "Contact message was neither saved nor forwarded."
+      );
+    }
+
     return NextResponse.json(
       {
         success: true,
-        messageId: contactMessage.id,
+        messageId,
       },
       {
         status: 201,

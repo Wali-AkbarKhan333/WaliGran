@@ -11,6 +11,7 @@ import {
 } from "react";
 
 import { Typography } from "@/components/ui/Typography";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 interface HomeNewsletterProps {
@@ -102,6 +103,10 @@ try {
 
     return;
   }
+
+  trackEvent("newsletter_subscribed", {
+    locale,
+  });
 
   setIsSubmitted(true);
   setEmail("");

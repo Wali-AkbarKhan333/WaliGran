@@ -1,4 +1,5 @@
 ﻿import { NextResponse } from "next/server";
+import { notifyNewLead } from "@/lib/lead-notifications";
 import { prisma } from "@/lib/prisma";
 
 const userTypes = [
@@ -211,41 +212,64 @@ export async function POST(
         ).trim() || null,
     };
 
-    /*
-     * The request is valid here.
-     *
-     * Later we can connect this payload
-     * to email, WhatsApp, CRM, a database,
-     * or another notification system.
-     */
+    let requestId: string | null = null;
 
-    const consultation =
-    await prisma.consultationRequest.create({
-      data: consultationData,
+    try {
+      const consultation =
+        await prisma.consultationRequest.create({
+          data: consultationData,
+        });
+
+      requestId = consultation.id;
+    } catch (databaseError) {
+      console.error(
+        "CONSULTATION API DATABASE ERROR:",
+        databaseError
+      );
+    }
+
+    const notification = await notifyNewLead({
+      kind: "consultation",
+      name: consultationData.name,
+      email: consultationData.email,
+      phone: consultationData.phone,
+      locale: consultationData.locale,
+      recordId: requestId,
+      fields: [
+        ["Service", consultationData.service],
+        ["User type", consultationData.userType],
+        ["Organization", consultationData.organizationName],
+        ["Target area", consultationData.targetArea],
+        ["Preferred language", consultationData.preferredLanguage],
+        ["Preferred contact", consultationData.preferredContactMethod],
+        ["Preferred date", consultationData.preferredDate],
+        ["Preferred time", consultationData.preferredTime],
+        ["Background", consultationData.background],
+        ["Goals", consultationData.goals],
+      ],
     });
-  
-  return NextResponse.json(
-    {
-      success: true,
-      requestId: consultation.id,
-    },
-    {
-      status: 201,
+
+    /*
+     * The lead is safe if it was stored or forwarded.
+     * Only fail when both the database and every
+     * notification channel failed.
+     */
+    if (!requestId && !notification.delivered) {
+      throw new Error(
+        "Consultation request was neither saved nor forwarded."
+      );
     }
-  );
-  
-  return NextResponse.json(
-    {
-      success: true,
-      requestId:
-        consultation.id,
-    },
-    {
-      status: 201,
-    }
-  );
-  
-} catch (error) {
+
+    return NextResponse.json(
+      {
+        success: true,
+        requestId,
+      },
+      {
+        status: 201,
+      }
+    );
+  } catch (error) {
   console.error(
     "CONSULTATION API ERROR:",
     error

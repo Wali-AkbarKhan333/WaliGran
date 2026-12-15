@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 interface FloatingWhatsAppButtonProps {
@@ -137,6 +138,12 @@ export function FloatingWhatsAppButton({
         rel="noopener noreferrer"
         aria-label={label}
         title={label}
+        onClick={() =>
+          trackEvent("whatsapp_clicked", {
+            locale,
+            page: pathname ?? "",
+          })
+        }
         onMouseEnter={() =>
           setIsExpanded(true)
         }

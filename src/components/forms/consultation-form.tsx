@@ -10,6 +10,8 @@ import {
   useState,
 } from "react";
 
+import { trackEvent } from "@/lib/analytics";
+
 import { useSearchParams } from "next/navigation";
 
 type ConsultationUserType =
@@ -349,6 +351,11 @@ export function ConsultationForm({
             translations.requestError
         );
       }
+
+      trackEvent("consultation_submitted", {
+        service: values.service,
+        locale,
+      });
 
       setIsSubmitted(true);
       setValues(initialValues);

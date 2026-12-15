@@ -16,6 +16,7 @@ import { routing } from "@/i18n/routing";
 import { getTranslations } from "next-intl/server";
 
 import { FloatingWhatsAppButton } from "@/components/common/FloatingWhatsAppButton";
+import { SiteAnalytics } from "@/components/common/SiteAnalytics";
 
 import "../globals.css";
 
@@ -103,6 +104,8 @@ export default async function LocaleLayout({
             />
           </div>
         </NextIntlClientProvider>
+
+        <SiteAnalytics />
       </body>
     </html>
   );
