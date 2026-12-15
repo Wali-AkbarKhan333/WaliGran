@@ -1,44 +1,47 @@
-﻿import type { Metadata } from "next";
-import {
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { GlobalSearch } from "@/components/search/global-search";
+import { Section } from "@/components/layout/Section";
+import { LinkRows } from "@/components/page/LinkRows";
+import { PageHero } from "@/components/page/PageHero";
+import { QuickLinks } from "@/components/search/quick-links";
+import { SearchBox } from "@/components/search/search-box";
+import { Link } from "@/i18n/navigation";
 import { searchGlobalContent } from "@/lib/global-search";
-import type {
-  SearchResultType,
-} from "@/types/search";
+import { normalizeLocale } from "@/lib/localization";
+import { cn } from "@/lib/utils";
+import type { Locale } from "@/types/common";
+import type { GlobalSearchResult, SearchResultType } from "@/types/search";
 
 interface SearchPageProps {
-  params: Promise<{
-    locale: string;
-  }>;
-
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{
     q?: string | string[];
     type?: string | string[];
   }>;
 }
 
+const searchTypes: readonly SearchResultType[] = [
+  "solution",
+  "career-path",
+  "career-tool",
+  "resource",
+  "company",
+  "university",
+  "city",
+  "industry",
+];
+
 export async function generateMetadata({
   params,
 }: SearchPageProps): Promise<Metadata> {
-  const { locale } = await params;
-
-  const t = await getTranslations({
-    locale,
-    namespace: "SearchPage.metadata",
-  });
+  const locale = normalizeLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: "SearchPage.metadata" });
 
   return {
     title: t("title"),
     description: t("description"),
-
-    robots: {
-      index: false,
-      follow: true,
-    },
+    robots: { index: false, follow: true },
   };
 }
 
@@ -46,209 +49,207 @@ export default async function SearchPage({
   params,
   searchParams,
 }: Readonly<SearchPageProps>) {
-  const { locale } = await params;
-  const resolvedSearchParams =
-    await searchParams;
+  const locale = normalizeLocale((await params).locale);
 
   setRequestLocale(locale);
 
-  const safeLocale: "en" | "ar" =
-    locale === "ar" ? "ar" : "en";
+  const { q, type } = await searchParams;
+  const query = single(q).trim().slice(0, 100);
+  const selectedType = searchTypes.find((entry) => entry === single(type));
 
-  const query = getSingleValue(
-    resolvedSearchParams.q
-  ).trim();
+  const { results, isPartial } = await search(query, locale);
+  const visible = selectedType
+    ? results.filter((result) => result.type === selectedType)
+    : results;
 
-  const selectedType = parseSearchType(
-    getSingleValue(
-      resolvedSearchParams.type
-    )
+  // Only offer types that have something to show.
+  const foundTypes = searchTypes.filter((entry) =>
+    results.some((result) => result.type === entry)
   );
 
-  const results =
-    query.length >= 2
-      ? await searchGlobalContent({
-          query,
-          locale: safeLocale,
-          type: selectedType,
-          limit: 40,
-        })
-      : [];
-
-  const pageT = await getTranslations({
-    locale: safeLocale,
-    namespace: "SearchPage",
-  });
-
-  const formT = await getTranslations({
-    locale: safeLocale,
-    namespace: "SearchForm",
-  });
-
-  const resultsT = await getTranslations({
-    locale: safeLocale,
-    namespace: "SearchResults",
-  });
-
-  const types = {
-    "career-path": formT(
-      "types.career-path"
-    ),
-    "career-tool": formT(
-      "types.career-tool"
-    ),
-    solution: formT("types.solution"),
-    resource: formT("types.resource"),
-    industry: formT("types.industry"),
-    city: formT("types.city"),
-    company: formT("types.company"),
-    university: formT(
-      "types.university"
-    ),
-  };
-
-  const resultTypes = {
-    "career-path": resultsT(
-      "types.career-path"
-    ),
-    "career-tool": resultsT(
-      "types.career-tool"
-    ),
-    solution: resultsT(
-      "types.solution"
-    ),
-    resource: resultsT(
-      "types.resource"
-    ),
-    industry: resultsT(
-      "types.industry"
-    ),
-    city: resultsT("types.city"),
-    company: resultsT(
-      "types.company"
-    ),
-    university: resultsT(
-      "types.university"
-    ),
-  };
+  const t = await getTranslations({ locale, namespace: "SearchPage" });
+  const resultT = await getTranslations({ locale, namespace: "SearchResults" });
 
   return (
     <main>
-      <section className="border-b border-[var(--border-color)] bg-[var(--background-section)]">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-primary)]">
-            {pageT("eyebrow")}
-          </p>
+      <PageHero
+        locale={locale}
+        crumbs={[{ label: t("crumb"), href: "/search" }]}
+        title={t("title")}
+        description={t("description")}
+        actions={<SearchBox key={query} locale={locale} query={query} />}
+        className="[&_h1]:text-[clamp(2rem,3.6vw,3rem)]"
+      />
 
-          <h1 className="mt-3 max-w-4xl text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
-            {pageT("title")}
-          </h1>
+      <Section spacing="sm">
+        {visible.length > 0 ? (
+          <>
+            <h2 className="text-balance text-2xl font-bold sm:text-3xl">
+              {resultT("count", { count: visible.length, query })}
+            </h2>
+            {isPartial ? (
+              <p className="mt-3 text-lg text-[var(--text-secondary)]">
+                {resultT("partial", { query })}
+              </p>
+            ) : null}
 
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--text-secondary)]">
-            {pageT("description")}
-          </p>
-        </div>
-      </section>
+            {foundTypes.length > 1 ? (
+              <nav aria-label={resultT("filterLabel")} className="mt-6">
+                <ul className="flex flex-wrap gap-2">
+                  <li>
+                    <FilterLink query={query} isActive={!selectedType}>
+                      {resultT("all")}
+                    </FilterLink>
+                  </li>
+                  {foundTypes.map((entry) => (
+                    <li key={entry}>
+                      <FilterLink
+                        query={query}
+                        type={entry}
+                        isActive={selectedType === entry}
+                      >
+                        {resultT(`types.${entry}`)}
+                      </FilterLink>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-        <GlobalSearch
-          locale={safeLocale}
-          query={query}
-          selectedType={selectedType}
-          results={results}
-          translations={{
-            form: {
-              searchLabel:
-                formT("searchLabel"),
-              searchPlaceholder:
-                formT(
-                  "searchPlaceholder"
-                ),
-              searchAction:
-                formT("searchAction"),
-              typeLabel:
-                formT("typeLabel"),
-              allTypes:
-                formT("allTypes"),
-              types,
-            },
+            <div className="mt-8">
+              <LinkRows
+                items={visible.map((result) => ({
+                  // LinkRows adds the language to the address itself.
+                  href: result.href.replace(`/${locale}`, ""),
+                  title: result.title,
+                  description: result.description,
+                  meta: resultT(`types.${result.type}`),
+                }))}
+              />
+            </div>
+          </>
+        ) : (
+          <>
+            {query ? (
+              <div className="mb-12 max-w-3xl">
+                <h2 className="text-balance text-2xl font-bold sm:text-3xl">
+                  {query.length < 2
+                    ? resultT("tooShort")
+                    : selectedType
+                      ? resultT("noneInType", {
+                          type: resultT(`types.${selectedType}`),
+                          query,
+                        })
+                      : resultT("noneTitle", { query })}
+                </h2>
+                {selectedType && results.length > 0 ? (
+                  <Link
+                    href={{ pathname: "/search", query: { q: query } }}
+                    className="mt-3 inline-flex min-h-11 items-center text-lg font-semibold text-[var(--color-primary)] underline underline-offset-4"
+                  >
+                    {resultT("showAll")}
+                  </Link>
+                ) : (
+                  <p className="mt-3 text-lg leading-8 text-[var(--text-secondary)]">
+                    {resultT("noneDescription")}
+                  </p>
+                )}
+              </div>
+            ) : null}
 
-            filters: {
-              all: resultsT(
-                "filters.all"
-              ),
-              types,
-            },
+            <h2 className="text-xl font-bold">{resultT("popularTitle")}</h2>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {(resultT.raw("popular") as string[]).map((term) => (
+                <li key={term}>
+                  <Link
+                    href={{ pathname: "/search", query: { q: term } }}
+                    className="inline-flex min-h-11 items-center rounded-full bg-[#cfe5f6] px-5 text-lg font-semibold text-[#0b2740] hover:bg-[#ffdc94] hover:text-[#1b1304] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
+                  >
+                    {term}
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
-            results: {
-              resultCount:
-                resultsT(
-                  "results.resultCount"
-                ),
-              viewResult:
-                resultsT(
-                  "results.viewResult"
-                ),
-              types: resultTypes,
-            },
-
-            empty: {
-              initialTitle:
-                resultsT(
-                  "empty.initialTitle"
-                ),
-              initialDescription:
-                resultsT(
-                  "empty.initialDescription"
-                ),
-              noResultsTitle:
-                resultsT(
-                  "empty.noResultsTitle"
-                ),
-              noResultsDescription:
-                resultsT(
-                  "empty.noResultsDescription"
-                ),
-            },
-          }}
-        />
-      </section>
+            <h2 className="mb-5 mt-12 text-xl font-bold">
+              {resultT("startTitle")}
+            </h2>
+            <QuickLinks locale={locale} />
+          </>
+        )}
+      </Section>
     </main>
   );
 }
 
-function getSingleValue(
-  value: string | string[] | undefined
-): string {
-  if (Array.isArray(value)) {
-    return value[0] ?? "";
-  }
-
-  return value ?? "";
+function FilterLink({
+  query,
+  type,
+  isActive,
+  children,
+}: Readonly<{
+  query: string;
+  type?: SearchResultType;
+  isActive: boolean;
+  children: React.ReactNode;
+}>) {
+  return (
+    <Link
+      href={{
+        pathname: "/search",
+        query: type ? { q: query, type } : { q: query },
+      }}
+      aria-current={isActive ? "page" : undefined}
+      className={cn(
+        "inline-flex min-h-11 items-center rounded-full border px-5 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2",
+        isActive
+          ? "border-[var(--color-primary)] bg-[var(--color-primary)] text-white"
+          : "border-[var(--gray-400)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+      )}
+    >
+      {children}
+    </Link>
+  );
 }
 
-function parseSearchType(
-  value: string
-): SearchResultType | "all" {
-  if (
-    searchTypes.includes(
-      value as SearchResultType
-    )
-  ) {
-    return value as SearchResultType;
+/**
+ * Looks for the whole phrase first. If nothing contains it, falls back to its
+ * separate words and puts the pages that match the most words on top.
+ */
+async function search(
+  query: string,
+  locale: Locale
+): Promise<{ results: readonly GlobalSearchResult[]; isPartial: boolean }> {
+  const find = (text: string) =>
+    searchGlobalContent({ query: text, locale, limit: 160 });
+
+  const exact = await find(query);
+  const words = [...new Set(query.split(/\s+/))].filter(
+    (word) => word.length > 2
+  );
+
+  if (exact.length > 0 || words.length < 2) {
+    return { results: exact, isPartial: false };
   }
 
-  return "all";
+  const matches = new Map<string, { result: GlobalSearchResult; hits: number }>();
+
+  for (const found of await Promise.all(words.map(find))) {
+    for (const result of found) {
+      const entry = matches.get(result.href);
+
+      matches.set(result.href, { result, hits: (entry?.hits ?? 0) + 1 });
+    }
+  }
+
+  const ranked = [...matches.values()].sort((a, b) => b.hits - a.hits);
+
+  return {
+    results: ranked.slice(0, 20).map((entry) => entry.result),
+    isPartial: ranked.length > 0,
+  };
 }
 
-const searchTypes:
-  readonly SearchResultType[] = [
-    "career-path",
-    "career-tool",
-    "solution",
-    "resource",
-    "industry",
-    "city",
-    "company",
-    "university",
-  ];
+function single(value: string | string[] | undefined): string {
+  return (Array.isArray(value) ? value[0] : value) ?? "";
+}

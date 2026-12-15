@@ -1,3 +1,6 @@
+import { dammamGuide } from "@/content/cities/dammam";
+import { jeddahGuide } from "@/content/cities/jeddah";
+import { riyadhGuide } from "@/content/cities/riyadh";
 import type { City } from "@/types/city";
 
 export const cities: readonly City[] = [
@@ -7,8 +10,8 @@ export const cities: readonly City[] = [
     status: "published",
 
     title: {
-      en: "Career Opportunities in Riyadh",
-      ar: "الفرص المهنية في الرياض",
+      en: "Jobs in Riyadh: where to look and how to apply",
+      ar: "وظائف الرياض: أين تبحث وكيف تقدّم؟",
     },
 
     shortTitle: {
@@ -17,8 +20,8 @@ export const cities: readonly City[] = [
     },
 
     summary: {
-      en: "Saudi Arabia's capital and largest professional center, with career opportunities across government, technology, finance, consulting, healthcare, construction, and major national projects.",
-      ar: "عاصمة المملكة وأكبر مركز مهني فيها، وتوفر فرصاً مهنية في الحكومة والتقنية والقطاع المالي والاستشارات والصحة والإنشاءات والمشروعات الوطنية الكبرى.",
+      en: "Head offices, banks, government and technology, with factories in the south-east. This guide shows where each sector sits in Riyadh, which graduate job titles to search for and what to change in your CV.",
+      ar: "مقار رئيسية وبنوك وجهات حكومية وشركات تقنية، ومصانع في الجنوب الشرقي. يوضح هذا الدليل موقع كل قطاع في الرياض، ومسميات الوظائف التي يبحث عنها الخريج، وما تعدّله في سيرتك الذاتية.",
     },
 
     description: {
@@ -163,9 +166,8 @@ export const cities: readonly City[] = [
     },
 
     industryIds: [
-      "industry-technology",
       "industry-finance",
-      "industry-energy",
+      "industry-technology",
     ],
 
     careerPathIds: [
@@ -176,13 +178,14 @@ export const cities: readonly City[] = [
 
     companyIds: [
       "company-stc",
-      "company-aramco",
       "company-sabic",
     ],
 
     universityIds: [
       "university-king-saud",
+      "university-princess-nourah",
       "university-prince-sultan",
+      "university-saudi-electronic",
     ],
 
     solutionIds: [
@@ -202,13 +205,13 @@ export const cities: readonly City[] = [
 
     seo: {
       title: {
-        en: "Career Opportunities in Riyadh | Wali Gran",
-        ar: "الفرص المهنية في الرياض | واليجران",
+        en: "Jobs in Riyadh: Where to Look and Apply | Wali Gran",
+        ar: "وظائف الرياض للخريجين: أين تبحث وكيف تقدّم | واليجران",
       },
     
       description: {
-        en: "Explore career opportunities in Riyadh for students, graduates, and professionals across government, technology, finance, consulting, healthcare, and major employers.",
-        ar: "استكشف الفرص المهنية في الرياض للطلاب والخريجين والمهنيين في الحكومة والتقنية والقطاع المالي والاستشارات والصحة وجهات العمل الكبرى.",
+        en: "See which parts of Riyadh hold finance, government, technology and factory jobs, the graduate titles to search for, and how to adapt your CV.",
+        ar: "تعرّف على مناطق العمل في الرياض: المركز المالي والجهات الحكومية والتقنية والمدن الصناعية، ومسميات وظائف الخريجين وطريقة تعديل سيرتك الذاتية للتقديم.",
       },
     
       keywords: {
@@ -233,8 +236,9 @@ export const cities: readonly City[] = [
     },
 
     publishedAt: "2026-08-01T00:00:00.000Z",
-    updatedAt: "2026-08-01T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-01T00:00:00.000Z",
+    ...riyadhGuide,
   },
 
   {
@@ -243,8 +247,8 @@ export const cities: readonly City[] = [
     status: "published",
 
     title: {
-      en: "Career Opportunities in Jeddah",
-      ar: "الفرص المهنية في جدة",
+      en: "Jobs in Jeddah: from the port to the airport",
+      ar: "وظائف جدة: من الميناء إلى المطار",
     },
 
     shortTitle: {
@@ -253,8 +257,8 @@ export const cities: readonly City[] = [
     },
 
     summary: {
-      en: "A major commercial and logistics center on the Red Sea, with career opportunities across trade, tourism, aviation, healthcare, finance, technology, retail, and professional services.",
-      ar: "مركز تجاري ولوجستي رئيسي على البحر الأحمر، ويوفر فرصاً مهنية في التجارة والسياحة والطيران والصحة والقطاع المالي والتقنية والتجزئة والخدمات المهنية.",
+      en: "Shipping, aviation, hospitals, hospitality and family businesses, spread along a long coast. Find the sector that fits you, reach employers who never post a job ad, and check the commute before you accept.",
+      ar: "شحن وطيران ومستشفيات وضيافة وشركات عائلية تمتد على ساحل طويل. اختر القطاع المناسب لك، وتواصل مع جهات لا تنشر إعلانات، وتحقق من المسافة قبل قبول العرض.",
     },
 
     description: {
@@ -411,13 +415,11 @@ export const cities: readonly City[] = [
 
     companyIds: [
       "company-stc",
-      "company-aramco",
-      "company-sabic",
     ],
 
     universityIds: [
-      "university-king-saud",
-      "university-prince-sultan",
+      "university-king-abdulaziz",
+      "university-jeddah",
     ],
 
     solutionIds: [
@@ -437,13 +439,13 @@ export const cities: readonly City[] = [
 
     seo: {
       title: {
-        en: "Career Opportunities in Jeddah | Wali Gran",
-        ar: "الفرص المهنية في جدة | واليجران",
+        en: "Jobs in Jeddah by Sector and Area | Wali Gran",
+        ar: "وظائف جدة للخريجين حسب القطاع والمنطقة | واليجران",
       },
     
       description: {
-        en: "Explore career opportunities in Jeddah for students, graduates, and professionals across trade, logistics, tourism, aviation, healthcare, finance, technology, and professional services.",
-        ar: "استكشف الفرص المهنية في جدة للطلاب والخريجين والمهنيين في التجارة والخدمات اللوجستية والسياحة والطيران والصحة والقطاع المالي والتقنية والخدمات المهنية.",
+        en: "A guide to Jeddah work: the port, airport, hospitals and industrial cities, starter jobs for graduates, and how to reach employers who do not advertise.",
+        ar: "دليل العمل في جدة: الميناء والمطار والمستشفيات والمدن الصناعية، ووظائف البداية للخريجين، وكيف تصل إلى جهات لا تنشر وظائفها في إعلانات.",
       },
     
       keywords: {
@@ -470,8 +472,9 @@ export const cities: readonly City[] = [
     },
 
     publishedAt: "2026-08-01T00:00:00.000Z",
-    updatedAt: "2026-08-01T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-01T00:00:00.000Z",
+    ...jeddahGuide,
   },
 
   {
@@ -480,8 +483,8 @@ export const cities: readonly City[] = [
     status: "published",
 
     title: {
-      en: "Career Opportunities in Dammam and the Eastern Province",
-      ar: "الفرص المهنية في الدمام والمنطقة الشرقية",
+      en: "Jobs in Dammam and the Eastern Province",
+      ar: "وظائف الدمام والمنطقة الشرقية",
     },
 
     shortTitle: {
@@ -490,8 +493,8 @@ export const cities: readonly City[] = [
     },
 
     summary: {
-      en: "A major employment center in Saudi Arabia's Eastern Province, with career opportunities across energy, petrochemicals, engineering, logistics, industrial technology, finance, and professional services.",
-      ar: "مركز مهني رئيسي في المنطقة الشرقية بالسعودية، ويوفر فرصاً مهنية في الطاقة والبتروكيماويات والهندسة والخدمات اللوجستية والتقنية الصناعية والقطاع المالي والخدمات المهنية.",
+      en: "Energy, petrochemicals and heavy industry from Ras Al-Khair to Abqaiq, with offices in Dhahran, Khobar and Dammam. Learn who hires besides the biggest names, when to apply and what a plant wants to read.",
+      ar: "طاقة وبتروكيماويات وصناعات ثقيلة من رأس الخير إلى بقيق، ومكاتب في الظهران والخبر والدمام. اعرف من يوظف غير الأسماء الكبرى، ومتى تقدّم، وما الذي يريد المصنع أن يقرأه في سيرتك.",
     },
 
     description: {
@@ -655,7 +658,7 @@ export const cities: readonly City[] = [
 
     universityIds: [
       "university-kfupm",
-      "university-king-saud",
+      "university-imam-abdulrahman",
     ],
 
     solutionIds: [
@@ -675,13 +678,13 @@ export const cities: readonly City[] = [
 
     seo: {
       title: {
-        en: "Career Opportunities in Dammam & Eastern Province | Wali Gran",
-        ar: "الفرص المهنية في الدمام والمنطقة الشرقية | واليجران",
+        en: "Jobs in Dammam and Eastern Province | Wali Gran",
+        ar: "وظائف الدمام والخبر والجبيل للخريجين | واليجران",
       },
     
       description: {
-        en: "Explore career opportunities in Dammam and Saudi Arabia's Eastern Province across energy, petrochemicals, engineering, logistics, industrial technology, finance, and professional services.",
-        ar: "استكشف الفرص المهنية في الدمام والمنطقة الشرقية في مجالات الطاقة والبتروكيماويات والهندسة والخدمات اللوجستية والتقنية الصناعية والقطاع المالي والخدمات المهنية.",
+        en: "Where engineers and graduates find work in Dhahran, Dammam, Khobar, Jubail and SPARK, when to apply, and how to write a CV a plant can use.",
+        ar: "أين يجد المهندسون والخريجون عملاً في الظهران والدمام والخبر والجبيل وسبارك، ومتى يقدّمون، وكيف تُكتب سيرة ذاتية تناسب المصانع وشركات الخدمات.",
       },
     
       keywords: {
@@ -710,7 +713,8 @@ export const cities: readonly City[] = [
     },
 
     publishedAt: "2026-08-01T00:00:00.000Z",
-    updatedAt: "2026-08-01T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-01T00:00:00.000Z",
+    ...dammamGuide,
   },
 ] as const;

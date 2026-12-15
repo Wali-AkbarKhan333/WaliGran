@@ -1,191 +1,155 @@
 {
-    "ContactForm": {
-      "name": "Full name",
-      "namePlaceholder": "Enter your name",
-  
+  "ContactForm": {
+    "title": "Send a message",
+    "subject": "What is it about?",
+    "subjects": [
+      "A question about a service",
+      "A problem on the website",
+      "My data or privacy",
+      "Something else"
+    ],
+    "message": "Your message",
+    "messagePlaceholder": "Write your question, or the page and what went wrong.",
+    "name": "Your name",
+    "contact": {
+      "replyBy": "How should we reply?",
+      "whatsappOption": "WhatsApp",
+      "phoneOption": "Phone call",
+      "emailOption": "Email",
+      "whatsapp": "WhatsApp number",
+      "phone": "Phone number",
+      "phonePlaceholder": "05X XXX XXXX",
+      "phoneHelp": "For a number outside Saudi Arabia, start with the country code.",
       "email": "Email address",
-      "emailPlaceholder": "name@example.com",
-  
-      "phone": "Phone or WhatsApp number",
-      "phonePlaceholder": "+966 5X XXX XXXX",
-      "phoneHelp": "Include the country code where possible.",
-  
-      "personType": "You are a",
-      "personTypePlaceholder": "Select an option",
-      "studentOption": "University student",
-      "employeeOption": "Employee",
-      "otherOption": "Other",
-  
-      "universityName": "University name",
-      "universityNamePlaceholder": "Enter your university name",
-  
-      "companyName": "Company name",
-      "companyNamePlaceholder": "Enter your company name",
-  
-      "otherOrganization": "Organization or status",
-      "otherOrganizationPlaceholder": "Enter the relevant organization or status",
-  
-      "optional": "optional",
-  
-      "subject": "Subject",
-      "subjectPlaceholder": "Enter a short subject",
-  
-      "message": "Message",
-      "messagePlaceholder": "Describe your question or feedback clearly.",
-  
-      "submit": "Send message",
-      "submitting": "Sending message",
-  
-      "requiredError": "Complete all required fields.",
-      "emailError": "Enter a valid email address.",
-      "phoneError": "Enter a valid phone or WhatsApp number.",
-      "personTypeError": "Select the option that describes you.",
-      "messageLengthError": "Write at least 30 characters in the message.",
-      "requestError": "The message could not be sent. Try again.",
-  
-      "successTitle": "Your message was received",
-      "successDescription": "The form was processed successfully.",
-      "sendAnother": "Send another message"
+      "emailPlaceholder": "name@example.com"
     },
-    "ConsultationForm": {
-        "name": "Full name",
-        "namePlaceholder": "Enter your name",
-      
-        "email": "Email address",
-        "emailPlaceholder": "name@example.com",
-      
-        "phone": "Phone or WhatsApp number",
-        "phonePlaceholder": "+966 5X XXX XXXX",
-        "phoneHelp": "Include the country code where possible.",
-      
-        "userType": "You are a",
-        "userTypePlaceholder": "Select an option",
-        "studentOption": "University student",
-        "employeeOption": "Employee",
-        "graduateOption": "Graduate or job seeker",
-        "otherOption": "Other",
-      
-        "universityName": "University name",
-        "universityNamePlaceholder": "Enter your university name",
-      
-        "companyName": "Company name",
-        "companyNamePlaceholder": "Enter your company name",
-      
-        "otherOrganization": "Organization or status",
-        "otherOrganizationPlaceholder": "Enter the relevant organization or status",
-      
-        "optional": "optional",
-      
-        "service": "Service interested in",
-"servicePlaceholder": "Select a service",
-
-"careerConsultationOption": "Career Consultation & Guidance — 500 SAR",
-"careerRoadmapOption": "Career Roadmap — 300 SAR",
-"courseSelectionOption": "Course Selection & Career Alignment — 200 SAR",
-
-"cvWritingOption": "Professional ATS CV Writing — 250 SAR",
-"cvCustomizationOption": "CV Customization for a Specific Job — 250 SAR",
-"coverLetterWritingOption": "Professional Cover Letter Writing — 100 SAR",
-
-"linkedinCreationOption": "LinkedIn Creation + Optimization — 400 SAR",
-"linkedinReviewOption": "LinkedIn Review & Suggestions — 150 SAR",
-
-"jobSearchStrategyOption": "Job & Internship Search Strategy — 200 SAR",
-"applications5Option": "5 Job Applications — 250 SAR",
-"applications10Option": "10 Job Applications — 485 SAR",
-"applications20Option": "20 Job Applications — 900 SAR",
-
-"mockInterviewOption": "Mock Interview for Recent Graduates — 300 SAR",
-
-"fypDirectionOption": "Graduation / Senior Project Direction & Planning — 400 SAR",
-"fypEndToEndOption": "Graduation / Senior Project Mentoring — 1500–3000 SAR",
-
-"portfolioReviewOption": "GitHub & Portfolio Review — 200 SAR",
-
-"otherServiceOption": "Other / Not sure",
-
-"selectedPrice": "Service price",
-      
-        "targetArea": "Target role or career area",
-        "targetAreaPlaceholder": "For example: Software Engineering or Data Analysis",
-      
-        "preferredLanguage": "Preferred consultation language",
-        "preferredLanguagePlaceholder": "Select a language",
-        "englishOption": "English",
-        "arabicOption": "Arabic",
-      
-        "preferredContactMethod": "Preferred contact method",
-        "preferredContactMethodPlaceholder": "Select a contact method",
-        "whatsappOption": "WhatsApp",
-        "phoneOption": "Phone call",
-        "emailOption": "Email",
-      
-        "background": "Current background",
-        "backgroundPlaceholder": "Summarize your education, experience, skills, and current professional situation.",
-      
-        "goals": "What you want from the consultation",
-        "goalsPlaceholder": "Explain the decision, problem, or outcome you want help with.",
-      
-        "preferredDate": "Preferred date",
-        "preferredTime": "Preferred time",
-      
-        "consentLabel": "I agree that the information I provide may be used to contact me and process this consultation request.",
-      
-        "submit": "Submit consultation request",
-        "submitting": "Submitting request",
-      
-        "requiredError": "Complete all required fields.",
-        "emailError": "Enter a valid email address.",
-        "phoneError": "Enter a valid phone or WhatsApp number.",
-        "backgroundLengthError": "Write at least 40 characters about your background.",
-        "goalsLengthError": "Write at least 30 characters about your goals.",
-        "consentError": "You must agree to the information-use statement.",
-        "requestError": "The consultation request could not be sent. Try again.",
-      
-        "successTitle": "Your consultation request was received",
-        "successDescription": "The request was processed successfully. The appointment is not confirmed until you are contacted.",
-        "sendAnother": "Submit another request"
-      },
-      "SearchResults": {
-        "filters": {
-          "all": "All"
-        },
-        "results": {
-          "resultCount": "{count} results",
-          "viewResult": "View result"
-        },
-        "empty": {
-          "initialTitle": "Start searching",
-          "initialDescription": "Enter at least two characters to search across the platform.",
-          "noResultsTitle": "No results found",
-          "noResultsDescription": "Try a broader phrase, another spelling, or a different content type."
-        },
-        "types": {
-          "career-path": "Career path",
-          "career-tool": "Career tool",
-          "solution": "Solution",
-          "resource": "Resource",
-          "industry": "Industry",
-          "city": "City",
-          "company": "Company",
-          "university": "University"
-        }
-      },
-      "SearchForm": {
-        "searchLabel": "Search",
-        "searchPlaceholder": "Search by title, topic, skill, organization, or location",
-        "searchAction": "Search",
-        "typeLabel": "Content type",
-        "allTypes": "All content",
-        "types": {
-          "career-path": "Career paths",
-          "career-tool": "Career tools",
-          "solution": "Solutions",
-          "resource": "Resources",
-          "industry": "Industries",
-          "city": "Cities",
-          "company": "Companies",
-          "university": "Universities"
-        }
-      }
+    "submit": "Send message",
+    "submitting": "Sending",
+    "submitNote": "Please leave out passwords, ID numbers and card details.",
+    "privacyLink": "How we use your details",
+    "errors": {
+      "name": "Write your name so we know who to reply to.",
+      "email": "Check the email address. It should look like name@example.com.",
+      "phone": "Check the number. A Saudi mobile has 10 digits and starts with 05.",
+      "message": "Write at least a few words about what you need.",
+      "request": "Your message was not sent. Your text is still here, so check your connection and press send again."
+    },
+    "success": {
+      "title": "Thank you, {name}. We have your message.",
+      "description": "We will reply using the contact detail you gave us.",
+      "nextTitle": "While you wait",
+      "next": [
+        "If it was about a service, the pricing page lists what each one includes.",
+        "If you left something out, add it on WhatsApp instead of sending a second form."
+      ],
+      "whatsapp": "Add something on WhatsApp",
+      "whatsappMessage": "Hello Wali Gran, this is {name}. I just sent a message through the contact form and want to add:",
+      "again": "Send another message"
+    }
+  },
+  "ConsultationForm": {
+    "title": "Tell us what you need",
+    "intro": "Four short answers. The rest is optional.",
+    "name": "Your name",
+    "contact": {
+      "replyBy": "How should we reply?",
+      "whatsappOption": "WhatsApp",
+      "phoneOption": "Phone call",
+      "emailOption": "Email",
+      "whatsapp": "WhatsApp number",
+      "phone": "Phone number",
+      "phonePlaceholder": "05X XXX XXXX",
+      "phoneHelp": "For a number outside Saudi Arabia, start with the country code.",
+      "email": "Email address",
+      "emailPlaceholder": "name@example.com"
+    },
+    "service": "Which service?",
+    "servicePlaceholder": "Choose one",
+    "serviceUnsure": "Not sure yet, help me choose",
+    "goals": "What do you want to achieve?",
+    "goalsPlaceholder": "Example: I graduated in IT and want a first job in Riyadh.",
+    "goalsHelp": "One or two lines is enough.",
+    "more": "Add more detail (optional)",
+    "targetArea": "Target job or field",
+    "targetAreaPlaceholder": "Example: data analyst",
+    "background": "Your background",
+    "backgroundPlaceholder": "Degree, experience, main skills, or a link to your LinkedIn.",
+    "userType": "You are",
+    "choose": "Choose one",
+    "userTypes": {
+      "student": "University student",
+      "graduate": "Recent graduate or job seeker",
+      "employee": "Employed",
+      "other": "Something else"
+    },
+    "organization": "University or company",
+    "language": "Language for the conversation",
+    "date": "Preferred date",
+    "time": "Preferred time",
+    "timeHelp": "This is a preference only. A time is confirmed when we agree it with you.",
+    "consent": "You may use these details to contact me and handle this request.",
+    "privacyLink": "Privacy policy",
+    "submit": "Send my request",
+    "submitting": "Sending",
+    "submitNote": "Sending this does not book or charge anything.",
+    "errors": {
+      "name": "Write your name so we know who to reply to.",
+      "email": "Check the email address. It should look like name@example.com.",
+      "phone": "Check the number. A Saudi mobile has 10 digits and starts with 05.",
+      "service": "Choose a service, or pick “Not sure yet”.",
+      "goals": "Write at least a few words about what you want.",
+      "consent": "Tick this box so we can contact you about the request.",
+      "request": "Your request was not sent. Your answers are still here, so check your connection and press send again.",
+      "requestWhatsapp": "Or send it on WhatsApp"
+    },
+    "success": {
+      "title": "Thank you, {name}. We have your request.",
+      "description": "We will reply using the contact detail you chose. No time is booked until we agree it with you.",
+      "nextTitle": "Have these ready for our reply",
+      "next": [
+        "Your current CV, even if it is old or unfinished.",
+        "Your LinkedIn link, if you have a profile.",
+        "One or two job adverts you would like to apply for."
+      ],
+      "whatsapp": "Add something on WhatsApp",
+      "whatsappMessage": "Hello Wali Gran, this is {name}. I just sent a consultation request and want to add:",
+      "again": "Send another request"
+    }
+  },
+  "SearchForm": {
+    "label": "What are you looking for?",
+    "placeholder": "Try: data analyst, CV, Riyadh",
+    "action": "Search"
+  },
+  "SearchResults": {
+    "all": "All",
+    "filterLabel": "Filter results by type",
+    "types": {
+      "career-path": "Career paths",
+      "career-tool": "Career tools",
+      "solution": "Services",
+      "resource": "Guides",
+      "industry": "Industries",
+      "city": "Cities",
+      "company": "Companies",
+      "university": "Universities"
+    },
+    "count": "{count, plural, one {# result} other {# results}} for “{query}”",
+    "partial": "Nothing matches the whole phrase “{query}”, so these pages match part of it.",
+    "tooShort": "Type at least two letters to search.",
+    "noneTitle": "Nothing found for “{query}”",
+    "noneInType": "Nothing in {type} for “{query}”.",
+    "showAll": "Search all pages instead",
+    "noneDescription": "Try one shorter word, such as a job title, a city or a skill. You can also write it in the other language.",
+    "popularTitle": "Popular searches",
+    "popular": [
+      "CV",
+      "LinkedIn",
+      "interview",
+      "software",
+      "cybersecurity",
+      "Riyadh"
+    ],
+    "startTitle": "Or go straight to"
   }
+}

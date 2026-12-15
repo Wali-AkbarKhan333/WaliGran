@@ -8,19 +8,11 @@ interface CareerPathsRouteProps {
   params: Promise<{
     locale: string;
   }>;
-
-  searchParams: Promise<{
-    search?: string;
-    family?: string;
-  }>;
 }
 
 export async function generateMetadata({
   params,
-}: Pick<
-  CareerPathsRouteProps,
-  "params"
->): Promise<Metadata> {
+}: CareerPathsRouteProps): Promise<Metadata> {
   const { locale } = await params;
 
   const currentLocale =
@@ -105,38 +97,11 @@ export async function generateMetadata({
 
 export default async function CareerPathsRoute({
   params,
-  searchParams,
 }: Readonly<CareerPathsRouteProps>) {
   const { locale } = await params;
-  const query = await searchParams;
-
   const currentLocale = normalizeLocale(locale);
 
   setRequestLocale(currentLocale);
 
-  const t = await getTranslations("CareerPaths");
-
-  return (
-    <CareerPathsPage
-      locale={currentLocale}
-      search={query.search}
-      family={query.family}
-      translations={{
-        eyebrow: t("hero.eyebrow"),
-        title: t("hero.title"),
-        description: t("hero.description"),
-        searchLabel: t("filters.searchLabel"),
-        searchPlaceholder: t("filters.searchPlaceholder"),
-        familyLabel: t("filters.familyLabel"),
-        allFamilies: t("filters.allFamilies"),
-        submitLabel: t("filters.submit"),
-        resultsLabel: t("results.title"),
-        skillsLabel: t("cards.skills"),
-        viewLabel: t("cards.view"),
-        emptyTitle: t("empty.title"),
-        emptyDescription: t("empty.description"),
-        clearFiltersLabel: t("empty.clearFilters"),
-      }}
-    />
-  );
+  return <CareerPathsPage locale={currentLocale} />;
 }

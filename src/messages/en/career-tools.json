@@ -1,76 +1,168 @@
 {
   "CareerTools": {
     "metadata": {
-      "title": "Career Tools for CV, ATS, Interviews & Skills | Wali Gran",
-      "description": "Explore practical career tools for CV analysis, ATS scanning, career matching, career guidance, cover letters, interview practice, and skills-gap analysis."
+      "title": "Free CV, ATS, Interview and Career Tools | Wali Gran",
+      "description": "Seven free tools in English and Arabic: check your CV, compare it with a job ad, build a cover letter, practise interviews or choose a direction."
     },
     "hero": {
-      "eyebrow": "Practical career tools",
-      "title": "Career Tools for Smarter Career Preparation",
-      "description": "Use structured tools to analyze your CV, check ATS alignment, explore career options, prepare cover letters, practice interviews, and identify skills gaps."
+      "title": "Free tools for your CV, interview and career choice",
+      "description": "Pick the question you have today. Each tool shows how it reaches its answer and tells you what to do next.",
+      "facts": ["Free", "No account", "English and Arabic"]
     },
-    "filters": {
-      "searchLabel": "Search career tools",
-      "searchPlaceholder": "Search by tool, purpose, benefit, or interaction type",
-      "categoryLabel": "Tool category",
-      "allCategories": "All categories",
-      "availabilityLabel": "Availability",
-      "allAvailabilityTypes": "All availability types",
-      "submit": "Apply filters"
+    "questions": {
+      "title": "What do you need to know?",
+      "items": [
+        {
+          "slug": "cv-analyzer",
+          "question": "Is my CV good enough to send?",
+          "tool": "CV checker"
+        },
+        {
+          "slug": "ats-scanner",
+          "question": "Does my CV match this job ad?",
+          "tool": "ATS CV checker"
+        },
+        {
+          "slug": "cover-letter",
+          "question": "What do I write in a cover letter?",
+          "tool": "Cover letter builder"
+        },
+        {
+          "slug": "interview-coach",
+          "question": "How good are my interview answers?",
+          "tool": "Interview practice"
+        },
+        {
+          "slug": "career-match",
+          "question": "Which field suits me?",
+          "tool": "Career test"
+        },
+        {
+          "slug": "career-advisor",
+          "question": "Where can my degree take me?",
+          "tool": "Career direction quiz"
+        },
+        {
+          "slug": "skills-gap",
+          "question": "What am I missing for the job I want?",
+          "tool": "Skills gap check"
+        }
+      ]
     },
-    "results": {
-      "title": "Available career tools"
+    "routes": {
+      "title": "Use them in the right order",
+      "description": "The tools help most when one result feeds the next. Find your situation and start at step 1.",
+      "items": [
+        {
+          "title": "I am applying for jobs this week",
+          "text": "Fix the general problems in your CV once. Then compare it with each job ad, because every ad asks for different things.",
+          "steps": [
+            {
+              "href": "/tools/cv-analyzer",
+              "label": "Check the CV",
+              "text": "Find missing sections, weak wording and bullets without numbers."
+            },
+            {
+              "href": "/tools/ats-scanner",
+              "label": "Compare with the ad",
+              "text": "See which words from the ad your CV does not contain yet."
+            },
+            {
+              "href": "/tools/cover-letter",
+              "label": "Write the letter",
+              "text": "Turn your strongest example into a draft you can edit."
+            }
+          ]
+        },
+        {
+          "title": "I have an interview coming up",
+          "text": "Write your answers before you say them. It is the quickest way to notice a story that has no result.",
+          "steps": [
+            {
+              "href": "/tools/interview-coach",
+              "label": "Practise answers",
+              "text": "Answer three to seven questions and see what each answer leaves out."
+            },
+            {
+              "href": "/resources/job-interview-preparation-guide",
+              "label": "Read the interview guide",
+              "text": "Plan the research, the questions you will ask and the day itself."
+            }
+          ]
+        },
+        {
+          "title": "I do not know what to aim for",
+          "text": "Narrow six fields to two, then check what one real role in that field asks for.",
+          "steps": [
+            {
+              "href": "/tools/career-match",
+              "label": "Take the career test",
+              "text": "Compare your interests, skills and preferred workplace with six fields."
+            },
+            {
+              "href": "/tools/skills-gap",
+              "label": "Check the gap",
+              "text": "Rate yourself against one role and get a week-by-week plan."
+            }
+          ]
+        }
+      ]
     },
-    "cards": {
-      "benefits": "What this tool helps with",
-      "estimatedTime": "minutes",
-      "fileUpload": "Supports file upload",
-      "view": "Open tool"
-    },
-    "empty": {
-      "title": "No career tools found",
-      "description": "No published career tools match the current search, category, and availability filters.",
-      "clearFilters": "Clear filters"
+    "cta": {
+      "title": "Want a person to look at it?",
+      "description": "A tool can count words and sections. Tutor Wali and the team can read your CV, understand your situation and tell you what to change first.",
+      "whatsapp": "Hello, I used the free tools on your website and I would like help with my next step."
     }
   },
   "CareerToolDetail": {
-    "breadcrumb": {
-      "home": "Home",
-      "tools": "Career Tools"
+    "crumb": "Free tools",
+    "facts": "Free. No account. Takes about {minutes} minutes.",
+    "limits": "What this tool cannot judge",
+    "privacy": "What happens to what you enter",
+    "related": "Where to go from here",
+    "levelLabel": "Your level",
+    "levelHint": "Only changes how long we expect your CV to be.",
+    "levels": {
+      "student": "Student",
+      "graduate": "Recent graduate",
+      "junior": "Early career",
+      "mid-level": "Mid-level",
+      "senior": "Senior"
     },
-    "sections": {
-      "overview": "Tool overview",
-      "inputs": "Information you provide",
-      "outputs": "What the tool produces",
-      "steps": "How the tool works",
-      "benefits": "What this tool can help with",
-      "suitableFor": "Who this tool is suitable for",
-      "privacy": "Privacy guidance",
-      "limitations": "Important limitations",
-      "relatedTools": "Related career tools"
-    },
-    "labels": {
-      "required": "Required",
-      "optional": "Optional",
+    "form": {
       "step": "Step",
-      "estimatedTime": "minutes",
-      "fileUpload": "Supports file upload",
-      "noAccount": "No account required"
+      "of": "of",
+      "back": "Back",
+      "next": "Continue",
+      "optional": "optional",
+      "chooseOne": "Choose at least one option to continue.",
+      "failed": "We could not process this. Your answers are still here. Check your connection and try again."
     },
-    "actions": {
-      "openWorkspace": "Open tool workspace",
-      "backToTools": "View all career tools",
-      "viewRelated": "Open tool"
+    "cv": {
+      "upload": "Upload your CV",
+      "reading": "Reading the file",
+      "fileRules": "PDF, DOCX or TXT, up to 5 MB.",
+      "readFrom": "Text taken from",
+      "wrongType": "This file type is not supported. Use PDF, DOCX or TXT.",
+      "tooLarge": "This file is larger than 5 MB. Save a smaller copy or paste the text.",
+      "unreadable": "We could not read text from this file. If it is a scan or an image, open the original and paste the text below.",
+      "paste": "Or paste the text",
+      "placeholder": "Paste everything, including headings, dates and skills.",
+      "hint": "If uploaded text looks scrambled here, other programs may read it the same way.",
+      "characters": "characters",
+      "tooShort": "Add at least 250 characters of CV text so there is enough to check."
     },
-    "workspace": {
-      "title": "Tool workspace",
-      "description": "Use the workspace to provide the required information and review the guidance or output produced by this career tool.",
-      "available": "Available",
-      "comingSoon": "Coming soon",
-      "maintenance": "Temporarily unavailable",
-      "privacy": "Review your information before submission",
-      "start": "Start tool"
+    "score": {
+      "outOf": "points out of 100",
+      "of": "of",
+      "fixFirst": "Fix these first"
     },
-    "disclaimer": "Career-tool results are provided for general guidance and preparation. They do not guarantee admission, employment, interview selection, career suitability, or employer approval. Verify all generated content before using it."
+    "directions": {
+      "strongest": "Your strongest direction. The others are compared with it.",
+      "relative": "{percent}% as strong as your first direction",
+      "because": "What you chose that points here",
+      "close": "Your first two directions are very close. Treat them as equal and explore both.",
+      "readPath": "Read about this career"
+    }
   }
 }

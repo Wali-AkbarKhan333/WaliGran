@@ -8,19 +8,11 @@ interface IndustriesRouteProps {
   params: Promise<{
     locale: string;
   }>;
-
-  searchParams: Promise<{
-    search?: string;
-    category?: string;
-  }>;
 }
 
 export async function generateMetadata({
   params,
-}: Pick<
-  IndustriesRouteProps,
-  "params"
->): Promise<Metadata> {
+}: IndustriesRouteProps): Promise<Metadata> {
   const { locale } = await params;
 
   const currentLocale =
@@ -104,38 +96,11 @@ export async function generateMetadata({
 
 export default async function IndustriesRoute({
   params,
-  searchParams,
 }: Readonly<IndustriesRouteProps>) {
   const { locale } = await params;
-  const query = await searchParams;
-
   const currentLocale = normalizeLocale(locale);
 
   setRequestLocale(currentLocale);
 
-  const t = await getTranslations("Industries");
-
-  return (
-    <IndustriesPage
-      locale={currentLocale}
-      search={query.search}
-      category={query.category}
-      translations={{
-        eyebrow: t("hero.eyebrow"),
-        title: t("hero.title"),
-        description: t("hero.description"),
-        searchLabel: t("filters.searchLabel"),
-        searchPlaceholder: t("filters.searchPlaceholder"),
-        categoryLabel: t("filters.categoryLabel"),
-        allCategories: t("filters.allCategories"),
-        submitLabel: t("filters.submit"),
-        resultsLabel: t("results.title"),
-        skillsLabel: t("cards.skills"),
-        viewLabel: t("cards.view"),
-        emptyTitle: t("empty.title"),
-        emptyDescription: t("empty.description"),
-        clearFiltersLabel: t("empty.clearFilters"),
-      }}
-    />
-  );
+  return <IndustriesPage locale={currentLocale} />;
 }

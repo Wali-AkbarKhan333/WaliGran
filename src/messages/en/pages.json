@@ -1,258 +1,266 @@
 {
   "AboutPage": {
     "metadata": {
-      "title": "About Wali Gran & Tutor Wali | Career Guidance in Saudi Arabia",
-      "description": "Meet Tutor Wali, the software engineer and tutor behind Wali Gran, with 4+ years supporting 500+ students in Saudi Arabia across technical learning, projects, and careers."
+      "title": "About Wali Gran and Its Founder, Tutor Wali",
+      "description": "Wali Gran is a career service in Saudi Arabia led by software engineer Tutor Wali. See how it started, how we work, and what we will not promise you."
     },
-  
-    "eyebrow": "About Wali Gran",
-  
-    "title": "Built from real academic and career challenges",
-  
-    "description": "Wali Gran brings together the experience of Tutor Wali, a software engineer and tutor who has spent more than four years helping over 500 students in Saudi Arabia solve technical, academic, and career-related challenges while also supporting graduates and professionals with their next steps.",
-  
-    "sections": {
-      "founder": {
-        "title": "The person behind Wali Gran",
-        "role": "Software Engineer · Tutor · Founder of Wali Gran",
-        "imageAlt": "Tutor Wali, software engineer, tutor, and founder of Wali Gran",
-        "content": "Known as Tutor Wali among students across universities in Saudi Arabia, I combine a software-engineering background with more than four years of practical experience supporting students, graduates, and professionals with technical learning, academic projects, career preparation, and professional development."
-      },
-
-      "brandMeaning": {
-        "title": "What does Wali Gran mean?",
-        "content": "The name Wali Gran reflects the purpose behind the platform. “Wali” carries the idea of someone who supports, stands with, protects, or guides another person. “Gran” represents something respected, valued, and useful. Together, Wali Gran represents guidance that people can value and rely on — practical support that helps them move forward. The name reflects our goal of standing beside students, graduates, and professionals as they solve academic challenges, develop technical skills, choose career directions, prepare graduation or senior projects, improve their professional profiles, and take stronger steps toward their future."
-      },
-      
-      "story": {
-        "title": "From Tutor Wali to Wali Gran",
-        "content": "Before Wali Gran became a career-development platform, the work started through direct support for students across universities in Saudi Arabia. Known among many students as Tutor Wali, the focus has always been practical: understand the problem, explain what is difficult, identify the next step, and help the person move forward. Wali Gran was built to organize that same problem-solving approach into a broader platform for academic preparation, career development, and professional growth."
-      },
-  
-      "experience": {
-        "title": "Experience built through real student and professional needs",
-        "content": "Tutor Wali is a software engineer with experience across multiple core computer science and software-engineering technologies. Over more than four years, he has supported 500+ students in Saudi Arabia with technical learning, coursework challenges, presentations, project planning, graduation and senior projects, and preparation for life after university. The same experience has extended to graduates entering the job market and employees who need to understand or transition to new technologies in their professional roles."
-      },
-  
-      "academicToCareer": {
-        "title": "Connecting academic work with professional growth",
-        "content": "A student's challenges do not end with passing a course. Choosing the right specialization, developing useful skills, selecting a graduation project, building a portfolio, preparing a CV, improving LinkedIn, finding internships, applying for jobs, and preparing for interviews are all connected. Wali Gran is designed around that full journey so academic decisions can contribute to stronger professional outcomes."
-      },
-  
-      "whatWeHelpWith": {
-        "title": "What Wali Gran helps with",
-        "content": "Wali Gran supports career planning, career roadmaps, CV writing, LinkedIn optimization, job and internship search strategy, job applications, cover letters, interview preparation, skills-gap analysis, course and certification selection, graduation and senior project guidance, GitHub and portfolio development, and practical technical learning. The goal is not to offer disconnected services, but to help users understand how each decision fits into their wider academic and professional direction."
-      },
-  
-      "audience": {
-        "title": "Who we support",
-        "content": "Wali Gran is designed for university students trying to make stronger academic and career decisions, fresh graduates preparing to enter the job market, job seekers improving their applications, professionals developing new skills, and employees moving into unfamiliar technologies or new career responsibilities. Support is available in both Arabic and English to better serve users across different educational and professional backgrounds."
-      },
-  
-      "saudiExperience": {
-        "title": "Built around experience with students in Saudi Arabia",
-        "content": "Wali Gran is shaped by years of direct interaction with students from universities across Saudi Arabia. That experience has provided practical insight into the questions students repeatedly face: which skills to learn, how to choose a career direction, what makes a useful graduation project, how to present academic work professionally, how to prepare for internships and jobs, and how to move from university learning into the workplace."
-      },
-  
-      "approach": {
-        "title": "Our approach",
-        "content": "We begin with the person's actual situation rather than a generic template. The aim is to understand the current stage, identify the real gap, explain available options clearly, and turn the problem into practical next steps. Wali Gran combines human guidance, structured information, career tools, and practical resources so users can make more informed decisions and build stronger professional readiness."
-      },
-  
-      "mission": {
-        "title": "Our mission",
-        "content": "Our mission is to make high-quality academic and career guidance more structured, practical, and accessible for students, graduates, and professionals in Saudi Arabia. Wali Gran aims to bridge the gap between education and employment by helping users understand what they are learning, why it matters, how to demonstrate it, and how to use it to move toward meaningful professional opportunities."
-      },
-  
-      "responsibility": {
-        "title": "Practical guidance, not unrealistic promises",
-        "content": "Career development is different for every person. Wali Gran does not promise employment, admission, interview selection, or a specific career outcome. Our role is to provide clearer information, stronger preparation, practical tools, and structured guidance so users can make better decisions and present their abilities more effectively."
-      }
+    "crumb": "About",
+    "title": "Meet Tutor Wali, the person behind Wali Gran",
+    "description": "Wali Gran helps people in Saudi Arabia with job applications, CVs, LinkedIn and career decisions, in Arabic and English. It is led by a software engineer who spent years teaching students one to one.",
+    "primaryAction": "Book a consultation",
+    "secondaryAction": "See all services",
+    "imageAlt": "Tutor Wali, founder of Wali Gran, in a white shirt",
+    "imageCaption": "Tutor Wali, software engineer and founder",
+    "whatsappMessage": "Hello Tutor Wali, I read about Wali Gran and I have a question.",
+    "story": {
+      "title": "It started with students asking for help",
+      "paragraphs": [
+        "Before Wali Gran, Tutor Wali worked directly with students from universities across Saudi Arabia: difficult courses, presentations, project plans and graduation projects.",
+        "Over more than four years he supported more than 500 students. That figure is his own tutoring experience. It is not a count of Wali Gran customers.",
+        "The questions kept moving beyond coursework. Graduates entering the job market asked them too, and so did employees who had to learn new technologies at work. Wali Gran was built to answer those questions properly."
+      ],
+      "questionsTitle": "Questions students kept asking",
+      "questions": [
+        "Which skills should I learn?",
+        "How do I choose a career direction?",
+        "What makes a graduation project useful?",
+        "How do I present my university work?",
+        "How do I prepare for my first job?"
+      ]
+    },
+    "principles": {
+      "title": "What to expect from us",
+      "doTitle": "We will",
+      "do": [
+        "Start from your situation, not from a template.",
+        "Agree the scope and the price with you before any work starts.",
+        "Ask for your approval before each job application.",
+        "Keep a record of every application we send.",
+        "Explain things in plain Arabic or English."
+      ],
+      "dontTitle": "We will not",
+      "dont": [
+        "Promise a job, an interview or university admission.",
+        "Put experience or qualifications on your CV that you do not have.",
+        "Write a student’s assessed work. We guide it, and the student does it.",
+        "Claim a connection with an employer, a university or a government body."
+      ]
+    },
+    "name": {
+      "title": "Why the name?",
+      "wali": "A person who supports, stands with or guides someone else.",
+      "gran": "Something respected, valued and useful.",
+      "together": "Together: guidance worth relying on."
+    },
+    "help": {
+      "title": "Who we help",
+      "items": [
+        {
+          "href": "/solutions/job-application-support",
+          "title": "Job seekers and professionals",
+          "description": "We find suitable jobs, tailor your CV to each one and apply once you approve."
+        },
+        {
+          "href": "/solutions/interview-preparation",
+          "title": "Recent graduates",
+          "description": "One-to-one mock interviews, plus help with your first CV and applications."
+        },
+        {
+          "href": "/solutions/career-consultation",
+          "title": "Current students",
+          "description": "One-to-one advice on your direction and on the courses that support it."
+        },
+        {
+          "href": "/solutions/final-year-project-guidance",
+          "title": "Students with a graduation project",
+          "description": "Help with the idea, the scope and the plan, then reviews as you build it."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Tell us where you are now",
+      "description": "A few lines about your situation are enough to start. We will suggest a next step and tell you the price first."
     }
   },
-    "PrivacyPage": {
-        "metadata": {
-          "title": "Privacy Policy | Wali Gran",
-          "description": "How Wali Gran collects, uses, and protects information."
-        },
-        "eyebrow": "Privacy Policy",
-        "title": "Your privacy matters",
-        "description": "This page explains how Wali Gran handles information you provide while using the platform.",
-        "sections": {
-          "collection": {
-            "title": "Information we collect",
-            "content": "We may collect information you submit through forms together with basic usage data required to operate and improve our services."
-          },
-          "usage": {
-            "title": "How we use information",
-            "content": "Information may be used to respond to requests, improve the user experience, develop platform tools, and provide support."
-          },
-          "documents": {
-            "title": "Uploaded documents",
-            "content": "Documents uploaded to supported career tools may be processed to extract readable text. Do not upload passwords, identification numbers, financial information, or other unnecessary sensitive data."
-          },
-          "retention": {
-            "title": "Data retention",
-            "content": "Information should only be retained for as long as needed for the stated purpose, legal requirements, security, or service operation."
-          },
-          "security": {
-            "title": "Data protection",
-            "content": "Reasonable safeguards are used to protect information, but no Internet transmission or storage method can guarantee complete security."
-          },
-          "rights": {
-            "title": "Your choices",
-            "content": "You may contact Wali Gran to ask questions about information you submitted or request an available correction or deletion, subject to applicable requirements."
-          },
-          "contact": {
-            "title": "Privacy questions",
-            "content": "Use the contact page if you have questions about this policy or how information is handled."
-          }
-        }
+  "PrivacyPage": {
+    "metadata": {
+      "title": "Privacy Policy | Wali Gran",
+      "description": "What Wali Gran collects through its forms, newsletter and career tools, where it goes, what we never save, and how to ask us to correct or delete it."
+    },
+    "title": "Privacy policy",
+    "description": "What we collect, why we need it and who handles it, in plain language."
+  },
+  "TermsPage": {
+    "metadata": {
+      "title": "Terms of Service | Wali Gran",
+      "description": "The terms for using the Wali Gran website, career tools and services, including how job applications, prices and graduation project guidance work."
+    },
+    "title": "Terms of service",
+    "description": "What you can expect from us, and what we need from you, when you use the site or order a service."
+  },
+  "AccessibilityPage": {
+    "metadata": {
+      "title": "Accessibility | Wali Gran",
+      "description": "How we build the Wali Gran site for keyboards, screen readers, zoom and Arabic text, what still falls short, and how to report a problem to us."
+    },
+    "title": "Accessibility",
+    "description": "How we try to make this site usable for everyone, what still falls short, and how to tell us about a problem."
+  },
+  "LegalPages": {
+    "updated": "Last updated"
+  },
+  "ContactPage": {
+    "metadata": {
+      "title": "Contact Wali Gran by WhatsApp or Message",
+      "description": "Ask a question about our career services, report a problem on the website, or make a privacy request. Write on WhatsApp or send a short message form."
+    },
+    "crumb": "Contact",
+    "title": "Contact Wali Gran",
+    "description": "Ask about a service, report a problem on the site, or tell us about your data. We answer in Arabic and English.",
+    "example": {
+      "label": "An example of a useful first message",
+      "text": "Hello, I have worked in HR for two years and want to move to Jeddah. Can you apply for jobs for me? I have a CV in English.",
+      "why": "It says what you do, what you want and what you already have."
+    },
+    "whatsapp": "Write on WhatsApp",
+    "whatsappMessage": "Hello Wali Gran, I have a question about:",
+    "asideTitle": "Looking for something specific?",
+    "links": [
+      {
+        "href": "/consultation",
+        "title": "Request a service",
+        "description": "The request form asks the right questions, so we can reply with a price and a next step."
       },
-      "TermsPage": {
-        "metadata": {
-          "title": "Terms of Service | Wali Gran",
-          "description": "The terms governing use of the Wali Gran platform, content, and career tools."
-        },
-        "eyebrow": "Terms of Service",
-        "title": "Terms for using Wali Gran",
-        "description": "These terms explain your rights and responsibilities when using the platform, its content, and its tools.",
-        "sections": {
-          "acceptance": {
-            "title": "Acceptance of terms",
-            "content": "By using the platform, you agree to follow these terms. If you do not agree, you should stop using the platform."
-          },
-          "advisory": {
-            "title": "Nature of the content and tools",
-            "content": "Content and tool results are provided for general guidance only. They do not guarantee employment, admission, interview selection, or any particular career outcome."
-          },
-          "userResponsibility": {
-            "title": "User responsibility",
-            "content": "You are responsible for the accuracy of the information you provide and for reviewing every generated document, recommendation, or result before using or submitting it."
-          },
-          "acceptableUse": {
-            "title": "Acceptable use",
-            "content": "You may not use the platform unlawfully, harmfully, to disrupt services, to submit malicious content, or to attempt unauthorized access to systems or information."
-          },
-          "uploads": {
-            "title": "Uploaded content",
-            "content": "You should only upload documents you are authorized to use. Do not upload unnecessary sensitive, confidential, copyrighted, or third-party information."
-          },
-          "intellectualProperty": {
-            "title": "Intellectual property",
-            "content": "Platform content, designs, branding, and software are protected by intellectual-property rights unless stated otherwise."
-          },
-          "availability": {
-            "title": "Service availability",
-            "content": "Services may be modified, suspended, or temporarily unavailable for maintenance, development, security, or operational reasons."
-          },
-          "limitations": {
-            "title": "Limitations",
-            "content": "Wali Gran is not responsible for decisions made solely from general platform content or automated tool results. Users should verify important information independently."
-          },
-          "changes": {
-            "title": "Changes to these terms",
-            "content": "These terms may be updated from time to time. Continued use after an update means you accept the revised terms."
-          }
-        }
+      {
+        "href": "/pricing",
+        "title": "Check a price",
+        "description": "Every service, what it includes and what it costs."
       },
-      "AccessibilityPage": {
-        "metadata": {
-          "title": "Accessibility | Wali Gran",
-          "description": "Wali Gran's commitment to providing a more accessible digital experience for all users."
-        },
-        "eyebrow": "Accessibility",
-        "title": "We aim to make the platform usable for everyone",
-        "description": "We continue improving the platform's design, content, and tools so they are clearer and easier to use across different users and interaction methods.",
-        "sections": {
-          "commitment": {
-            "title": "Our commitment",
-            "content": "We aim to follow design and development practices that support people who use keyboards, screen readers, zoom, or other assistive technologies."
-          },
-          "structure": {
-            "title": "Clear structure",
-            "content": "Pages are designed with meaningful headings, readable content sections, descriptive labels, and predictable navigation."
-          },
-          "keyboard": {
-            "title": "Keyboard access",
-            "content": "Interactive controls should be usable with a keyboard, with visible focus indicators and a logical focus order."
-          },
-          "forms": {
-            "title": "Forms and feedback",
-            "content": "Forms should include clear labels, understandable instructions, validation feedback, and error messages that do not rely only on color."
-          },
-          "language": {
-            "title": "Language and direction",
-            "content": "The platform supports English and Arabic, including right-to-left layout where appropriate."
-          },
-          "visual": {
-            "title": "Readability and visual access",
-            "content": "We aim to use readable text, sufficient contrast, scalable layouts, and interfaces that remain usable on different screen sizes."
-          },
-          "limitations": {
-            "title": "Current limitations",
-            "content": "Some tools, uploaded documents, third-party content, or newly added components may contain accessibility issues that have not yet been identified."
-          },
-          "feedback": {
-            "title": "Report an accessibility issue",
-            "content": "If you encounter difficulty using a page or tool, contact us with a description of the issue, the affected page, and the browser or assistive technology you use."
-          }
-        }
-      },
-      "ContactPage": {
-        "metadata": {
-          "title": "Contact Wali Gran | Career Guidance & Support",
-          "description": "Contact Wali Gran about career guidance, consultations, services, career tools, platform questions, feedback, or general support."
-        },
-        "eyebrow": "Contact",
-        "title": "How can we help?",
-        "description": "Use the form to send a general question, share feedback, or report a problem with a page or tool.",
-        "cards": {
-          "general": {
-            "title": "General questions",
-            "description": "Ask about platform content, tools, or general usage."
-          },
-          "feedback": {
-            "title": "Platform feedback",
-            "description": "Share a suggestion or report a link, page, or feature that is not working correctly."
-          },
-          "privacy": {
-            "title": "Privacy",
-            "description": "Do not submit passwords, identification numbers, financial information, or other sensitive data."
-          }
-        }
-      },
-      "ConsultationPage": {
-        "metadata": {
-          "title": "Career Consultation in Saudi Arabia | Wali Gran",
-          "description": "Request personalized career consultation in Saudi Arabia for career direction, CVs, LinkedIn, job search, interviews, career change, and professional development."
-        },
-        "eyebrow": "Career consultation",
-        "title": "Request a Personalized Career Consultation",
-        "description": "Share your background, current challenge, and career goals to receive focused guidance on your next academic or professional step.",
-        "cards": {
-          "guidance": {
-            "title": "Focused guidance",
-            "description": "Specify your topic, goal, and target career area for more relevant guidance."
-          },
-          "language": {
-            "title": "Arabic or English",
-            "description": "Choose your preferred language for communication and consultation."
-          },
-          "timing": {
-            "title": "Preferred timing",
-            "description": "You may provide a preferred date and time, but the appointment is not confirmed until you are contacted."
-          }
-        }
-      },
-      "SearchPage": {
-        "metadata": {
-          "title": "Search Wali Gran",
-          "description": "Search career paths, tools, solutions, resources, industries, cities, companies, and universities."
-        },
-        "eyebrow": "Platform search",
-        "title": "Search across Wali Gran",
-        "description": "Find career guidance, tools, organizations, educational institutions, industries, cities, and practical resources."
+      {
+        "href": "/solutions",
+        "title": "Compare services",
+        "description": "What we do, who each service is for and what you receive."
       }
-      
+    ],
+    "cta": {
+      "title": "Ready to start?",
+      "description": "Choose a service, or let us help you choose one. You will know the price before any work starts."
+    }
+  },
+  "ConsultationPage": {
+    "metadata": {
+      "title": "Book a Career Consultation in Saudi Arabia | Wali Gran",
+      "description": "Request a one-to-one career consultation, job applications, a CV or LinkedIn help in Saudi Arabia. Short form, Arabic or English, price agreed first."
+    },
+    "crumb": "Book a consultation",
+    "title": "Book a career consultation or request a service",
+    "description": "Answer four short questions. We reply in Arabic or English with a next step and a clear price before any work starts.",
+    "steps": {
+      "title": "What happens next",
+      "items": [
+        {
+          "title": "We read your request",
+          "description": "Wali Gran is led by Tutor Wali, a software engineer who has spent more than four years supporting students in Saudi Arabia."
+        },
+        {
+          "title": "We reply the way you chose",
+          "description": "By WhatsApp, phone or email. We may ask for your CV or a job advert you like."
+        },
+        {
+          "title": "You agree the scope and price",
+          "description": "Work starts only after that. For job applications, you also approve each job before we apply."
+        }
+      ]
+    },
+    "whatsapp": {
+      "title": "Rather just chat?",
+      "description": "Send the same details on WhatsApp.",
+      "label": "Ask on WhatsApp",
+      "message": "Hello Wali Gran, I would like to request a service. My situation is:"
+    },
+    "choose": {
+      "title": "Not sure what to pick?",
+      "description": "Find the line that sounds like you. Choosing one fills in the form.",
+      "items": [
+        {
+          "service": "applications10",
+          "situation": "I know what job I want but have no time to apply"
+        },
+        {
+          "service": "cvWriting",
+          "situation": "I apply and hear nothing back, and my CV is old"
+        },
+        {
+          "service": "linkedinCreation",
+          "situation": "My LinkedIn is empty or does not match my work"
+        },
+        {
+          "service": "careerConsultation",
+          "situation": "I am a student or recent graduate and unsure of my direction"
+        },
+        {
+          "service": "mockInterview",
+          "situation": "I am a recent graduate with an interview coming up"
+        },
+        {
+          "service": "fypDirection",
+          "situation": "I need an idea and a plan for my graduation project"
+        }
+      ]
+    },
+    "cta": {
+      "title": "Want to compare prices first?",
+      "description": "The price list shows what each service includes and who it is for.",
+      "action": "See all prices"
+    }
+  },
+  "SearchPage": {
+    "metadata": {
+      "title": "Search | Wali Gran",
+      "description": "Search Wali Gran for services, career paths, companies, cities, universities, guides and career tools in Saudi Arabia, in Arabic or English."
+    },
+    "crumb": "Search",
+    "title": "Search Wali Gran",
+    "description": "Services, career paths, companies, cities, universities, guides and tools."
+  },
+  "NotFoundPage": {
+    "title": "This page does not exist",
+    "description": "The link may be old, or the address may have a typing mistake. Search for what you need, or start with one of the pages below.",
+    "crumb": "Page not found",
+    "linksTitle": "Pages people usually need"
+  },
+  "QuickLinks": {
+    "items": [
+      {
+        "href": "/solutions/job-application-support",
+        "title": "We apply for jobs for you",
+        "description": "We find suitable jobs, tailor your CV and submit once you approve."
+      },
+      {
+        "href": "/solutions/cv-writing",
+        "title": "CV writing",
+        "description": "A clear CV built around the job you want."
+      },
+      {
+        "href": "/solutions/linkedin-profile-optimization",
+        "title": "LinkedIn optimisation",
+        "description": "A headline, About section and experience that match your target job."
+      },
+      {
+        "href": "/career-paths",
+        "title": "Career paths",
+        "description": "What each job involves and the skills it needs."
+      },
+      {
+        "href": "/tools",
+        "title": "Free career tools",
+        "description": "Check your CV, find skills gaps and practise interview answers."
+      },
+      {
+        "href": "/pricing",
+        "title": "Prices",
+        "description": "What each service includes and what it costs."
+      }
+    ]
   }
+}

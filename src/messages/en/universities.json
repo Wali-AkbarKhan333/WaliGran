@@ -1,64 +1,56 @@
 {
   "Universities": {
     "metadata": {
-      "title": "Universities in Saudi Arabia & Career Paths | Wali Gran",
-      "description": "Explore universities in Saudi Arabia, major academic program areas, skills students can develop, graduate career opportunities, and practical career considerations."
+      "title": "Saudi Universities: Majors, Co-op and Jobs | Wali Gran",
+      "description": "Find your Saudi university by city or field. Compare co-op and training rules at 8 universities, and see which first jobs each degree can lead to."
     },
+    "breadcrumb": "Universities",
     "hero": {
-      "eyebrow": "University career guides",
-      "title": "Explore Universities and Career Paths in Saudi Arabia",
-      "description": "Compare universities, major program areas, commonly developed skills, graduate career directions, student development environments, and practical career considerations."
+      "title": "Find your university, then plan your first job",
+      "description": "Eight guides for students in Jeddah, Riyadh and the Eastern Province: how training works at your university, which roles your degree leads to, and how to show your projects on a CV.",
+      "action": "Book a consultation",
+      "listLabel": "Universities by city"
     },
-    "filters": {
-      "searchLabel": "Search universities",
-      "searchPlaceholder": "Search by university, program, skill, or opportunity",
-      "categoryLabel": "University category",
-      "allCategories": "All categories",
-      "ownershipLabel": "Ownership type",
-      "allOwnershipTypes": "All ownership types",
-      "submit": "Apply filters"
+    "fields": {
+      "title": "Find a university by field",
+      "description": "Each link opens that university's guide. The note shows what it teaches in the field.",
+      "jump": "Jump to a field"
     },
-    "results": {
-      "title": "Available university profiles"
+    "comparison": {
+      "title": "How training differs before you graduate",
+      "description": "Length, timing and conditions come from each university's own pages. Rules change between colleges, so confirm yours before you commit to an employer.",
+      "caption": "Training at eight Saudi universities",
+      "university": "University",
+      "training": "Training, as published"
     },
-    "cards": {
-      "programAreas": "Major program areas",
-      "skills": "Commonly developed skills",
-      "view": "Explore university"
-    },
-    "empty": {
-      "title": "No universities found",
-      "description": "No published university profiles match the current search, category, and ownership filters.",
-      "clearFilters": "Clear filters"
+    "independence": "Wali Gran is an independent career service. We are not affiliated with or endorsed by any university on this page.",
+    "consultation": {
+      "title": "Still deciding on a major or a training place?",
+      "description": "Bring your study plan and your questions. Career consultation is open to current students and recent graduates.",
+      "whatsapp": "Hello, I am a university student in Saudi Arabia and I would like career guidance."
     }
   },
   "UniversityDetail": {
-    "breadcrumb": {
-      "home": "Home",
-      "universities": "Universities"
-    },
-    "meta": {
-      "founded": "Founded"
-    },
-    "sections": {
-      "overview": "University overview",
-      "programAreas": "Major program areas",
-      "careerConsiderations": "Career considerations",
-      "developedSkills": "Commonly developed skills",
-      "graduateOpportunities": "Graduate opportunity areas",
-      "studentEnvironments": "Student development environments",
-      "relatedUniversities": "Related university profiles"
-    },
+    "breadcrumb": "Universities",
     "actions": {
-      "universityWebsite": "Visit university website",
-      "viewRelated": "Explore university",
-      "backToUniversities": "View all universities"
+      "consultation": "Book a consultation",
+      "training": "See the training rules",
+      "officialPage": "Open the official page"
     },
-    "consultation": {
-      "title": "Need help choosing a university or program?",
-      "description": "A structured consultation can help you compare academic options, connect programs with career outcomes, and identify the preparation needed for your target direction.",
-      "action": "Book a Consultation"
+    "newTab": "opens in a new tab",
+    "independentFact": "Independent guide, not affiliated with the university",
+    "map": {
+      "areas": "Degree areas",
+      "roles": "Common first jobs",
+      "leadsTo": "can lead to",
+      "note": "A guide to where these degrees often start. It is not a promise of a job, and many roles accept other majors too."
     },
-    "disclaimer": "This university profile is provided for general educational and career-planning purposes. Programs, admissions requirements, fees, policies, and institutional information may change."
+    "programmes": "What each degree area covers",
+    "independence": {
+      "title": "About this guide",
+      "text": "Wali Gran is an independent career service. It is not affiliated with, endorsed by or working for {name}. Training rules and programmes change, so check the official pages before you decide.",
+      "website": "Official university website",
+      "related": "Other university guides"
+    }
   }
 }

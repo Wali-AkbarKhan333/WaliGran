@@ -1,177 +1,201 @@
-﻿{
+{
   "PricingPage": {
     "metadata": {
-      "title": "Career Services Pricing in Saudi Arabia | Wali Gran",
-      "description": "View Wali Gran pricing for career consultation, CV writing, LinkedIn optimization, job search support, interview preparation, project guidance, and career tools in Saudi Arabia."
+      "title": "Career Service Prices in Saudi Arabia | Wali Gran",
+      "description": "Exact prices for job applications, CV writing, LinkedIn, consultations, mock interviews and graduation projects, with what each service includes."
     },
-    
-    "eyebrow": "Career services pricing",
-    "title": "Clear Pricing for Career and Professional Support",
-    "description": "Compare career consultation, CV, LinkedIn, job-search, interview, portfolio, academic-project guidance, and career-tool options based on the support you need.",
-    "categories": {
-      "career": {
-        "eyebrow": "Career Strategy",
-        "title": "Career guidance and planning",
-        "description": "Structured support for choosing your direction, building a roadmap, and making better education and career decisions."
-      },
-      "branding": {
-        "eyebrow": "CV & Professional Branding",
-        "title": "Strengthen how you present yourself",
-        "description": "Professional CV, cover letter, LinkedIn, and job-specific application support."
-      },
-      "jobSearch": {
-        "eyebrow": "Job Search",
-        "title": "Find and apply to better opportunities",
-        "description": "Support for job and internship search, applications, and interview preparation."
-      },
-      "academic": {
-        "eyebrow": "Graduation & Senior Projects",
-        "title": "Turn academic projects into career value",
-        "description": "Structured guidance for graduation and senior projects covering direction, scope, implementation planning, documentation review, presentation preparation, and career alignment."
-      },
-      "portfolio": {
-        "eyebrow": "Portfolio",
-        "title": "Improve your professional portfolio",
-        "description": "Review and improve how your projects, GitHub profile, and technical work are presented."
-      },
-      "freeTools": {
-        "eyebrow": "Career Tools",
-        "title": "Explore Wali Gran career tools",
-        "description": "Use available career tools to explore career options, review your CV, identify skills gaps, and prepare for applications and interviews without a service fee."
-      }
+    "crumb": "Prices",
+    "title": "What each service costs",
+    "description": "Prices in Saudi riyals for job applications, CVs, LinkedIn, career advice and graduation projects. You agree the scope and the price before any work starts.",
+    "primaryAction": "Request a service",
+    "whatsappMessage": "Hello Wali Gran, I have a question about your prices.",
+    "hero": {
+      "label": "We apply for you",
+      "each": "applications"
     },
-
+    "packages": {
+      "title": "Job applications: 5, 10 or 20",
+      "description": "We find jobs that fit you. You approve each one. We tailor your CV to it and submit the application for you. The only difference between the packages is how many applications you get.",
+      "caption": "Comparison of the three job application packages",
+      "package": "Package",
+      "price": "Price",
+      "perApplication": "Cost per application",
+      "withCv": "With a new CV",
+      "suits": "Suits you if",
+      "suitsText": {
+        "applications5": "You want to try one target role first",
+        "applications10": "You are searching actively in one field",
+        "applications20": "You are open to several roles or cities"
+      },
+      "note": "Each package starts from a professional CV you already have. If you need a new one, CV writing is added once, as shown under “With a new CV”.",
+      "action": "Request"
+    },
+    "list": {
+      "title": "All other services",
+      "description": "Each price covers one service as described. The button opens the request form with that service selected.",
+      "jump": "Jump to",
+      "for": "For",
+      "request": "Request"
+    },
+    "groups": {
+      "profile": "CV, LinkedIn and portfolio",
+      "direction": "Career direction and courses",
+      "search": "Job search and interviews",
+      "project": "Graduation project"
+    },
+    "combos": {
+      "title": "Services that go together",
+      "description": "These are simple sums of the prices above, so you can plan the full cost. They are not bundles.",
+      "total": "Total",
+      "items": [
+        {
+          "title": "Starting a job search with an old CV",
+          "services": [
+            "cvWriting",
+            "applications10"
+          ]
+        },
+        {
+          "title": "Looking stronger online and on paper",
+          "services": [
+            "cvWriting",
+            "linkedinCreation"
+          ]
+        },
+        {
+          "title": "Recent graduate preparing for a first interview",
+          "services": [
+            "cvWriting",
+            "mockInterview"
+          ]
+        }
+      ]
+    },
+    "tools": {
+      "title": "Free tools, if you would rather do it yourself",
+      "description": "These cost nothing. They follow fixed rules, so treat the result as a checklist and not as a decision."
+    },
+    "notes": {
+      "title": "Before you order",
+      "items": [
+        "The price covers the scope described. If you need much more than that, we quote for it separately and you decide.",
+        "No service guarantees a job, an interview or admission.",
+        "We guide graduation projects. The student completes and submits the assessed work."
+      ],
+      "applicationCvNote": "Each package starts from a professional CV you already have. If you need a new one first, CV writing is priced separately.",
+      "fypScopeNote": "The price depends on the size of the project, the technologies, the complexity and how much guidance you need."
+    },
+    "cta": {
+      "title": "Not sure which one you need?",
+      "description": "Tell us your situation in two lines. We will suggest a service, or tell you if a free tool is enough.",
+      "action": "Request a service"
+    },
     "services": {
       "careerConsultation": {
         "title": "Career Consultation & Guidance",
-        "description": "One-to-one guidance for current students and recent graduates: clarifying your direction, evaluating options, and planning practical next steps."
+        "description": "One-to-one guidance for current students and recent graduates: clarifying your direction, evaluating options, and planning practical next steps.",
+        "audience": "Current students and recent graduates"
       },
       "careerRoadmap": {
         "title": "Career Roadmap",
-        "description": "A structured 12–24 month roadmap covering skills, certifications, projects, internships, and career milestones."
+        "description": "A structured 12–24 month roadmap covering skills, certifications, projects, internships, and career milestones.",
+        "audience": "Students and graduates who know the goal but not the steps"
       },
       "courseSelection": {
-        "title": "Course Selection & Career Alignment",
-        "description": "One-to-one guidance for current students and recent graduates on the courses and learning paths that support their target role."
+        "title": "Course Selection",
+        "description": "One-to-one guidance on which courses and certificates support your target role, and which ones to skip.",
+        "audience": "Current students and recent graduates"
       },
-
       "cvWriting": {
-        "title": "Professional ATS-Friendly CV Writing",
-        "description": "A clear, professional, ATS-friendly CV structured around your background, achievements, strengths, and target roles."
+        "title": "CV Writing",
+        "description": "A new ATS-friendly CV built around your background, achievements and the jobs you want.",
+        "audience": "Anyone without a strong, current CV"
       },
       "cvCustomization": {
-        "title": "CV Customization for a Specific Job",
-        "description": "Tailor your CV for a specific vacancy using the role description, requirements, and relevant keywords."
+        "title": "CV Tailored to One Job",
+        "description": "Your existing CV adjusted to one job advert: its requirements, its wording and the experience that matters for it.",
+        "audience": "People applying for one specific job themselves"
       },
       "coverLetterWriting": {
         "title": "Cover Letter Writing",
-        "description": "A tailored professional cover letter written for a specific role or opportunity."
+        "description": "A cover letter written for one named role, based on the advert and your experience.",
+        "audience": "Applications that ask for a letter"
       },
       "linkedinCreation": {
-        "title": "LinkedIn Creation + Optimization",
-        "description": "Create or fully optimize your LinkedIn headline, About section, experience, projects, skills, and positioning."
+        "title": "LinkedIn Creation and Optimisation",
+        "description": "We set up or rewrite your headline, About section, experience, projects and skills around your target job.",
+        "audience": "New, empty or outdated profiles"
       },
       "linkedinReview": {
-        "title": "LinkedIn Review & Suggestions",
-        "description": "Review your existing LinkedIn profile and receive practical recommendations for improvement."
+        "title": "LinkedIn Review",
+        "description": "We review your current profile and send you practical changes to make yourself.",
+        "audience": "People who prefer to do the editing"
       },
-
       "jobSearchStrategy": {
         "title": "Job & Internship Search Strategy",
-        "description": "Define target roles, suitable employers, search channels, and a practical weekly search routine."
+        "description": "Target job titles, suitable employers, where to search and a weekly routine you can keep up.",
+        "audience": "People who want to apply on their own"
       },
       "applications5": {
-        "title": "5 Targeted Job Applications",
-        "description": "We identify suitable roles and, with your approval, prepare and submit 5 targeted applications with job-specific CV customization."
+        "title": "5 Job Applications",
+        "description": "We find suitable jobs and, after you approve each one, tailor your CV and submit 5 applications for you."
       },
       "applications10": {
-        "title": "10 Targeted Job Applications",
-        "description": "We identify suitable roles and, with your approval, prepare and submit 10 targeted applications with job-specific CV customization."
+        "title": "10 Job Applications",
+        "description": "We find suitable jobs and, after you approve each one, tailor your CV and submit 10 applications for you."
       },
       "applications20": {
-        "title": "20 Targeted Job Applications",
-        "description": "We identify suitable roles and, with your approval, prepare and submit 20 targeted applications with job-specific CV customization."
+        "title": "20 Job Applications",
+        "description": "We find suitable jobs and, after you approve each one, tailor your CV and submit 20 applications for you."
       },
       "mockInterview": {
         "title": "Mock Interview Session",
-        "description": "For recent graduates: one-to-one interview practice covering HR questions, role-related questions, feedback, and improvement guidance."
+        "description": "One-to-one practice with HR and role-related questions, then feedback on what to improve.",
+        "audience": "Recent graduates only"
       },
-
       "fypDirection": {
-        "title": "Graduation / Senior Project Direction & Planning",
-        "description": "Choose an industry-relevant project, define a realistic scope, plan the research or technical direction, and align the project with your skills and career goals."
+        "title": "Graduation Project Direction and Planning",
+        "description": "Help choosing a relevant idea, setting a realistic scope and planning the research or technical work.",
+        "audience": "Students at the start of the project"
       },
       "fypEndToEnd": {
-        "title": "Graduation / Senior Project Mentoring",
-        "description": "Structured mentoring from project planning through implementation reviews, documentation feedback, testing guidance, and presentation preparation while the student remains responsible for completing and submitting the academic work."
+        "title": "Graduation Project Mentoring",
+        "description": "Guidance from planning to presentation: implementation reviews, feedback on documentation and testing advice. You complete and submit the work yourself.",
+        "audience": "Students who want support until the presentation"
       },
-
       "portfolioReview": {
-        "title": "GitHub & Portfolio Review",
-        "description": "Review projects, GitHub repositories, README files, portfolio presentation, and recommendations for improvement."
+        "title": "GitHub and Portfolio Review",
+        "description": "We review your projects, repositories, README files and how your portfolio presents them, then recommend what to improve.",
+        "audience": "Technical students, graduates and professionals"
       },
-
       "careerAdvisor": {
         "title": "Career Advisor",
-        "description": "Get structured career guidance using the Wali Gran career advisor tool."
+        "description": "Answer questions about your situation and get suggested next steps."
       },
       "careerMatch": {
         "title": "Career Match",
-        "description": "Explore career paths that align with your interests, strengths, and preferences."
+        "description": "See which career paths fit your interests and strengths."
       },
       "atsScanner": {
         "title": "ATS Scanner",
-        "description": "Review your CV for common ATS-friendly formatting, content alignment, and job-related requirements."
+        "description": "Compare your CV with a job advert."
       },
       "cvAnalyzer": {
         "title": "CV Analyzer",
-        "description": "Analyze your CV structure, content, strengths, and areas for improvement."
+        "description": "Check the structure and content of your CV."
       },
       "skillsGap": {
         "title": "Skills Gap Assessment",
-        "description": "Identify the gap between your current skills and your target role."
+        "description": "Compare your skills with what a target role needs."
       },
       "interviewCoach": {
         "title": "Interview Coach",
-        "description": "Practice interview questions and receive structured feedback on your answers."
+        "description": "Practise answers and see what they are missing."
       },
       "coverLetterGenerator": {
-        "title": "Cover Letter Generator",
-        "description": "Generate a structured starting point for a job-specific cover letter."
+        "title": "Cover Letter Builder",
+        "description": "Build a first draft from your own details."
       }
-    },
-
-    "labels": {
-      "free": "Free",
-      "sar": "SAR",
-      "from": "From",
-      "to": "to",
-      "popular": "Popular"
-    },
-
-    "actions": {
-      "viewService": "View Service",
-      "availService": "Avail Service",
-      "openTool": "Open Tool"
-    },
-
-    "notes": {
-      "applicationCvNote": "Each application package includes job-specific customization of an existing professional base CV. If a new ATS-friendly base CV must be prepared first, the 250 SAR CV writing fee applies separately.",
-      "fypScopeNote": "Graduation and senior project mentoring fees depend on the project scope, required technologies, complexity, mentoring requirements, and expected support."
-    },
-
-    "important": {
-      "title": "Important pricing notes",
-      "cvRule": "Job application packages include tailoring an existing professional base CV for each vacancy. If a new ATS-friendly base CV must be created first, professional CV writing is charged separately at 250 SAR.",
-"fypRule": "Graduation and senior project mentoring ranges from 1500 to 3000 SAR depending on the requirements, scope, technologies, complexity, and level of guidance needed. Students remain responsible for completing and submitting their assessed academic work.",
-      "scopeRule": "Prices listed here cover the stated scope. Additional requirements or substantially expanded work may require a separate quotation."
-    },
-
-    "cta": {
-      "title": "Not sure which service you need?",
-      "description": "Tell us your current situation and goal. We can help you choose the most suitable service before you pay.",
-      "consultation": "Book a Consultation",
-      "contact": "Contact Us"
     }
   }
 }

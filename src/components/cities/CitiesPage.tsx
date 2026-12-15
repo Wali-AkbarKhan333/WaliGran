@@ -1,346 +1,192 @@
+import { ArrowRight } from "lucide-react";
+import { getTranslations } from "next-intl/server";
+
+import { KingdomMap } from "@/components/cities/KingdomMap";
+import { Section } from "@/components/layout/Section";
+import { CtaBand } from "@/components/page/CtaBand";
+import { FaqSection } from "@/components/page/FaqSection";
+import { GuideSections } from "@/components/page/GuideSections";
+import { PageHero } from "@/components/page/PageHero";
+import { SectionHeading } from "@/components/page/SectionHeading";
+import { SourceList } from "@/components/page/SourceList";
+import { ButtonLink } from "@/components/ui/Button";
 import {
-    MapPin,
-    Search,
-  } from "lucide-react";
-  
-  import { CityListingCard } from "@/components/cities/CityListingCard";
-  import { Container } from "@/components/layout/Container";
-  import { Badge } from "@/components/ui/Badge";
-  import { Typography } from "@/components/ui/Typography";
-  import {
-    cityRepository,
-    type CityQuery,
-  } from "@/data/repositories";
-  import {
-    getLocalizedText,
-  } from "@/lib/localization";
-  import { cn } from "@/lib/utils";
-  import type {
-    CityRegion,
-  } from "@/types/city";
-  import type { Locale } from "@/types/common";
-  
-  interface CitiesPageTranslations {
-    eyebrow: string;
-    title: string;
-    description: string;
-    searchLabel: string;
-    searchPlaceholder: string;
-    regionLabel: string;
-    allRegions: string;
-    submitLabel: string;
-    resultsLabel: string;
-    careerAreasLabel: string;
-    skillsLabel: string;
-    viewLabel: string;
-    emptyTitle: string;
-    emptyDescription: string;
-    clearFiltersLabel: string;
-  }
-  
-  interface CitiesPageProps {
-    locale: Locale;
-    search?: string;
-    region?: string;
-    translations: CitiesPageTranslations;
-  }
-  
-  const validRegions: readonly CityRegion[] = [
-    "riyadh-region",
-    "makkah-region",
-    "eastern-province",
-    "madinah-region",
-    "asir-region",
-    "tabuk-region",
-  ];
-  
-  function isCityRegion(
-    value: string | undefined
-  ): value is CityRegion {
-    return validRegions.includes(
-      value as CityRegion
-    );
-  }
-  
-  export async function CitiesPage({
-    locale,
-    search,
-    region,
-    translations,
-  }: Readonly<CitiesPageProps>) {
-    const allCities =
-      await cityRepository.getAll();
-  
-    const selectedRegion =
-      isCityRegion(region)
-        ? region
-        : undefined;
-  
-    const query: CityQuery = {
-      search,
-      region: selectedRegion,
-    };
-  
-    const filteredCities =
-      await cityRepository.getAll(query);
-  
-    const regions = Array.from(
-      new Map(
-        allCities.map((city) => [
-          city.region,
-          {
-            value: city.region,
-            label: city.regionLabel,
-          },
-        ])
-      ).values()
-    );
-  
-    return (
-      <main>
-        <section
-          className={cn(
-            "border-b border-[var(--border-color)]",
-            "bg-[var(--background-section)]",
-            "py-16 sm:py-20 lg:py-24"
-          )}
-        >
-          <Container size="wide">
-            <div className="max-w-3xl">
-              <Badge variant="primary">
-                {translations.eyebrow}
-              </Badge>
-  
-              <Typography
-                as="h1"
-                variant="heading1"
-                className="mt-5 text-balance"
-              >
-                {translations.title}
-              </Typography>
-  
-              <Typography
-                variant="bodyLarge"
-                tone="secondary"
-                className="mt-5 text-pretty"
-              >
-                {translations.description}
-              </Typography>
-            </div>
-          </Container>
-        </section>
-  
-        <section
-          aria-labelledby="city-results-title"
-          className="py-14 sm:py-16 lg:py-20"
-        >
-          <Container size="wide">
-            <form
-              method="get"
-              className={cn(
-                "grid gap-4",
-                "rounded-[var(--radius-xl)]",
-                "border border-[var(--border-color)]",
-                "bg-[var(--background-card)]",
-                "p-5 shadow-[var(--shadow-sm)]",
-                "sm:p-6",
-                "lg:grid-cols-[minmax(0,1fr)_280px_auto]",
-                "lg:items-end"
-              )}
-            >
-              <div>
-                <label
-                  htmlFor="city-search"
-                  className="block text-sm font-semibold text-[var(--text-primary)]"
+  citiesFaqs,
+  citiesGuide,
+  citiesSources,
+  cityPanels,
+  fieldChoices,
+} from "@/content/cities/listing";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+import type { Locale } from "@/types/common";
+
+const panels = [
+  { slug: "riyadh", className: "bg-[#ffdc94] text-[#1b1304] lg:col-span-2" },
+  { slug: "jeddah", className: "bg-[#cfe5f6] text-[#0b2740]" },
+  { slug: "dammam", className: "bg-[#c5e8d5] text-[#0c2b1d]" },
+] as const;
+
+const cellLink =
+  "inline-flex min-h-11 items-center rounded-[var(--radius-xs)] text-lg font-bold text-[var(--color-primary)] underline decoration-current/30 underline-offset-[6px] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]";
+
+export async function CitiesPage({ locale }: Readonly<{ locale: Locale }>) {
+  const t = await getTranslations("Cities");
+
+  return (
+    <main>
+      <PageHero
+        locale={locale}
+        crumbs={[{ label: t("breadcrumb"), href: "/cities" }]}
+        title={t("hero.title")}
+        description={t("hero.description")}
+        actions={
+          <ButtonLink href="/consultation" variant="accent" size="lg">
+            {t("hero.action")}
+          </ButtonLink>
+        }
+        media={
+          <KingdomMap
+            locale={locale}
+            label={t("map.label")}
+            note={t("map.note")}
+          />
+        }
+      />
+
+      <Section aria-labelledby="field-title" spacing="sm">
+        <SectionHeading
+          id="field-title"
+          title={t("fields.title")}
+          description={t("fields.description")}
+        />
+
+        <table className="mt-8 block w-full text-start lg:table">
+          <caption className="sr-only">{t("fields.title")}</caption>
+          <thead className="sr-only lg:not-sr-only lg:table-header-group">
+            <tr className="border-b-2 border-[var(--color-primary-deep)]">
+              {(["field", "first", "reason", "second"] as const).map((key) => (
+                <th
+                  key={key}
+                  scope="col"
+                  className="py-3 pe-6 text-start font-semibold text-[var(--text-secondary)]"
                 >
-                  {translations.searchLabel}
-                </label>
-  
-                <div className="relative mt-2">
-                  <Search
-                    aria-hidden="true"
-                    focusable="false"
-                    className="pointer-events-none absolute start-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--text-muted)]"
-                  />
-  
-                  <input
-                    id="city-search"
-                    name="search"
-                    type="search"
-                    defaultValue={search}
-                    placeholder={
-                      translations.searchPlaceholder
-                    }
+                  {t(`fields.columns.${key}`)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="block lg:table-row-group">
+            {fieldChoices.map((choice) => (
+              <tr
+                key={choice.field.en}
+                className="block border-b border-[var(--border-color)] py-5 align-top lg:table-row lg:py-0"
+              >
+                <th
+                  scope="row"
+                  className="block text-start text-xl font-bold leading-7 text-[var(--text-primary)] lg:table-cell lg:w-[28%] lg:py-5 lg:pe-6"
+                >
+                  {choice.field[locale]}
+                </th>
+                <td className="block lg:table-cell lg:py-3 lg:pe-6">
+                  <Link href={`/cities/${choice.first}`} className={cellLink}>
+                    {t(`fields.cities.${choice.first}`)}
+                  </Link>
+                </td>
+                <td className="block leading-7 text-[var(--gray-700)] lg:table-cell lg:w-[34%] lg:py-5 lg:pe-6">
+                  {choice.reason[locale]}
+                </td>
+                <td className="mt-1 block leading-7 text-[var(--text-secondary)] lg:table-cell lg:py-5">
+                  <span className="font-semibold lg:hidden">
+                    {t("fields.columns.second")}:{" "}
+                  </span>
+                  {choice.second[locale]}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Section>
+
+      <Section aria-labelledby="guides-title" background="muted">
+        <SectionHeading id="guides-title" title={t("guides.title")} />
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          {panels.map(({ slug, className }) => {
+            const panel = cityPanels[slug];
+            const isWide = slug === "riyadh";
+
+            return (
+              <article
+                key={slug}
+                className={cn(
+                  "rounded-[2rem] p-6 sm:p-10",
+                  isWide && "grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16",
+                  className
+                )}
+              >
+                <div>
+                  <h3 className="max-w-[18ch] text-balance text-[clamp(1.625rem,2.8vw,2.375rem)] font-bold leading-[1.15]">
+                    {panel.heading[locale]}
+                  </h3>
+                  <p className="mt-4 max-w-[52ch] text-lg leading-8">
+                    {panel.text[locale]}
+                  </p>
+                  <Link
+                    href={`/cities/${slug}`}
+                    className="group mt-5 inline-flex min-h-12 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary-deep)] px-5 text-lg font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-deep)] focus-visible:ring-offset-2"
+                  >
+                    {t(`guides.actions.${slug}`)}
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="h-5 w-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                    />
+                  </Link>
+                </div>
+
+                <div className={cn(!isWide && "mt-8")}>
+                  <p className="font-semibold">{t("guides.areas")}</p>
+                  <ul
                     className={cn(
-                      "min-h-11 w-full",
-                      "rounded-[var(--radius-md)]",
-                      "border border-[var(--border-color)]",
-                      "bg-white py-2 ps-10 pe-3",
-                      "text-[var(--text-primary)]",
-                      "placeholder:text-[var(--text-muted)]",
-                      "focus:border-[var(--color-primary)]",
-                      "focus:outline-none",
-                      "focus:ring-2",
-                      "focus:ring-[var(--color-primary-light)]"
+                      "mt-2 border-t border-current/25",
+                      !isWide && "flex flex-wrap gap-x-6 pt-2"
                     )}
-                  />
+                  >
+                    {panel.areas[locale].map((area) => (
+                      <li
+                        key={area}
+                        className={cn(
+                          "py-2 text-lg",
+                          isWide && "border-b border-current/25"
+                        )}
+                      >
+                        {area}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-  
-              <div>
-                <label
-                  htmlFor="city-region"
-                  className="block text-sm font-semibold text-[var(--text-primary)]"
-                >
-                  {translations.regionLabel}
-                </label>
-  
-                <select
-                  id="city-region"
-                  name="region"
-                  defaultValue={
-                    selectedRegion ?? "all"
-                  }
-                  className={cn(
-                    "mt-2 min-h-11 w-full",
-                    "rounded-[var(--radius-md)]",
-                    "border border-[var(--border-color)]",
-                    "bg-white px-3 py-2",
-                    "text-[var(--text-primary)]",
-                    "focus:border-[var(--color-primary)]",
-                    "focus:outline-none",
-                    "focus:ring-2",
-                    "focus:ring-[var(--color-primary-light)]"
-                  )}
-                >
-                  <option value="all">
-                    {translations.allRegions}
-                  </option>
-  
-                  {regions.map((item) => (
-                    <option
-                      key={item.value}
-                      value={item.value}
-                    >
-                      {getLocalizedText(
-                        item.label,
-                        locale
-                      )}
-                    </option>
-                  ))}
-                </select>
-              </div>
-  
-              <button
-                type="submit"
-                className={cn(
-                  "inline-flex min-h-11 items-center justify-center",
-                  "rounded-[var(--radius-md)]",
-                  "border border-[var(--color-primary)]",
-                  "bg-[var(--color-primary)] px-6",
-                  "font-semibold text-white",
-                  "transition-colors duration-200",
-                  "motion-reduce:transition-none",
-                  "hover:bg-[var(--color-primary-dark)]",
-                  "focus-visible:outline-none",
-                  "focus-visible:ring-2",
-                  "focus-visible:ring-[var(--color-primary)]",
-                  "focus-visible:ring-offset-2"
-                )}
-              >
-                {translations.submitLabel}
-              </button>
-            </form>
-  
-            <div className="mt-10 flex items-center justify-between gap-4">
-              <Typography
-                id="city-results-title"
-                as="h2"
-                variant="heading3"
-              >
-                {translations.resultsLabel}
-              </Typography>
-  
-              <Badge variant="outline">
-                {filteredCities.length}
-              </Badge>
-            </div>
-  
-            {filteredCities.length > 0 ? (
-              <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {filteredCities.map((city) => (
-                  <CityListingCard
-                    key={city.id}
-                    city={city}
-                    locale={locale}
-                    careerAreasLabel={
-                      translations.careerAreasLabel
-                    }
-                    skillsLabel={
-                      translations.skillsLabel
-                    }
-                    viewLabel={
-                      translations.viewLabel
-                    }
-                  />
-                ))}
-              </div>
-            ) : (
-              <div
-                className={cn(
-                  "mt-8 rounded-[var(--radius-xl)]",
-                  "border border-dashed border-[var(--border-color)]",
-                  "bg-[var(--background-section)]",
-                  "px-6 py-16 text-center"
-                )}
-              >
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                  <MapPin
-                    aria-hidden="true"
-                    focusable="false"
-                    className="h-7 w-7"
-                  />
-                </div>
-  
-                <Typography
-                  as="h3"
-                  variant="heading4"
-                  className="mt-5"
-                >
-                  {translations.emptyTitle}
-                </Typography>
-  
-                <Typography
-                  tone="secondary"
-                  className="mx-auto mt-3 max-w-xl"
-                >
-                  {translations.emptyDescription}
-                </Typography>
-  
-                <a
-                  href={`/${locale}/cities`}
-                  className={cn(
-                    "mt-6 inline-flex min-h-11",
-                    "items-center justify-center",
-                    "rounded-[var(--radius-md)]",
-                    "border border-[var(--color-primary)]",
-                    "bg-[var(--color-primary)] px-5",
-                    "font-semibold text-white",
-                    "transition-colors duration-200",
-                    "motion-reduce:transition-none",
-                    "hover:bg-[var(--color-primary-dark)]",
-                    "focus-visible:outline-none",
-                    "focus-visible:ring-2",
-                    "focus-visible:ring-[var(--color-primary)]",
-                    "focus-visible:ring-offset-2"
-                  )}
-                >
-                  {translations.clearFiltersLabel}
-                </a>
-              </div>
-            )}
-          </Container>
-        </section>
-      </main>
-    );
-  }
+              </article>
+            );
+          })}
+        </div>
+      </Section>
+
+      <Section>
+        <GuideSections locale={locale} sections={citiesGuide} />
+        <div className="mt-12">
+          <SourceList locale={locale} sources={citiesSources} />
+        </div>
+      </Section>
+
+      <FaqSection locale={locale} items={citiesFaqs} />
+
+      <CtaBand
+        locale={locale}
+        title={t("cta.title")}
+        description={t("cta.description")}
+        whatsappMessage={t("cta.whatsapp")}
+        placement="cities"
+      />
+    </main>
+  );
+}

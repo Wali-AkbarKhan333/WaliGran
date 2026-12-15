@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 
 import { IndustryDetailPage } from "@/components/industries/IndustryDetailPage";
-import {
-  industryRepository,
-} from "@/data/repositories";
+import { industryDetails } from "@/content/industries/details";
+import { industryRepository } from "@/data/repositories";
 import {
   getLocalizedList,
   getLocalizedText,
@@ -174,13 +170,11 @@ export default async function IndustryRoute({
   const industry =
     await industryRepository.getBySlug(slug);
 
-  if (!industry) {
+  const details = industryDetails[slug];
+
+  if (!industry || !details) {
     notFound();
   }
-
-  const t = await getTranslations(
-    "IndustryDetail"
-  );
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
@@ -234,36 +228,7 @@ export default async function IndustryRoute({
       <IndustryDetailPage
         locale={currentLocale}
         industry={industry}
-        translations={{
-          breadcrumbHome: t("breadcrumb.home"),
-          breadcrumbIndustries: t(
-            "breadcrumb.industries"
-          ),
-          overview: t("sections.overview"),
-          careerAreas: t(
-            "sections.careerAreas"
-          ),
-          trends: t("sections.trends"),
-          commonSkills: t(
-            "sections.commonSkills"
-          ),
-          workEnvironments: t(
-            "sections.workEnvironments"
-          ),
-          consultationTitle: t(
-            "consultation.title"
-          ),
-          consultationDescription: t(
-            "consultation.description"
-          ),
-          consultationAction: t(
-            "consultation.action"
-          ),
-          backToIndustries: t(
-            "actions.backToIndustries"
-          ),
-          disclaimer: t("disclaimer"),
-        }}
+        details={details}
       />
     </>
   );

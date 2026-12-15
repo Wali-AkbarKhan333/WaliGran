@@ -1,42 +1,25 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { CityDetailPage } from "@/components/cities/CityDetailPage";
-import {
-  cityRepository,
-} from "@/data/repositories";
-import { 
-  getLocalizedList,
-  getLocalizedText,
-  normalizeLocale,
-} from "@/lib/localization";
+import { cityPlaces } from "@/content/cities/places";
+import { cityRepository } from "@/data/repositories";
+import { getLocalizedList, normalizeLocale } from "@/lib/localization";
+import { createPageMetadata } from "@/lib/seo";
 
 interface CityRouteProps {
-  params: Promise<{
-    locale: string;
-    slug: string;
-  }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const cities =
-    await cityRepository.getAll();
+  const cities = await cityRepository.getAll();
 
-  return cities.flatMap((city) => [
-    {
-      locale: "en",
-      slug: city.slug,
-    },
-    {
-      locale: "ar",
-      slug: city.slug,
-    },
+  return cities.flatMap(({ slug }) => [
+    { locale: "en", slug },
+    { locale: "ar", slug },
   ]);
 }
 
@@ -44,206 +27,73 @@ export async function generateMetadata({
   params,
 }: CityRouteProps): Promise<Metadata> {
   const { locale, slug } = await params;
-
-  const currentLocale =
-    normalizeLocale(locale);
-
-  const city =
-    await cityRepository.getBySlug(slug);
+  const currentLocale = normalizeLocale(locale);
+  const city = await cityRepository.getBySlug(slug);
 
   if (!city) {
     return {};
   }
 
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://www.waligran.com";
-
-  const pageUrl =
-    `${siteUrl}/${currentLocale}/cities/${city.slug}`;
-
-    const socialImageUrl =
-  `${siteUrl}/brand/waligran-social.png`;
+  const metadata = createPageMetadata({
+    locale: currentLocale,
+    title: city.seo.title[currentLocale],
+    description: city.seo.description[currentLocale],
+    path: `/cities/${city.slug}`,
+    type: "article",
+  });
 
   return {
-    title: getLocalizedText(
-      city.seo.title,
-      currentLocale
-    ),
-
-    description: getLocalizedText(
-      city.seo.description,
-      currentLocale
-    ),
-
+    ...metadata,
     keywords: city.seo.keywords
-    ? [
-        ...getLocalizedList(
-          city.seo.keywords,
-          currentLocale
-        ),
-      ]
-    : undefined,
-
-    alternates: {
-      canonical: pageUrl,
-
-      languages: {
-        en:
-          `${siteUrl}/en/cities/${city.slug}`,
-      
-        ar:
-          `${siteUrl}/ar/cities/${city.slug}`,
-      
-        "x-default":
-          `${siteUrl}/ar/cities/${city.slug}`,
-      },
-    },
-
+      ? [...getLocalizedList(city.seo.keywords, currentLocale)]
+      : undefined,
     openGraph: {
+      ...metadata.openGraph,
       type: "article",
-    
-      title: getLocalizedText(
-        city.seo.title,
-        currentLocale
-      ),
-    
-      description: getLocalizedText(
-        city.seo.description,
-        currentLocale
-      ),
-    
-      url: pageUrl,
-    
-      siteName: "Wali Gran",
-    
-      locale:
-        currentLocale === "ar"
-          ? "ar_SA"
-          : "en_SA",
-    
-      alternateLocale: [
-        currentLocale === "ar"
-          ? "en_SA"
-          : "ar_SA",
-      ],
-    
-      images: [
-        {
-          url: socialImageUrl,
-          width: 1200,
-          height: 630,
-          alt:
-            "Wali Gran - Your Career. Our Guidance.",
-        },
-      ],
-    
-      publishedTime:
-        city.publishedAt,
-    
-      modifiedTime:
-        city.updatedAt,
-    },
-
-    twitter: {
-      card: "summary_large_image",
-    
-      title: getLocalizedText(
-        city.seo.title,
-        currentLocale
-      ),
-    
-      description: getLocalizedText(
-        city.seo.description,
-        currentLocale
-      ),
-    
-      images: [socialImageUrl],
+      publishedTime: city.publishedAt,
+      modifiedTime: city.updatedAt,
     },
   };
 }
 
-export default async function CityRoute({
-  params,
-}: Readonly<CityRouteProps>) {
+export default async function CityRoute({ params }: Readonly<CityRouteProps>) {
   const { locale, slug } = await params;
-
-  const currentLocale =
-    normalizeLocale(locale);
+  const currentLocale = normalizeLocale(locale);
 
   setRequestLocale(currentLocale);
 
-  const city =
-    await cityRepository.getBySlug(slug);
+  const city = await cityRepository.getBySlug(slug);
+  const place = cityPlaces[slug];
 
-  if (!city) {
+  if (!city || !place) {
     notFound();
   }
 
-  const t = await getTranslations(
-    "CityDetail"
-  );
-
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://www.waligran.com";
-
-  const pageUrl =
-    `${siteUrl}/${currentLocale}/cities/${city.slug}`;
+  const t = await getTranslations("CityDetail");
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.waligran.com"
+  ).replace(/\/+$/, "");
+  const waliGran = { "@type": "Organization", name: "Wali Gran", url: siteUrl };
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Article",
-
-    headline: getLocalizedText(
-      city.title,
-      currentLocale
-    ),
-
-    description: getLocalizedText(
-      city.description,
-      currentLocale
-    ),
-
+    headline: city.title[currentLocale],
+    description: city.seo.description[currentLocale],
     about: {
       "@type": "City",
-
-      name: getLocalizedText(
-        city.shortTitle,
-        currentLocale
-      ),
-
+      name: city.shortTitle[currentLocale],
       containedInPlace: {
-        "@type":
-          "AdministrativeArea",
-
-        name: getLocalizedText(
-          city.regionLabel,
-          currentLocale
-        ),
+        "@type": "AdministrativeArea",
+        name: city.regionLabel[currentLocale],
       },
     },
-
-    keywords: getLocalizedList(
-      city.commonSkills,
-      currentLocale
-    ),
-
     datePublished: city.publishedAt,
     dateModified: city.updatedAt,
-
-    inLanguage:
-      currentLocale === "ar"
-        ? "ar-SA"
-        : "en-SA",
-
-    mainEntityOfPage: pageUrl,
-
-    publisher: {
-      "@type": "Organization",
-      name: "Wali Gran",
-      url: siteUrl,
-    },
+    inLanguage: currentLocale === "ar" ? "ar-SA" : "en-SA",
+    mainEntityOfPage: `${siteUrl}/${currentLocale}/cities/${city.slug}`,
+    author: waliGran,
+    publisher: waliGran,
   };
 
   return (
@@ -251,61 +101,20 @@ export default async function CityRoute({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            structuredData
-          ).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
 
       <CityDetailPage
         locale={currentLocale}
         city={city}
+        place={place}
         translations={{
-          breadcrumbHome: t(
-            "breadcrumb.home"
-          ),
-
-          breadcrumbCities: t(
-            "breadcrumb.cities"
-          ),
-
-          overview: t(
-            "sections.overview"
-          ),
-
-          careerAreas: t(
-            "sections.careerAreas"
-          ),
-
-          considerations: t(
-            "sections.considerations"
-          ),
-
-          commonSkills: t(
-            "sections.commonSkills"
-          ),
-
-          workEnvironments: t(
-            "sections.workEnvironments"
-          ),
-
-          consultationTitle: t(
-            "consultation.title"
-          ),
-
-          consultationDescription: t(
-            "consultation.description"
-          ),
-
-          consultationAction: t(
-            "consultation.action"
-          ),
-
-          backToCities: t(
-            "actions.backToCities"
-          ),
-
-          disclaimer: t("disclaimer"),
+          cities: t("cities"),
+          primaryAction: t("primaryAction"),
+          secondaryAction: t("secondaryAction"),
+          mapNote: t("mapNote"),
+          fit: t("fit"),
         }}
       />
     </>

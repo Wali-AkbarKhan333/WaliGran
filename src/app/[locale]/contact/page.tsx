@@ -1,221 +1,129 @@
-﻿import type { Metadata } from "next";
-import {
-  Mail,
-  MessageSquareText,
-  ShieldCheck,
-} from "lucide-react";
-import {
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
-import { createPageMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import {
-  ContactForm,
-  type ContactFormTranslations,
-} from "@/components/forms/contact-form";
+import { contactFaqs } from "@/app/[locale]/contact/faqs";
+import { WhatsAppLink } from "@/components/common/WhatsAppLink";
+import { ContactForm } from "@/components/forms/contact-form";
+import { Section } from "@/components/layout/Section";
+import { CtaBand } from "@/components/page/CtaBand";
+import { FaqSection } from "@/components/page/FaqSection";
+import { PageHero } from "@/components/page/PageHero";
+import { Link } from "@/i18n/navigation";
+import { normalizeLocale } from "@/lib/localization";
+import { createPageMetadata } from "@/lib/seo";
+import { getWhatsAppHref } from "@/lib/whatsapp";
+import { messages } from "@/messages";
 
 interface ContactPageProps {
-  params: Promise<{
-    locale: string;
-  }>;
+  params: Promise<{ locale: string }>;
 }
 
 export async function generateMetadata({
   params,
 }: ContactPageProps): Promise<Metadata> {
-  const { locale } = await params;
-
+  const locale = normalizeLocale((await params).locale);
   const t = await getTranslations({
     locale,
     namespace: "ContactPage.metadata",
   });
 
-  const currentLocale =
-  locale === "ar" ? "ar" : "en";
-
-return createPageMetadata({
-  locale: currentLocale,
-  title: t("title"),
-  description: t("description"),
-  path: "/contact",
-});
+  return createPageMetadata({
+    locale,
+    title: t("title"),
+    description: t("description"),
+    path: "/contact",
+  });
 }
 
 export default async function ContactPage({
   params,
 }: Readonly<ContactPageProps>) {
-  const { locale } = await params;
+  const locale = normalizeLocale((await params).locale);
 
   setRequestLocale(locale);
 
-  const pageT = await getTranslations({
-    locale,
-    namespace: "ContactPage",
-  });
-
-  const formT = await getTranslations({
-    locale,
-    namespace: "ContactForm",
-  });
-
-  const safeLocale: "en" | "ar" =
-    locale === "ar" ? "ar" : "en";
-
-  const formTranslations: ContactFormTranslations = {
-    name: formT("name"),
-    namePlaceholder: formT("namePlaceholder"),
-
-    email: formT("email"),
-    emailPlaceholder: formT("emailPlaceholder"),
-
-    phone: formT("phone"),
-    phonePlaceholder: formT("phonePlaceholder"),
-    phoneHelp: formT("phoneHelp"),
-
-    personType: formT("personType"),
-    personTypePlaceholder: formT(
-      "personTypePlaceholder"
-    ),
-    studentOption: formT("studentOption"),
-    employeeOption: formT("employeeOption"),
-    otherOption: formT("otherOption"),
-
-    universityName: formT("universityName"),
-    universityNamePlaceholder: formT(
-      "universityNamePlaceholder"
-    ),
-
-    companyName: formT("companyName"),
-    companyNamePlaceholder: formT(
-      "companyNamePlaceholder"
-    ),
-
-    otherOrganization: formT(
-      "otherOrganization"
-    ),
-    otherOrganizationPlaceholder: formT(
-      "otherOrganizationPlaceholder"
-    ),
-
-    optional: formT("optional"),
-
-    subject: formT("subject"),
-    subjectPlaceholder: formT(
-      "subjectPlaceholder"
-    ),
-
-    message: formT("message"),
-    messagePlaceholder: formT(
-      "messagePlaceholder"
-    ),
-
-    submit: formT("submit"),
-    submitting: formT("submitting"),
-
-    requiredError: formT("requiredError"),
-    emailError: formT("emailError"),
-    phoneError: formT("phoneError"),
-    personTypeError: formT(
-      "personTypeError"
-    ),
-    messageLengthError: formT(
-      "messageLengthError"
-    ),
-    requestError: formT("requestError"),
-
-    successTitle: formT("successTitle"),
-    successDescription: formT(
-      "successDescription"
-    ),
-    sendAnother: formT("sendAnother"),
-  };
+  const t = await getTranslations({ locale, namespace: "ContactPage" });
+  const whatsappHref = getWhatsAppHref(t("whatsappMessage"));
+  const links = t.raw("links") as {
+    href: string;
+    title: string;
+    description: string;
+  }[];
 
   return (
     <main>
-      <section className="border-b border-[var(--border-color)] bg-[var(--background-section)]">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-primary)]">
-            {pageT("eyebrow")}
-          </p>
+      <PageHero
+        locale={locale}
+        crumbs={[{ label: t("crumb"), href: "/contact" }]}
+        title={t("title")}
+        description={t("description")}
+        actions={
+          whatsappHref ? (
+            <WhatsAppLink
+              href={whatsappHref}
+              label={t("whatsapp")}
+              locale={locale}
+              placement="contact-hero"
+            />
+          ) : null
+        }
+        media={
+          <figure>
+            <blockquote className="relative rounded-[2rem] rounded-ee-none bg-[#c5e8d5] p-6 text-xl font-semibold leading-9 text-[#0c2b1d] sm:p-8">
+              {t("example.text")}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 40 28"
+                className="absolute -bottom-7 end-0 h-7 w-10 rtl:-scale-x-100"
+              >
+                <path d="M0 0 H40 V28 Z" fill="#c5e8d5" />
+              </svg>
+            </blockquote>
+            <figcaption className="mt-8 max-w-[44ch] leading-7 text-[#d5e5f3] lg:mt-4">
+              <strong className="text-white">{t("example.label")}.</strong>{" "}
+              {t("example.why")}
+            </figcaption>
+          </figure>
+        }
+      />
 
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
-            {pageT("title")}
-          </h1>
+      <Section
+        background="muted"
+        containerClassName="grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-20"
+      >
+        <ContactForm locale={locale} copy={messages[locale].ContactForm} />
 
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--text-secondary)]">
-            {pageT("description")}
-          </p>
+        <div className="lg:sticky lg:top-28 lg:self-start lg:pt-8">
+          <h2 className="text-2xl font-bold">{t("asideTitle")}</h2>
+          <ul className="mt-5 border-t border-[var(--gray-300)]">
+            {links.map((link) => (
+              <li key={link.href} className="border-b border-[var(--gray-300)]">
+                <Link
+                  href={link.href}
+                  className="group block rounded-[var(--radius-xs)] py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                >
+                  <span className="text-xl font-bold text-[var(--color-primary)] underline decoration-current/30 underline-offset-[6px] group-hover:decoration-current">
+                    {link.title}
+                  </span>
+                  <span className="mt-2 block text-lg leading-7 text-[var(--text-secondary)]">
+                    {link.description}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
+      </Section>
 
-      <section className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.8fr_1.4fr] lg:px-8">
-        <aside className="space-y-5">
-          <ContactInformationCard
-            icon={MessageSquareText}
-            title={pageT(
-              "cards.general.title"
-            )}
-            description={pageT(
-              "cards.general.description"
-            )}
-          />
+      <FaqSection locale={locale} items={contactFaqs} />
 
-          <ContactInformationCard
-            icon={Mail}
-            title={pageT(
-              "cards.feedback.title"
-            )}
-            description={pageT(
-              "cards.feedback.description"
-            )}
-          />
-
-          <ContactInformationCard
-            icon={ShieldCheck}
-            title={pageT(
-              "cards.privacy.title"
-            )}
-            description={pageT(
-              "cards.privacy.description"
-            )}
-          />
-        </aside>
-
-        <ContactForm
-          locale={safeLocale}
-          translations={formTranslations}
-        />
-      </section>
+      <CtaBand
+        locale={locale}
+        title={t("cta.title")}
+        description={t("cta.description")}
+        whatsappMessage={t("whatsappMessage")}
+        placement="contact-cta"
+      />
     </main>
-  );
-}
-
-function ContactInformationCard({
-  icon: Icon,
-  title,
-  description,
-}: Readonly<{
-  icon: typeof Mail;
-  title: string;
-  description: string;
-}>) {
-  return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--border-color)] bg-[var(--background-card)] p-5">
-      <div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-        <Icon
-          aria-hidden="true"
-          className="h-5 w-5"
-        />
-      </div>
-
-      <h2 className="mt-4 text-lg font-bold text-[var(--text-primary)]">
-        {title}
-      </h2>
-
-      <p className="mt-2 leading-7 text-[var(--text-secondary)]">
-        {description}
-      </p>
-    </div>
   );
 }

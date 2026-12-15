@@ -1,3 +1,6 @@
+import { aramcoGuide } from "@/content/companies/aramco";
+import { sabicGuide } from "@/content/companies/sabic";
+import { stcGuide } from "@/content/companies/stc";
 import type { Company } from "@/types/company";
 
 export const companies: readonly Company[] = [
@@ -17,8 +20,8 @@ export const companies: readonly Company[] = [
     },
 
     summary: {
-      en: "Explore career areas associated with Saudi Aramco across engineering, operations, digital technology, data, cybersecurity, finance, research, project management, and corporate services.",
-      ar: "استكشف المجالات المهنية المرتبطة بأرامكو السعودية في الهندسة والعمليات والتقنية الرقمية والبيانات والأمن السيبراني والتمويل والبحوث وإدارة المشاريع والخدمات المؤسسية.",
+      en: "Which Saudi Aramco programme fits you, the published GPA and age conditions, the official steps after you apply, and how to prepare your CV, test and interview.",
+      ar: "أي برنامج في أرامكو السعودية يناسبك، وشروط المعدل والعمر المعلنة، والخطوات الرسمية بعد التقديم، وكيف تجهّز سيرتك وتستعد للاختبار والمقابلة.",
     },
 
     description: {
@@ -234,13 +237,13 @@ export const companies: readonly Company[] = [
 
     seo: {
       title: {
-        en: "Saudi Aramco Careers & Career Guide | Wali Gran",
-        ar: "دليل المسارات المهنية في أرامكو السعودية | واليجران",
+        en: "Saudi Aramco Careers: How to Apply | Wali Gran",
+        ar: "التقديم على وظائف أرامكو: الشروط والخطوات | واليجران",
       },
     
       description: {
-        en: "Explore Saudi Aramco career areas, skills, candidate profiles, work environments, and hiring considerations across engineering, technology, operations, finance, research, and corporate roles.",
-        ar: "استكشف المسارات المهنية في أرامكو السعودية والمهارات وملفات المرشحين وبيئات العمل واعتبارات التوظيف في الهندسة والتقنية والعمليات والتمويل والبحوث والوظائف المؤسسية.",
+        en: "Find the right Saudi Aramco route: internship, apprenticeship, scholarship, graduate or experienced. GPA rules, official steps and CV advice.",
+        ar: "اختر المسار المناسب في أرامكو: التدريب الجامعي أو التدرج أو الابتعاث أو وظائف الخريجين وذوي الخبرة، مع شروط المعدل والخطوات الرسمية ونصائح السيرة.",
       },
     
       keywords: {
@@ -267,8 +270,9 @@ export const companies: readonly Company[] = [
     },
 
     publishedAt: "2026-08-02T00:00:00.000Z",
-    updatedAt: "2026-08-02T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-02T00:00:00.000Z",
+    ...aramcoGuide,
   },
 
   {
@@ -287,8 +291,8 @@ export const companies: readonly Company[] = [
     },
 
     summary: {
-      en: "Explore career areas associated with stc Group across telecommunications, networks, software, cloud, cybersecurity, data, digital products, sales, finance, and corporate services.",
-      ar: "استكشف المجالات المهنية المرتبطة بمجموعة stc في الاتصالات والشبكات والبرمجيات والحوسبة السحابية والأمن السيبراني والبيانات والمنتجات الرقمية والمبيعات والتمويل والخدمات المؤسسية.",
+      en: "How stc hires students and graduates: the Talent Incubation Program, co-op training, the five published steps of each, and how to prepare for the assessments and interview.",
+      ar: "كيف توظف stc الطلاب والخريجين: برنامج احتضان المواهب والتدريب التعاوني، والخطوات الخمس المعلنة لكل منهما، وكيف تستعد للتقييمات والمقابلة.",
     },
 
     description: {
@@ -505,13 +509,13 @@ export const companies: readonly Company[] = [
 
     seo: {
       title: {
-        en: "stc Careers & Career Guide | Wali Gran",
-        ar: "دليل المسارات المهنية في stc | واليجران",
+        en: "stc Careers, TIP and Co-op: How to Apply | Wali Gran",
+        ar: "وظائف stc واحتضان المواهب: طريقة التقديم | واليجران",
       },
     
       description: {
-        en: "Explore stc career areas, skills, candidate profiles, work environments, and hiring considerations across telecommunications, software, cloud, cybersecurity, data, and digital roles.",
-        ar: "استكشف المسارات المهنية في stc والمهارات وملفات المرشحين وبيئات العمل واعتبارات التوظيف في الاتصالات والبرمجيات والحوسبة السحابية والأمن السيبراني والبيانات والمجالات الرقمية.",
+        en: "Compare stc's Talent Incubation Program with co-op training: GPA and English conditions, the five hiring steps, and how to prepare for each one.",
+        ar: "قارن برنامج احتضان المواهب بالتدريب التعاوني في stc: شروط المعدل والإنجليزية، وخطوات التوظيف الخمس، وكيف تستعد للتقييمات والمقابلة الشخصية.",
       },
     
       keywords: {
@@ -540,8 +544,9 @@ export const companies: readonly Company[] = [
     },
 
     publishedAt: "2026-08-02T00:00:00.000Z",
-    updatedAt: "2026-08-02T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-02T00:00:00.000Z",
+    ...stcGuide,
   },
 
   {
@@ -560,8 +565,8 @@ export const companies: readonly Company[] = [
     },
 
     summary: {
-      en: "Explore career areas associated with SABIC across engineering, manufacturing, plant operations, research, sustainability, supply chain, technology, finance, and corporate functions.",
-      ar: "استكشف المجالات المهنية المرتبطة بشركة سابك في الهندسة والتصنيع وتشغيل المصانع والبحوث والاستدامة وسلاسل الإمداد والتقنية والتمويل والوظائف المؤسسية.",
+      en: "SABIC routes for school leavers, students and graduates: co-op by university nomination, Tamheer, the Early Career Program and operator training, with the published conditions.",
+      ar: "مسارات سابك لخريجي الثانوية والطلاب والخريجين: التدريب التعاوني بترشيح الجامعة، وتمهير، وبرنامج المسار المهني المبكر، وتدريب المشغلين، مع الشروط المعلنة.",
     },
 
     description: {
@@ -777,13 +782,13 @@ export const companies: readonly Company[] = [
 
     seo: {
       title: {
-        en: "SABIC Careers & Career Guide | Wali Gran",
-        ar: "دليل المسارات المهنية في سابك | واليجران",
+        en: "SABIC Careers, Co-op and Tamheer Guide | Wali Gran",
+        ar: "التقديم على سابك: التدريب التعاوني والوظائف | واليجران",
       },
     
       description: {
-        en: "Explore SABIC career areas, skills, candidate profiles, work environments, and hiring considerations across engineering, manufacturing, research, supply chain, technology, and corporate roles.",
-        ar: "استكشف المسارات المهنية في سابك والمهارات وملفات المرشحين وبيئات العمل واعتبارات التوظيف في الهندسة والتصنيع والبحوث وسلاسل الإمداد والتقنية والوظائف المؤسسية.",
+        en: "How to apply to SABIC in Saudi Arabia: get nominated for co-op, join Tamheer or apply for jobs. Published conditions, CV examples and interview practice.",
+        ar: "طريقة التقديم على سابك: الترشيح للتدريب التعاوني وبرنامج تمهير والوظائف المعلنة، مع الشروط المنشورة وأمثلة للسيرة الذاتية وأسئلة تدريبية للمقابلة.",
       },
     
       keywords: {
@@ -812,7 +817,8 @@ export const companies: readonly Company[] = [
     },
 
     publishedAt: "2026-08-02T00:00:00.000Z",
-    updatedAt: "2026-08-02T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-02T00:00:00.000Z",
+    ...sabicGuide,
   },
 ] as const;

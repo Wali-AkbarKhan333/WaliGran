@@ -1,355 +1,195 @@
-﻿"use client";
-
-import {
-  CheckCircle2,
-  LoaderCircle,
-  Send,
-} from "lucide-react";
-import {
-  useEffect,
-  useState,
-} from "react";
-
-import { trackEvent } from "@/lib/analytics";
+"use client";
 
 import { useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useState } from "react";
 
-type ConsultationUserType =
-  | "student"
-  | "employee"
-  | "graduate"
-  | "other"
-  | "";
+import {
+  ContactFields,
+  EmailField,
+  Field,
+  FieldError,
+  Honeypot,
+  PhoneField,
+  SubmitRow,
+  SuccessPanel,
+  focusField,
+  formPanelClass,
+  type ContactMethod,
+} from "@/components/forms/fields";
+import {
+  MESSAGE_MIN,
+  NAME_MIN,
+  consultationServices,
+  isValidEmail,
+  isValidPhone,
+  normalizePhone,
+} from "@/components/forms/validation";
+import { Link } from "@/i18n/navigation";
+import { trackEvent } from "@/lib/analytics";
+import { getWhatsAppHref } from "@/lib/whatsapp";
+import type enForms from "@/messages/en/forms.json";
 
-type ConsultationService =
-  | "careerConsultation"
-  | "careerRoadmap"
-  | "courseSelection"
-  | "cvWriting"
-  | "cvCustomization"
-  | "coverLetterWriting"
-  | "linkedinCreation"
-  | "linkedinReview"
-  | "jobSearchStrategy"
-  | "applications5"
-  | "applications10"
-  | "applications20"
-  | "mockInterview"
-  | "fypDirection"
-  | "fypEndToEnd"
-  | "portfolioReview"
-  | "other"
-  | "";
+type Copy = (typeof enForms)["ConsultationForm"];
 
-type PreferredLanguage =
-  | "en"
-  | "ar"
-  | "";
-
-type PreferredContactMethod =
-  | "whatsapp"
-  | "phone"
-  | "email"
-  | "";
-
-interface ConsultationFormValues {
-  name: string;
-  email: string;
-  phone: string;
-
-  userType: ConsultationUserType;
-  organizationName: string;
-
-  service: ConsultationService;
-  targetArea: string;
-
-  preferredLanguage: PreferredLanguage;
-  preferredContactMethod:
-    PreferredContactMethod;
-
-  background: string;
-  goals: string;
-
-  preferredDate: string;
-  preferredTime: string;
-
-  consent: boolean;
-  website: string;
+export interface ServiceOption {
+  value: string;
+  label: string;
+  /** Formatted price, for example "485 SAR". */
+  price: string;
+  note?: string;
 }
 
-export interface ConsultationFormTranslations {
-  name: string;
-  namePlaceholder: string;
-
-  email: string;
-  emailPlaceholder: string;
-
-  phone: string;
-  phonePlaceholder: string;
-  phoneHelp: string;
-
-  userType: string;
-  userTypePlaceholder: string;
-  studentOption: string;
-  employeeOption: string;
-  graduateOption: string;
-  otherOption: string;
-
-  universityName: string;
-  universityNamePlaceholder: string;
-
-  companyName: string;
-  companyNamePlaceholder: string;
-
-  otherOrganization: string;
-  otherOrganizationPlaceholder: string;
-
-  optional: string;
-
-  service: string;
-  servicePlaceholder: string;
-
-  careerConsultationOption: string;
-  careerRoadmapOption: string;
-  courseSelectionOption: string;
-  cvWritingOption: string;
-  cvCustomizationOption: string;
-  coverLetterWritingOption: string;
-  linkedinCreationOption: string;
-  linkedinReviewOption: string;
-  jobSearchStrategyOption: string;
-  applications5Option: string;
-  applications10Option: string;
-  applications20Option: string;
-  mockInterviewOption: string;
-  fypDirectionOption: string;
-  fypEndToEndOption: string;
-  portfolioReviewOption: string;
-  otherServiceOption: string;
-
-  selectedPrice: string;
-
-  targetArea: string;
-  targetAreaPlaceholder: string;
-
-  preferredLanguage: string;
-  preferredLanguagePlaceholder: string;
-  englishOption: string;
-  arabicOption: string;
-
-  preferredContactMethod: string;
-  preferredContactMethodPlaceholder: string;
-  whatsappOption: string;
-  phoneOption: string;
-  emailOption: string;
-
-  background: string;
-  backgroundPlaceholder: string;
-
-  goals: string;
-  goalsPlaceholder: string;
-
-  preferredDate: string;
-  preferredTime: string;
-
-  consentLabel: string;
-
-  submit: string;
-  submitting: string;
-
-  requiredError: string;
-  emailError: string;
-  phoneError: string;
-  backgroundLengthError: string;
-  goalsLengthError: string;
-  consentError: string;
-  requestError: string;
-
-  successTitle: string;
-  successDescription: string;
-  sendAnother: string;
+export interface ServiceGroup {
+  label: string;
+  options: readonly ServiceOption[];
 }
 
 interface ConsultationFormProps {
   locale: "en" | "ar";
-  translations:
-    ConsultationFormTranslations;
+  copy: Copy;
+  serviceGroups: readonly ServiceGroup[];
 }
 
-const servicePrices: Record<
-  Exclude<
-    ConsultationService,
-    "" | "other"
-  >,
-  string
-> = {
-  careerConsultation: "500",
-  careerRoadmap: "300",
-  courseSelection: "200",
-  cvWriting: "250",
-  cvCustomization: "250",
-  coverLetterWriting: "100",
-  linkedinCreation: "400",
-  linkedinReview: "150",
-  jobSearchStrategy: "200",
-  applications5: "250",
-  applications10: "485",
-  applications20: "900",
-  mockInterview: "300",
-  fypDirection: "400",
-  fypEndToEnd: "1500–3000",
-  portfolioReview: "200",
-};
+interface Values {
+  name: string;
+  email: string;
+  phone: string;
+  userType: string;
+  organizationName: string;
+  service: string;
+  targetArea: string;
+  preferredLanguage: string;
+  preferredContactMethod: ContactMethod;
+  background: string;
+  goals: string;
+  preferredDate: string;
+  preferredTime: string;
+  consent: boolean;
+  website: string;
+}
 
-const initialValues:
-  ConsultationFormValues = {
+type Errors = Partial<Record<keyof Values, string>>;
+
+/** Order on screen, used to find the first field that needs attention. */
+const errorOrder: readonly (keyof Values)[] = [
+  "name",
+  "phone",
+  "email",
+  "service",
+  "goals",
+  "consent",
+];
+
+export function ConsultationForm({
+  locale,
+  copy,
+  serviceGroups,
+}: Readonly<ConsultationFormProps>) {
+  const emptyValues: Values = {
     name: "",
     email: "",
     phone: "",
-
     userType: "",
     organizationName: "",
-
     service: "",
     targetArea: "",
-
-    preferredLanguage: "",
-    preferredContactMethod: "",
-
+    preferredLanguage: locale,
+    preferredContactMethod: "whatsapp",
     background: "",
     goals: "",
-
     preferredDate: "",
     preferredTime: "",
-
     consent: false,
     website: "",
   };
 
-export function ConsultationForm({
-  locale,
-  translations,
-}: Readonly<ConsultationFormProps>) {
-  const [values, setValues] =
-    useState<ConsultationFormValues>(
-      initialValues
-    );
-    
+  const [values, setValues] = useState<Values>(emptyValues);
+  const [errors, setErrors] = useState<Errors>({});
+  const [showMore, setShowMore] = useState(false);
+  const [hasFailed, setHasFailed] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sentName, setSentName] = useState<string | null>(null);
 
-  const [error, setError] = useState("");
-  const [isSubmitting, setIsSubmitting] =
-    useState(false);
-  const [isSubmitted, setIsSubmitted] =
-    useState(false);
+  const selectService = useCallback((service: string) => {
+    setValues((current) => ({ ...current, service }));
+    setErrors((current) => ({ ...current, service: undefined }));
+  }, []);
 
-    const searchParams =
-    useSearchParams();
+  function update<Key extends keyof Values>(key: Key, value: Values[Key]) {
+    setValues((current) => ({ ...current, [key]: value }));
+    setErrors((current) => ({ ...current, [key]: undefined }));
+  }
 
-  useEffect(() => {
-    const service =
-      searchParams.get("service");
+  function validate(phone: string): Errors {
+    const byEmail = values.preferredContactMethod === "email";
+    const found: Errors = {};
 
-    if (
-      service &&
-      isConsultationService(service)
-    ) {
-      setValues((current) => ({
-        ...current,
-        service,
-      }));
-    }
-  }, [searchParams]);
-
-  async function submitForm(
-    event: React.FormEvent<HTMLFormElement>
-  ) {
-    event.preventDefault();
-
-    if (
-      !values.name.trim() ||
-      !values.email.trim() ||
-      !values.phone.trim() ||
-      !values.userType ||
-      !values.service ||
-      !values.targetArea.trim() ||
-      !values.preferredLanguage ||
-      !values.preferredContactMethod ||
-      !values.background.trim() ||
-      !values.goals.trim()
-    ) {
-      setError(translations.requiredError);
-      return;
+    if (values.name.trim().length < NAME_MIN) {
+      found.name = copy.errors.name;
     }
 
-    if (!isValidEmail(values.email)) {
-      setError(translations.emailError);
-      return;
+    // The chosen contact detail is required. The other one only has to be
+    // valid if it was filled in.
+    if (byEmail ? !isValidEmail(values.email) : values.email.trim() && !isValidEmail(values.email)) {
+      found.email = copy.errors.email;
     }
 
-    if (!isValidPhone(values.phone)) {
-      setError(translations.phoneError);
-      return;
+    if (byEmail ? phone && !isValidPhone(phone) : !isValidPhone(phone)) {
+      found.phone = copy.errors.phone;
     }
 
-    if (
-      values.background.trim().length < 40
-    ) {
-      setError(
-        translations.backgroundLengthError
-      );
-      return;
+    if (!values.service) {
+      found.service = copy.errors.service;
     }
 
-    if (
-      values.goals.trim().length < 30
-    ) {
-      setError(
-        translations.goalsLengthError
-      );
-      return;
+    if (values.goals.trim().length < MESSAGE_MIN) {
+      found.goals = copy.errors.goals;
     }
 
     if (!values.consent) {
-      setError(
-        translations.consentError
-      );
-      return;
+      found.consent = copy.errors.consent;
     }
+
+    return found;
+  }
+
+  async function submitForm(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
 
     if (isSubmitting) {
       return;
     }
 
-    setError("");
+    const phone = normalizePhone(values.phone);
+    const found = validate(phone);
+    const firstError = errorOrder.find((key) => found[key]);
+
+    setErrors(found);
+    setHasFailed(false);
+
+    if (firstError) {
+      if (
+        firstError ===
+        (values.preferredContactMethod === "email" ? "phone" : "email")
+      ) {
+        setShowMore(true);
+      }
+
+      focusField(`consult-${firstError}`);
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(
-        "/api/consultation",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-          body: JSON.stringify({
-            locale,
-            ...values,
-          }),
-        }
-      );
+      const response = await fetch("/api/consultation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ locale, ...values, phone }),
+      });
 
-      const data =
-        (await response.json()) as {
-          success?: boolean;
-          error?: string;
-        };
-
-      if (!response.ok || !data.success) {
-        throw new Error(
-          data.error ||
-            translations.requestError
-        );
+      if (!response.ok) {
+        throw new Error(`Status ${response.status}`);
       }
 
       trackEvent("consultation_submitted", {
@@ -357,720 +197,363 @@ export function ConsultationForm({
         locale,
       });
 
-      setIsSubmitted(true);
-      setValues(initialValues);
-    } catch (caughtError) {
-      setError(
-        caughtError instanceof Error
-          ? caughtError.message
-          : translations.requestError
-      );
+      setSentName(values.name.trim());
+      setValues(emptyValues);
+      setShowMore(false);
+    } catch {
+      setHasFailed(true);
     } finally {
       setIsSubmitting(false);
     }
   }
 
-  function updateValue<
-    Key extends keyof ConsultationFormValues
-  >(
-    key: Key,
-    value: ConsultationFormValues[Key]
-  ) {
-    setValues((current) => ({
-      ...current,
-      [key]: value,
-    }));
-  }
+  if (sentName !== null) {
+    const href = getWhatsAppHref(
+      copy.success.whatsappMessage.replace("{name}", sentName)
+    );
 
-  function updateUserType(
-    value: ConsultationUserType
-  ) {
-    setValues((current) => ({
-      ...current,
-      userType: value,
-      organizationName: "",
-    }));
-  }
-
-  if (isSubmitted) {
     return (
-      <div
-        role="status"
-        className="rounded-[var(--radius-xl)] border border-[var(--border-color)] bg-[var(--background-card)] p-8 text-center shadow-[var(--shadow-md)]"
-      >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-          <CheckCircle2 className="h-7 w-7" />
-        </div>
-
-        <h2 className="mt-5 text-2xl font-bold text-[var(--text-primary)]">
-          {translations.successTitle}
-        </h2>
-
-        <p className="mx-auto mt-3 max-w-xl leading-7 text-[var(--text-secondary)]">
-          {
-            translations.successDescription
-          }
-        </p>
-
-        <button
-          type="button"
-          onClick={() =>
-            setIsSubmitted(false)
-          }
-          className="mt-6 inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-color)] bg-white px-5 font-semibold transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
-        >
-          {translations.sendAnother}
-        </button>
-      </div>
+      <SuccessPanel
+        title={copy.success.title.replace("{name}", sentName)}
+        description={copy.success.description}
+        nextTitle={copy.success.nextTitle}
+        next={copy.success.next}
+        whatsapp={
+          href
+            ? {
+                href,
+                label: copy.success.whatsapp,
+                placement: "consultation-success",
+              }
+            : null
+        }
+        again={copy.success.again}
+        locale={locale}
+        onAgain={() => setSentName(null)}
+      />
     );
   }
 
-  const organizationField =
-    getOrganizationField(
-      values.userType,
-      translations
-    );
+  const selectedService = serviceGroups
+    .flatMap((group) => group.options)
+    .find((option) => option.value === values.service);
 
-  const selectedPrice =
-    values.service &&
-    values.service !== "other"
-      ? servicePrices[values.service]
-      : null;
+  const failureHref = getWhatsAppHref(values.goals || copy.title);
 
   return (
-    <form
-      onSubmit={submitForm}
-      className="rounded-[var(--radius-xl)] border border-[var(--border-color)] bg-[var(--background-card)] p-6 shadow-[var(--shadow-md)] sm:p-8"
-    >
-      <div className="grid gap-6 md:grid-cols-2">
-        <FormField
-          label={translations.name}
-        >
-          <input
-            type="text"
-            autoComplete="name"
-            maxLength={150}
-            value={values.name}
-            onChange={(event) =>
-              updateValue(
-                "name",
-                event.target.value
-              )
-            }
-            placeholder={
-              translations.namePlaceholder
-            }
-            className={inputClassName}
-          />
-        </FormField>
+    <form onSubmit={submitForm} noValidate className={formPanelClass}>
+      <Suspense fallback={null}>
+        <ServiceFromUrl onSelect={selectService} />
+      </Suspense>
 
-        <FormField
-          label={translations.email}
-        >
-          <input
-            type="email"
-            autoComplete="email"
-            maxLength={254}
-            value={values.email}
-            onChange={(event) =>
-              updateValue(
-                "email",
-                event.target.value
-              )
-            }
-            placeholder={
-              translations.emailPlaceholder
-            }
-            className={inputClassName}
-          />
-        </FormField>
+      <h2 className="text-2xl font-bold">{copy.title}</h2>
+      <p className="mt-1 text-[var(--text-secondary)]">{copy.intro}</p>
 
-        <FormField
-          label={translations.phone}
-          helpText={
-            translations.phoneHelp
-          }
-        >
-          <input
-            type="tel"
-            autoComplete="tel"
-            maxLength={30}
-            value={values.phone}
-            onChange={(event) =>
-              updateValue(
-                "phone",
-                event.target.value
-              )
-            }
-            placeholder={
-              translations.phonePlaceholder
-            }
-            className={inputClassName}
-          />
-        </FormField>
-
-        <FormField
-          label={translations.userType}
-        >
-          <select
-            value={values.userType}
-            onChange={(event) =>
-              updateUserType(
-                event.target
-                  .value as ConsultationUserType
-              )
-            }
-            className={inputClassName}
-          >
-            <option value="">
-              {
-                translations.userTypePlaceholder
-              }
-            </option>
-
-            <option value="student">
-              {translations.studentOption}
-            </option>
-
-            <option value="employee">
-              {translations.employeeOption}
-            </option>
-
-            <option value="graduate">
-              {translations.graduateOption}
-            </option>
-
-            <option value="other">
-              {translations.otherOption}
-            </option>
-          </select>
-        </FormField>
-      </div>
-
-      {organizationField ? (
-        <div className="mt-6">
-          <FormField
-            label={`${organizationField.label} (${translations.optional})`}
-          >
+      <div className="mt-6 space-y-6">
+        <Field id="consult-name" label={copy.name} error={errors.name}>
+          {(control) => (
             <input
+              {...control}
               type="text"
-              maxLength={200}
-              value={
-                values.organizationName
-              }
-              onChange={(event) =>
-                updateValue(
-                  "organizationName",
-                  event.target.value
-                )
-              }
-              placeholder={
-                organizationField.placeholder
-              }
-              className={inputClassName}
+              autoComplete="name"
+              maxLength={150}
+              value={values.name}
+              onChange={(event) => update("name", event.target.value)}
             />
-          </FormField>
-        </div>
-      ) : null}
+          )}
+        </Field>
 
-      <div className="mt-6">
-        <FormField
-          label={translations.service}
-        >
-          <select
-            value={values.service}
-            onChange={(event) =>
-              updateValue(
-                "service",
-                event.target
-                  .value as ConsultationService
-              )
-            }
-            className={inputClassName}
-          >
-            <option value="">
-              {
-                translations.servicePlaceholder
-              }
-            </option>
-
-            <option value="careerConsultation">
-              {
-                translations.careerConsultationOption
-              }
-            </option>
-
-            <option value="careerRoadmap">
-              {
-                translations.careerRoadmapOption
-              }
-            </option>
-
-            <option value="courseSelection">
-              {
-                translations.courseSelectionOption
-              }
-            </option>
-
-            <option value="cvWriting">
-              {
-                translations.cvWritingOption
-              }
-            </option>
-
-            <option value="cvCustomization">
-              {
-                translations.cvCustomizationOption
-              }
-            </option>
-
-            <option value="coverLetterWriting">
-              {
-                translations.coverLetterWritingOption
-              }
-            </option>
-
-            <option value="linkedinCreation">
-              {
-                translations.linkedinCreationOption
-              }
-            </option>
-
-            <option value="linkedinReview">
-              {
-                translations.linkedinReviewOption
-              }
-            </option>
-
-            <option value="jobSearchStrategy">
-              {
-                translations.jobSearchStrategyOption
-              }
-            </option>
-
-            <option value="applications5">
-              {
-                translations.applications5Option
-              }
-            </option>
-
-            <option value="applications10">
-              {
-                translations.applications10Option
-              }
-            </option>
-
-            <option value="applications20">
-              {
-                translations.applications20Option
-              }
-            </option>
-
-            <option value="mockInterview">
-              {
-                translations.mockInterviewOption
-              }
-            </option>
-
-            <option value="fypDirection">
-              {
-                translations.fypDirectionOption
-              }
-            </option>
-
-            <option value="fypEndToEnd">
-              {
-                translations.fypEndToEndOption
-              }
-            </option>
-
-            <option value="portfolioReview">
-              {
-                translations.portfolioReviewOption
-              }
-            </option>
-
-            <option value="other">
-              {
-                translations.otherServiceOption
-              }
-            </option>
-          </select>
-        </FormField>
-
-        {selectedPrice ? (
-          <div className="mt-3 rounded-[var(--radius-md)] border border-[var(--color-primary)] bg-[var(--color-primary-light)] px-4 py-3 text-sm font-semibold text-[var(--color-primary)]">
-            {translations.selectedPrice}:{" "}
-            {selectedPrice}{" "}
-            {locale === "ar"
-              ? "ر.س"
-              : "SAR"}
-          </div>
-        ) : null}
-      </div>
-
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <FormField
-          label={translations.targetArea}
-        >
-          <input
-            type="text"
-            maxLength={200}
-            value={values.targetArea}
-            onChange={(event) =>
-              updateValue(
-                "targetArea",
-                event.target.value
-              )
-            }
-            placeholder={
-              translations.targetAreaPlaceholder
-            }
-            className={inputClassName}
-          />
-        </FormField>
-
-        <FormField
-          label={
-            translations.preferredLanguage
-          }
-        >
-          <select
-            value={
-              values.preferredLanguage
-            }
-            onChange={(event) =>
-              updateValue(
-                "preferredLanguage",
-                event.target
-                  .value as PreferredLanguage
-              )
-            }
-            className={inputClassName}
-          >
-            <option value="">
-              {
-                translations.preferredLanguagePlaceholder
-              }
-            </option>
-
-            <option value="en">
-              {translations.englishOption}
-            </option>
-
-            <option value="ar">
-              {translations.arabicOption}
-            </option>
-          </select>
-        </FormField>
-
-        <FormField
-          label={
-            translations.preferredContactMethod
-          }
-        >
-          <select
-            value={
-              values.preferredContactMethod
-            }
-            onChange={(event) =>
-              updateValue(
-                "preferredContactMethod",
-                event.target
-                  .value as PreferredContactMethod
-              )
-            }
-            className={inputClassName}
-          >
-            <option value="">
-              {
-                translations.preferredContactMethodPlaceholder
-              }
-            </option>
-
-            <option value="whatsapp">
-              {
-                translations.whatsappOption
-              }
-            </option>
-
-            <option value="phone">
-              {translations.phoneOption}
-            </option>
-
-            <option value="email">
-              {translations.emailOption}
-            </option>
-          </select>
-        </FormField>
-      </div>
-
-      <div className="mt-6">
-        <FormField
-          label={translations.background}
-        >
-          <textarea
-            rows={6}
-            maxLength={5000}
-            value={values.background}
-            onChange={(event) =>
-              updateValue(
-                "background",
-                event.target.value
-              )
-            }
-            placeholder={
-              translations.backgroundPlaceholder
-            }
-            className={inputClassName}
-          />
-        </FormField>
-      </div>
-
-      <div className="mt-6">
-        <FormField
-          label={translations.goals}
-        >
-          <textarea
-            rows={6}
-            maxLength={5000}
-            value={values.goals}
-            onChange={(event) =>
-              updateValue(
-                "goals",
-                event.target.value
-              )
-            }
-            placeholder={
-              translations.goalsPlaceholder
-            }
-            className={inputClassName}
-          />
-        </FormField>
-      </div>
-
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <FormField
-          label={`${translations.preferredDate} (${translations.optional})`}
-        >
-          <input
-            type="date"
-            value={values.preferredDate}
-            onChange={(event) =>
-              updateValue(
-                "preferredDate",
-                event.target.value
-              )
-            }
-            className={inputClassName}
-          />
-        </FormField>
-
-        <FormField
-          label={`${translations.preferredTime} (${translations.optional})`}
-        >
-          <input
-            type="time"
-            value={values.preferredTime}
-            onChange={(event) =>
-              updateValue(
-                "preferredTime",
-                event.target.value
-              )
-            }
-            className={inputClassName}
-          />
-        </FormField>
-      </div>
-
-      <label className="mt-7 flex items-start gap-3">
-        <input
-          type="checkbox"
-          checked={values.consent}
-          onChange={(event) =>
-            updateValue(
-              "consent",
-              event.target.checked
-            )
-          }
-          className="mt-1 h-4 w-4 accent-[var(--color-primary)]"
+        <ContactFields
+          prefix="consult"
+          labels={copy.contact}
+          method={values.preferredContactMethod}
+          phone={values.phone}
+          email={values.email}
+          phoneError={errors.phone}
+          emailError={errors.email}
+          onMethodChange={(method) => {
+            update("preferredContactMethod", method);
+            setErrors((current) => ({
+              ...current,
+              phone: undefined,
+              email: undefined,
+            }));
+          }}
+          onPhoneChange={(value) => update("phone", value)}
+          onEmailChange={(value) => update("email", value)}
         />
 
-        <span className="text-sm leading-6 text-[var(--text-secondary)]">
-          {translations.consentLabel}
-        </span>
-      </label>
+        <div>
+          <Field
+            id="consult-service"
+            label={copy.service}
+            error={errors.service}
+          >
+            {(control) => (
+              <select
+                {...control}
+                value={values.service}
+                onChange={(event) => update("service", event.target.value)}
+              >
+                <option value="">{copy.servicePlaceholder}</option>
+                <option value="other">{copy.serviceUnsure}</option>
+                {serviceGroups.map((group) => (
+                  <optgroup key={group.label} label={group.label}>
+                    {group.options.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label} ({option.price})
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            )}
+          </Field>
 
-      <div
-        aria-hidden="true"
-        className="absolute -start-[9999px]"
-      >
-        <label>
-          Website
-          <input
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            value={values.website}
-            onChange={(event) =>
-              updateValue(
-                "website",
-                event.target.value
-              )
-            }
-          />
-        </label>
-      </div>
+          <div aria-live="polite">
+            {selectedService ? (
+              <p className="mt-3 rounded-[var(--radius-md)] bg-[#ffdc94] px-4 py-3 leading-7 text-[#1b1304]">
+                <strong>{selectedService.price}</strong>
+                {selectedService.note ? ` · ${selectedService.note}` : null}
+              </p>
+            ) : null}
+          </div>
+        </div>
 
-      {error ? (
-        <p
-          role="alert"
-          className="mt-6 rounded-[var(--radius-md)] border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+        <Field
+          id="consult-goals"
+          label={copy.goals}
+          help={copy.goalsHelp}
+          error={errors.goals}
         >
-          {error}
-        </p>
-      ) : null}
+          {(control) => (
+            <textarea
+              {...control}
+              rows={3}
+              maxLength={5000}
+              value={values.goals}
+              onChange={(event) => update("goals", event.target.value)}
+              placeholder={copy.goalsPlaceholder}
+            />
+          )}
+        </Field>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-6 font-semibold text-white transition-colors hover:bg-[var(--color-primary-dark)] disabled:cursor-wait disabled:opacity-70"
-      >
-        {isSubmitting ? (
-          <LoaderCircle className="h-4 w-4 animate-spin" />
-        ) : (
-          <Send className="h-4 w-4 rtl:rotate-180" />
-        )}
+        <details
+          open={showMore}
+          onToggle={(event) => setShowMore(event.currentTarget.open)}
+          className="group border-y border-[var(--border-color)]"
+        >
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[var(--color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] [&::-webkit-details-marker]:hidden">
+            {copy.more}
+            <span
+              aria-hidden="true"
+              className="text-2xl leading-none transition-transform group-open:rotate-45 motion-reduce:transition-none"
+            >
+              +
+            </span>
+          </summary>
 
-        <span>
-          {isSubmitting
-            ? translations.submitting
-            : translations.submit}
-        </span>
-      </button>
+          <div className="space-y-6 pb-6 pt-1">
+            <Field id="consult-targetArea" label={copy.targetArea}>
+              {(control) => (
+                <input
+                  {...control}
+                  type="text"
+                  maxLength={200}
+                  value={values.targetArea}
+                  onChange={(event) => update("targetArea", event.target.value)}
+                  placeholder={copy.targetAreaPlaceholder}
+                />
+              )}
+            </Field>
+
+            <Field id="consult-background" label={copy.background}>
+              {(control) => (
+                <textarea
+                  {...control}
+                  rows={4}
+                  maxLength={5000}
+                  value={values.background}
+                  onChange={(event) => update("background", event.target.value)}
+                  placeholder={copy.backgroundPlaceholder}
+                />
+              )}
+            </Field>
+
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Field id="consult-userType" label={copy.userType}>
+                {(control) => (
+                  <select
+                    {...control}
+                    value={values.userType}
+                    onChange={(event) => update("userType", event.target.value)}
+                  >
+                    <option value="">{copy.choose}</option>
+                    <option value="student">{copy.userTypes.student}</option>
+                    <option value="graduate">{copy.userTypes.graduate}</option>
+                    <option value="employee">{copy.userTypes.employee}</option>
+                    <option value="other">{copy.userTypes.other}</option>
+                  </select>
+                )}
+              </Field>
+
+              <Field id="consult-organization" label={copy.organization}>
+                {(control) => (
+                  <input
+                    {...control}
+                    type="text"
+                    autoComplete="organization"
+                    maxLength={200}
+                    value={values.organizationName}
+                    onChange={(event) =>
+                      update("organizationName", event.target.value)
+                    }
+                  />
+                )}
+              </Field>
+            </div>
+
+            {values.preferredContactMethod === "email" ? (
+              <PhoneField
+                id="consult-phone"
+                label={copy.contact.phone}
+                placeholder={copy.contact.phonePlaceholder}
+                value={values.phone}
+                error={errors.phone}
+                onChange={(value) => update("phone", value)}
+              />
+            ) : (
+              <EmailField
+                id="consult-email"
+                label={copy.contact.email}
+                placeholder={copy.contact.emailPlaceholder}
+                value={values.email}
+                error={errors.email}
+                onChange={(value) => update("email", value)}
+              />
+            )}
+
+            <Field id="consult-language" label={copy.language}>
+              {(control) => (
+                <select
+                  {...control}
+                  value={values.preferredLanguage}
+                  onChange={(event) =>
+                    update("preferredLanguage", event.target.value)
+                  }
+                >
+                  <option value="ar">العربية</option>
+                  <option value="en">English</option>
+                </select>
+              )}
+            </Field>
+
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Field id="consult-date" label={copy.date}>
+                {(control) => (
+                  <input
+                    {...control}
+                    type="date"
+                    value={values.preferredDate}
+                    onChange={(event) =>
+                      update("preferredDate", event.target.value)
+                    }
+                  />
+                )}
+              </Field>
+
+              <Field id="consult-time" label={copy.time}>
+                {(control) => (
+                  <input
+                    {...control}
+                    type="time"
+                    value={values.preferredTime}
+                    onChange={(event) =>
+                      update("preferredTime", event.target.value)
+                    }
+                  />
+                )}
+              </Field>
+            </div>
+            <p className="text-sm text-[var(--text-secondary)]">
+              {copy.timeHelp}
+            </p>
+          </div>
+        </details>
+
+        <div>
+          <div className="flex items-start gap-3">
+            <input
+              id="consult-consent"
+              type="checkbox"
+              checked={values.consent}
+              onChange={(event) => update("consent", event.target.checked)}
+              aria-invalid={errors.consent ? true : undefined}
+              aria-describedby={
+                errors.consent ? "consult-consent-error" : undefined
+              }
+              className="mt-1 h-6 w-6 shrink-0 accent-[var(--color-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+            />
+            <div className="leading-7">
+              <label htmlFor="consult-consent">{copy.consent}</label>{" "}
+              <Link
+                href="/privacy"
+                className="font-semibold text-[var(--color-primary)] underline underline-offset-4"
+              >
+                {copy.privacyLink}
+              </Link>
+            </div>
+          </div>
+          <FieldError id="consult-consent-error">{errors.consent}</FieldError>
+        </div>
+
+        <Honeypot
+          value={values.website}
+          onChange={(value) => update("website", value)}
+        />
+
+        <SubmitRow
+          label={copy.submit}
+          busyLabel={copy.submitting}
+          isSubmitting={isSubmitting}
+          note={copy.submitNote}
+          error={
+            hasFailed ? (
+              <>
+                <p>{copy.errors.request}</p>
+                {failureHref ? (
+                  <a
+                    href={failureHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                  >
+                    {copy.errors.requestWhatsapp}
+                  </a>
+                ) : null}
+              </>
+            ) : null
+          }
+        />
+      </div>
     </form>
   );
 }
 
-function FormField({
-  label,
-  helpText,
-  children,
-}: Readonly<{
-  label: string;
-  helpText?: string;
-  children: React.ReactNode;
-}>) {
-  return (
-    <label className="block">
-      <span className="mb-2 block text-sm font-semibold text-[var(--text-primary)]">
-        {label}
-      </span>
+/**
+ * Selects the service from ?service=. Kept apart so that reading the URL does
+ * not stop the form itself from being part of the static HTML.
+ */
+function ServiceFromUrl({
+  onSelect,
+}: Readonly<{ onSelect: (service: string) => void }>) {
+  const service = useSearchParams().get("service");
 
-      {children}
-
-      {helpText ? (
-        <span className="mt-2 block text-xs leading-5 text-[var(--text-muted)]">
-          {helpText}
-        </span>
-      ) : null}
-    </label>
-  );
-}
-
-function getOrganizationField(
-  userType: ConsultationUserType,
-  translations:
-    ConsultationFormTranslations
-) {
-  if (userType === "student") {
-    return {
-      label: translations.universityName,
-      placeholder:
-        translations.universityNamePlaceholder,
-    };
-  }
-
-  if (userType === "employee") {
-    return {
-      label: translations.companyName,
-      placeholder:
-        translations.companyNamePlaceholder,
-    };
-  }
-
-  if (
-    userType === "graduate" ||
-    userType === "other"
-  ) {
-    return {
-      label:
-        translations.otherOrganization,
-      placeholder:
-        translations.otherOrganizationPlaceholder,
-    };
-  }
+  useEffect(() => {
+    if (service && consultationServices.includes(service)) {
+      onSelect(service);
+    }
+  }, [service, onSelect]);
 
   return null;
 }
-
-function isConsultationService(
-  value: string
-): value is Exclude<
-  ConsultationService,
-  ""
-> {
-  return [
-    "careerConsultation",
-    "careerRoadmap",
-    "courseSelection",
-    "cvWriting",
-    "cvCustomization",
-    "coverLetterWriting",
-    "linkedinCreation",
-    "linkedinReview",
-    "jobSearchStrategy",
-    "applications5",
-    "applications10",
-    "applications20",
-    "mockInterview",
-    "fypDirection",
-    "fypEndToEnd",
-    "portfolioReview",
-    "other",
-  ].includes(value);
-}
-
-function isValidEmail(
-  value: string
-): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-    value.trim()
-  );
-}
-
-function isValidPhone(
-  value: string
-): boolean {
-  const normalized = value.replace(
-    /[\s()-]/g,
-    ""
-  );
-
-  return /^\+?\d{7,15}$/.test(
-    normalized
-  );
-}
-
-const inputClassName = [
-  "min-h-11 w-full",
-  "rounded-[var(--radius-md)]",
-  "border border-[var(--border-color)]",
-  "bg-white px-3 py-2",
-  "text-[var(--text-primary)]",
-  "placeholder:text-[var(--text-muted)]",
-  "focus:border-[var(--color-primary)]",
-  "focus:outline-none",
-  "focus:ring-2",
-  "focus:ring-[var(--color-primary-light)]",
-].join(" ");

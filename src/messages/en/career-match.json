@@ -1,82 +1,69 @@
 {
   "CareerMatchAssessment": {
-    "progress": "Assessment progress",
-    "step": "Step",
-    "of": "of",
-    "actions": {
-      "previous": "Previous",
-      "next": "Continue",
-      "analyze": "Show my career matches",
-      "analyzing": "Analyzing matches"
+    "hero": {
+      "title": "Free career test: which field suits you?",
+      "description": "Three short steps compare your interests, skills and preferred workplace with six fields. You see the top three and why they came up."
     },
-    "validation": {
-      "selectAtLeastOne": "Select at least one option before continuing.",
-      "required": "Complete all required fields before submitting the assessment.",
-      "requestError": "The assessment could not be processed. Review your answers and try again."
+    "recipe": {
+      "title": "How much each answer counts",
+      "labels": ["An interest you choose", "A skill you have", "A workplace you like", "A matching word you write"],
+      "note": "Most choices also give a smaller number of points to a second field."
     },
-    "steps": {
-      "interests": {
-        "title": "What type of work interests you?",
-        "description": "Select the activities and responsibilities that you would be interested in exploring."
-      },
-      "skills": {
-        "title": "Which skills currently describe you?",
-        "description": "Select the skills you can currently support with education, projects, work, or practical experience."
-      },
-      "environment": {
-        "title": "What work environment suits you?",
-        "description": "Choose the environments and working styles in which you expect to perform well."
-      },
-      "reflection": {
-        "title": "Add practical context",
-        "description": "Describe your achievements, preferred tasks, and main career concern to improve the comparison."
-      }
-    },
-    "fields": {
-      "interests": "Career interests",
-      "skills": "Current skills",
-      "environments": "Preferred work environments",
-      "strongestAchievement": "Strongest achievement or project",
-      "strongestAchievementPlaceholder": "Describe a project, academic task, work achievement, or responsibility you completed successfully.",
-      "preferredTasks": "Tasks you most enjoy",
-      "preferredTasksPlaceholder": "Describe the tasks you prefer, such as coding, analysis, planning, research, communication, design, or problem solving.",
-      "careerConcern": "Main career concern",
-      "careerConcernPlaceholder": "Explain what currently makes your career decision difficult or uncertain."
+    "form": {
+      "interestsTitle": "What would you like to spend your day doing?",
+      "interestsHelp": "Choose the two or three that appeal most. Ticking everything gives a flat result.",
+      "skillsTitle": "What can you already do?",
+      "skillsHelp": "Choose skills you have used in a course, a project or a job.",
+      "environmentsTitle": "Where do you work best?",
+      "example": "Tasks you have enjoyed",
+      "examplePlaceholder": "Building a website for a student club",
+      "submit": "Show my fields",
+      "busy": "Comparing six fields"
     },
     "interests": {
-      "buildTechnology": "Building software, applications, websites, or technical systems",
-      "analyzeInformation": "Analyzing information, identifying patterns, and working with evidence",
-      "protectSystems": "Protecting systems, investigating risks, and improving security",
-      "organizeDelivery": "Planning work, coordinating tasks, and helping teams deliver results",
-      "improveBusiness": "Understanding business problems and improving processes",
-      "communicateCreatively": "Creating messages, content, campaigns, and audience experiences"
+      "build-technology": "Building software, apps or websites",
+      "analyze-information": "Finding patterns in information",
+      "protect-systems": "Protecting systems and spotting risks",
+      "organize-delivery": "Planning work and keeping a team on track",
+      "improve-business": "Working out why a process fails and fixing it",
+      "communicate-creatively": "Creating content and reaching an audience"
     },
     "skills": {
-      "programming": "Programming and technical problem solving",
-      "dataAnalysis": "Data analysis, spreadsheets, statistics, or reporting",
-      "securityAwareness": "Security awareness, risk thinking, or network knowledge",
-      "planning": "Planning, organization, scheduling, and coordination",
-      "businessThinking": "Business understanding, requirements, and process thinking",
-      "communication": "Communication, writing, presentation, or creative work"
+      "programming": "Programming",
+      "data-analysis": "Spreadsheets, statistics or reports",
+      "security-awareness": "Networks or security basics",
+      "planning": "Planning and scheduling",
+      "business-thinking": "Understanding how a business runs",
+      "communication": "Writing, presenting or design"
     },
     "environments": {
-      "independentFocus": "Focused independent work",
-      "teamCollaboration": "Frequent teamwork and collaboration",
-      "structuredProcess": "Structured procedures and clear standards",
-      "fastChanging": "Fast-changing and experimental environments",
-      "clientFacing": "Working directly with customers or stakeholders",
-      "researchOriented": "Research, investigation, and evidence-based work"
+      "independent-focus": "Quiet, focused work on my own",
+      "team-collaboration": "Working with a team all day",
+      "structured-process": "Clear rules and procedures",
+      "fast-changing": "Fast change and new ideas",
+      "client-facing": "Direct contact with clients",
+      "research-oriented": "Research and investigation"
     },
-    "results": {
-      "title": "Your career-match results",
-      "strongestMatches": "Strongest career matches",
-      "alignment": "alignment",
-      "whyMatch": "Why this matched",
-      "strengths": "Profile strengths",
-      "recommendations": "Exploration recommendations",
-      "cautions": "Important cautions",
-      "explorePath": "Explore career path",
-      "restart": "Restart assessment"
+    "result": {
+      "title": "Your answers point most to {direction}",
+      "description": "The test knows six fields only, so it ranks those six and nothing else. Read the reasons. If they do not sound like you, change your answers above and run it again.",
+      "testTitle": "Test the result before you trust it",
+      "tests": [
+        "Read five real job ads in your first field. Would you want to do those tasks most days?",
+        "Finish one small project in it over a weekend, and notice whether you lose track of time or watch the clock.",
+        "Ask someone who does the job what the dull parts are. If you can live with those, keep going."
+      ]
+    },
+    "next": {
+      "title": "Torn between two fields?",
+      "text": "In a career consultation we go through your studies, your interests and your options, and agree on what to try first. It is for current students and recent graduates.",
+      "action": "See career consultation",
+      "alternative": "Or check your skills against a role"
+    },
+    "cta": {
+      "title": "Want to talk the result through?",
+      "description": "Share your top fields and what you are studying. We will help you decide which one is worth testing first.",
+      "whatsapp": "Hello, I took the career test on your website and I would like to discuss the result."
     }
   }
 }

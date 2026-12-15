@@ -1,60 +1,66 @@
 {
   "Resources": {
     "metadata": {
-      "title": "Career Guides & Resources in Saudi Arabia | Wali Gran",
-      "description": "Explore practical career guides and resources for students, graduates, and professionals in Saudi Arabia, covering CV writing, interviews, job search, LinkedIn, career planning, and professional development."
+      "title": "Career Guides for Job Seekers in Saudi Arabia | Wali Gran",
+      "description": "Free guides for job seekers in Saudi Arabia: writing a CV, ATS format, application emails, interview answers, LinkedIn, COOP training and Tamheer."
     },
     "hero": {
-      "eyebrow": "Career resources",
-      "title": "Career Guides and Resources for Students and Graduates",
-      "description": "Explore practical guides, articles, checklists, and templates for CV writing, interviews, job search, LinkedIn, career planning, and professional development."
+      "title": "Career guides you can use today",
+      "description": "Step-by-step guides with practical examples for finding work in Saudi Arabia: your CV, applications, interviews, LinkedIn and your first training place."
     },
-    "filters": {
-      "searchLabel": "Search resources",
-      "searchPlaceholder": "Search by title, topic, or keyword",
-      "categoryLabel": "Resource category",
-      "allCategories": "All categories",
-      "formatLabel": "Resource format",
-      "allFormats": "All formats",
-      "submit": "Apply filters"
+    "questions": {
+      "title": "What do you need to know?",
+      "items": {
+        "noExperience": "How do I write a CV with no experience?",
+        "ats": "What is an ATS?",
+        "tamheer": "Can I join Tamheer?",
+        "email": "What do I write in an application email?",
+        "introduce": "How do I introduce myself in an interview?"
+      }
     },
-    "results": {
-      "title": "Available resources"
+    "featured": {
+      "label": "Start here",
+      "action": "Read the guide"
     },
-    "cards": {
-      "readingTime": "min read",
-      "view": "Read resource"
+    "groups": {
+      "prepare": {
+        "title": "Prepare what you will send",
+        "description": "Your CV, your application message and the profile a recruiter checks afterwards.",
+        "tool": "Check your CV with the free tool"
+      },
+      "interview": {
+        "title": "Get ready for an interview",
+        "description": "Read the preparation guide first, then work through the questions.",
+        "tool": "Practise with the interview tool"
+      }
     },
-    "empty": {
-      "title": "No resources found",
-      "description": "No published resources match the current search, category, and format filters.",
-      "clearFilters": "Clear filters"
+    "firstExperience": {
+      "title": "Get your first experience",
+      "description": "Two routes, depending on whether you have graduated.",
+      "student": {
+        "title": "Still a student?",
+        "text": "Cooperative training is part of your degree. The guide covers when to start, where to look and what to write to employers."
+      },
+      "graduate": {
+        "title": "Already graduated?",
+        "text": "Tamheer is on-the-job training for Saudi graduates with little or no work experience. The guide covers the conditions, the steps and how to choose a place."
+      }
+    },
+    "cta": {
+      "title": "Want help with your own case?",
+      "description": "Guides are general. Tell us your field, your situation and the job you want, and we will suggest the next step.",
+      "whatsapp": "Hello, I read your career guides and I have a question about my situation."
     }
   },
   "ResourceDetail": {
-    "breadcrumb": {
-      "home": "Home",
-      "resources": "Resources"
-    },
-    "meta": {
-      "readingTime": "min read",
-      "published": "Published",
-      "updated": "Last updated",
-      "author": "Author"
-    },
-    "sections": {
-      "keyTakeaways": "Key takeaways",
-      "relatedResources": "Related resources"
-    },
-    "actions": {
-      "readRelated": "Read resource",
-      "backToResources": "Browse all resources"
-    },
-    "consultation": {
-      "title": "Need personalized career support?",
-      "description": "A professional consultation can help you apply general guidance to your own background, goals, and circumstances.",
-      "action": "Book a Consultation"
-    },
-    "disclaimer": "This resource is provided for general educational purposes. Career requirements and hiring practices can vary by employer, industry, role, and location."
+    "resources": "Guides",
+    "readingTime": "{minutes, plural, one {{count} minute read} other {{count} minute read}}",
+    "updated": "Updated {date}",
+    "published": "First published {date}",
+    "shortAnswer": "The short answer",
+    "contents": "What is in this guide",
+    "keyTakeaways": "Key takeaways",
+    "related": "Read next",
+    "disclaimer": "General information, not a promise of any result. Rules and platforms change, so confirm details on the official pages listed here."
   }
 }

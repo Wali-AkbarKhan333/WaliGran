@@ -1,64 +1,43 @@
 {
   "Companies": {
     "metadata": {
-      "title": "Companies and Employers in Saudi Arabia | Wali Gran",
-      "description": "Explore companies and major employers in Saudi Arabia for students, graduates, and professionals. Compare career areas, valued skills, work environments, candidate profiles, and hiring considerations."
+      "title": "Apply to Aramco, SABIC and stc: Compare Routes | Wali Gran",
+      "description": "Compare student and graduate programmes at Saudi Aramco, SABIC and stc: published GPA limits, locations and official careers sites, with fraud checks."
     },
+    "breadcrumb": "Companies",
     "hero": {
-      "eyebrow": "Company career profiles",
-      "title": "Explore Companies and Employers in Saudi Arabia",
-      "description": "Understand major employers, the career areas they offer, the skills they value, their work environments, and important considerations before targeting an organization."
+      "title": "How to apply to Saudi Arabia’s big employers",
+      "description": "Independent guides to Saudi Aramco, SABIC and stc. See which programme you qualify for, what each one asks for and how to prepare. We are not affiliated with any of them.",
+      "action": "Get help preparing"
     },
-    "filters": {
-      "searchLabel": "Search companies",
-      "searchPlaceholder": "Search by company, skill, career area, or sector",
-      "categoryLabel": "Company category",
-      "allCategories": "All categories",
-      "ownershipLabel": "Ownership type",
-      "allOwnershipTypes": "All ownership types",
-      "submit": "Apply filters"
+    "portals": {
+      "title": "The only places to apply",
+      "note": "These links open each company’s own careers site. No fee is due for applying."
     },
-    "results": {
-      "title": "Available company profiles"
+    "compare": {
+      "title": "Compare the three side by side",
+      "description": "Based on what the companies had published as of 15 December 2026. Check the official page before you apply.",
+      "rows": {
+        "field": "Fits these majors",
+        "student": "While you study",
+        "graduate": "After you graduate",
+        "grades": "Published minimum GPA",
+        "places": "Where the work is"
+      }
     },
-    "cards": {
-      "careerAreas": "Major career areas",
-      "skills": "Commonly valued skills",
-      "view": "Explore company"
+    "guides": {
+      "title": "Read the full application guide"
     },
-    "empty": {
-      "title": "No companies found",
-      "description": "No published company profiles match the current search, category, and ownership filters.",
-      "clearFilters": "Clear filters"
+    "cta": {
+      "title": "Find out which programme fits your transcript",
+      "description": "Bring your grades, major and CV to a consultation. We will tell you which routes are open to you and what to fix first.",
+      "whatsapp": "Hello, I want to know which company programmes fit my major and GPA."
     }
   },
   "CompanyDetail": {
-    "breadcrumb": {
-      "home": "Home",
-      "companies": "Companies"
-    },
-    "meta": {
-      "founded": "Founded"
-    },
-    "sections": {
-      "overview": "Company overview",
-      "careerAreas": "Major career areas",
-      "hiringConsiderations": "Hiring considerations",
-      "commonSkills": "Commonly valued skills",
-      "candidateProfiles": "Relevant candidate profiles",
-      "workEnvironments": "Typical work environments",
-      "relatedCompanies": "Related company profiles"
-    },
-    "actions": {
-      "companyWebsite": "Visit company website",
-      "viewRelated": "Explore company",
-      "backToCompanies": "View all companies"
-    },
-    "consultation": {
-      "title": "Preparing to target this employer?",
-      "description": "A structured consultation can help you assess your suitability, identify gaps, strengthen your professional positioning, and prepare a focused application.",
-      "action": "Book a Consultation"
-    },
-    "disclaimer": "This profile is provided for general career-planning purposes and does not represent the employer. Hiring requirements, vacancies, processes, and organizational information may change."
+    "companies": "Companies",
+    "primaryAction": "Get help preparing",
+    "portalLabel": "Apply only at the official site",
+    "independenceTitle": "We are independent"
   }
 }

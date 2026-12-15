@@ -1,4 +1,12 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
+import {
+  MESSAGE_MIN,
+  NAME_MIN,
+  NOT_PROVIDED,
+  consultationServices,
+  isValidEmail,
+  isValidPhone,
+} from "@/components/forms/validation";
 import { notifyNewLead } from "@/lib/lead-notifications";
 import { prisma } from "@/lib/prisma";
 
@@ -6,26 +14,6 @@ const userTypes = [
   "student",
   "employee",
   "graduate",
-  "other",
-] as const;
-
-const services = [
-  "careerConsultation",
-  "careerRoadmap",
-  "courseSelection",
-  "cvWriting",
-  "cvCustomization",
-  "coverLetterWriting",
-  "linkedinCreation",
-  "linkedinReview",
-  "jobSearchStrategy",
-  "applications5",
-  "applications10",
-  "applications20",
-  "mockInterview",
-  "fypDirection",
-  "fypEndToEnd",
-  "portfolioReview",
   "other",
 ] as const;
 
@@ -92,58 +80,19 @@ export async function POST(
     }
 
     const valid =
-      isRequiredText(
-        body.name,
-        2,
-        150
-      ) &&
-      isValidEmail(
-        body.email
-      ) &&
-      isValidPhone(
-        body.phone
-      ) &&
-      isAllowedValue(
-        body.userType,
-        userTypes
-      ) &&
-      isOptionalText(
-        body.organizationName,
-        200
-      ) &&
-      isAllowedValue(
-        body.service,
-        services
-      ) &&
-      isRequiredText(
-        body.targetArea,
-        2,
-        200
-      ) &&
-      isAllowedValue(
-        body.preferredLanguage,
-        languages
-      ) &&
-      isAllowedValue(
-        body.preferredContactMethod,
-        contactMethods
-      ) &&
-      isRequiredText(
-        body.background,
-        40,
-        5000
-      ) &&
-      isRequiredText(
-        body.goals,
-        30,
-        5000
-      ) &&
-      isOptionalDate(
-        body.preferredDate
-      ) &&
-      isOptionalTime(
-        body.preferredTime
-      ) &&
+      isText(body.name, NAME_MIN, 150) &&
+      hasValidContact(body.phone, body.email) &&
+      isAllowedValue(body.service, consultationServices) &&
+      isText(body.goals, MESSAGE_MIN, 5000) &&
+      // Everything below is optional and may be an empty string.
+      isOptionalChoice(body.userType, userTypes) &&
+      isText(body.organizationName, 0, 200) &&
+      isText(body.targetArea, 0, 200) &&
+      isOptionalChoice(body.preferredLanguage, languages) &&
+      isOptionalChoice(body.preferredContactMethod, contactMethods) &&
+      isText(body.background, 0, 5000) &&
+      isOptionalDate(body.preferredDate) &&
+      isOptionalTime(body.preferredTime) &&
       body.consent === true;
 
     if (!valid) {
@@ -159,57 +108,25 @@ export async function POST(
       );
     }
 
+    const locale = isArabic ? "ar" : "en";
+    const email = clean(body.email).toLowerCase();
+
     const consultationData = {
-      locale:
-        body.locale === "ar"
-          ? "ar"
-          : "en",
-    
-      name: String(body.name).trim(),
-    
-      email: String(body.email)
-        .trim()
-        .toLowerCase(),
-    
-      phone: String(body.phone).trim(),
-    
-      userType: String(body.userType),
-    
-      organizationName:
-        String(
-          body.organizationName ?? ""
-        ).trim() || null,
-    
-      service: String(body.service),
-    
-      targetArea:
-        String(body.targetArea).trim(),
-    
-      preferredLanguage:
-        String(
-          body.preferredLanguage
-        ),
-    
+      locale,
+      name: clean(body.name),
+      email: email || NOT_PROVIDED,
+      phone: clean(body.phone) || NOT_PROVIDED,
+      userType: clean(body.userType) || NOT_PROVIDED,
+      organizationName: clean(body.organizationName) || null,
+      service: clean(body.service),
+      targetArea: clean(body.targetArea) || NOT_PROVIDED,
+      preferredLanguage: clean(body.preferredLanguage) || locale,
       preferredContactMethod:
-        String(
-          body.preferredContactMethod
-        ),
-    
-      background:
-        String(body.background).trim(),
-    
-      goals:
-        String(body.goals).trim(),
-    
-      preferredDate:
-        String(
-          body.preferredDate ?? ""
-        ).trim() || null,
-    
-      preferredTime:
-        String(
-          body.preferredTime ?? ""
-        ).trim() || null,
+        clean(body.preferredContactMethod) || NOT_PROVIDED,
+      background: clean(body.background) || NOT_PROVIDED,
+      goals: clean(body.goals),
+      preferredDate: clean(body.preferredDate) || null,
+      preferredTime: clean(body.preferredTime) || null,
     };
 
     let requestId: string | null = null;
@@ -231,7 +148,8 @@ export async function POST(
     const notification = await notifyNewLead({
       kind: "consultation",
       name: consultationData.name,
-      email: consultationData.email,
+      // Becomes the reply-to address of the alert, so it has to be valid.
+      email: email || "not-provided@example.com",
       phone: consultationData.phone,
       locale: consultationData.locale,
       recordId: requestId,
@@ -287,11 +205,7 @@ export async function POST(
 }
 }
 
-function isRequiredText(
-  value: unknown,
-  minimum: number,
-  maximum: number
-): value is string {
+function isText(value: unknown, minimum: number, maximum: number): boolean {
   return (
     typeof value === "string" &&
     value.trim().length >= minimum &&
@@ -299,60 +213,29 @@ function isRequiredText(
   );
 }
 
-function isOptionalText(
-  value: unknown,
-  maximum: number
-): value is string {
-  return (
-    typeof value === "string" &&
-    value.length <= maximum
-  );
-}
-
-function isValidEmail(
-  value: unknown
-): value is string {
-  return (
-    typeof value === "string" &&
-    value.length <= 254 &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-      value.trim()
-    )
-  );
-}
-
-function isValidPhone(
-  value: unknown
-): value is string {
-  if (
-    typeof value !== "string"
-  ) {
+/** A phone or an email is enough, but whatever is filled in must be valid. */
+function hasValidContact(phone: unknown, email: unknown): boolean {
+  if (typeof phone !== "string" || typeof email !== "string") {
     return false;
   }
 
-  const normalized =
-    value.replace(
-      /[\s()-]/g,
-      ""
-    );
-
-  return /^\+?\d{7,15}$/.test(
-    normalized
+  return (
+    Boolean(phone.trim() || email.trim()) &&
+    (!phone.trim() || isValidPhone(phone)) &&
+    (!email.trim() || isValidEmail(email))
   );
 }
 
-function isAllowedValue<
-  Value extends string
->(
-  value: unknown,
-  allowed: readonly Value[]
-): value is Value {
-  return (
-    typeof value === "string" &&
-    allowed.includes(
-      value as Value
-    )
-  );
+function clean(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function isAllowedValue(value: unknown, allowed: readonly string[]): boolean {
+  return typeof value === "string" && allowed.includes(value);
+}
+
+function isOptionalChoice(value: unknown, allowed: readonly string[]): boolean {
+  return value === "" || isAllowedValue(value, allowed);
 }
 
 function isOptionalDate(

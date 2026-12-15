@@ -1,3 +1,6 @@
+import { cybersecuritySpecialistDetails } from "@/content/career-paths/cybersecurity-specialist";
+import { dataAnalystDetails } from "@/content/career-paths/data-analyst";
+import { softwareEngineerDetails } from "@/content/career-paths/software-engineer";
 import type { CareerPath } from "@/types/career-path";
 
 export const careerPaths: readonly CareerPath[] = [
@@ -135,21 +138,21 @@ export const careerPaths: readonly CareerPath[] = [
 
     certifications: [
       {
-        id: "cert-azure-developer",
+        id: "cert-aws-cloud-practitioner",
         name: {
-          en: "Microsoft Certified: Azure Developer Associate",
-          ar: "شهادة مطور مايكروسوفت أزور",
+          en: "AWS Certified Cloud Practitioner",
+          ar: "AWS Certified Cloud Practitioner",
         },
         provider: {
-          en: "Microsoft",
-          ar: "مايكروسوفت",
+          en: "Amazon Web Services",
+          ar: "أمازون ويب سيرفيسز",
         },
       },
       {
         id: "cert-aws-developer",
         name: {
-          en: "AWS Certified Developer",
-          ar: "شهادة مطور AWS",
+          en: "AWS Certified Developer - Associate",
+          ar: "AWS Certified Developer - Associate",
         },
         provider: {
           en: "Amazon Web Services",
@@ -239,14 +242,18 @@ export const careerPaths: readonly CareerPath[] = [
     featured: true,
     displayOrder: 1,
 
+    guide: softwareEngineerDetails.guide,
+    faqs: softwareEngineerDetails.faqs,
+    sources: softwareEngineerDetails.sources,
+
     seo: {
       title: {
-        en: "Software Engineer Career Path in Saudi Arabia | Wali Gran",
-        ar: "المسار المهني لمهندس البرمجيات في السعودية | واليجران",
+        en: "Software Engineer in Saudi Arabia: How to Start | Wali Gran",
+        ar: "كيف تصبح مهندس برمجيات في السعودية؟ | واليجران",
       },
       description: {
-        en: "Explore software engineering responsibilities, skills, qualifications, progression, industries, employers, and career preparation in Saudi Arabia.",
-        ar: "استكشف مسؤوليات مهندس البرمجيات والمهارات والمؤهلات والتدرج المهني والقطاعات وجهات العمل في السعودية.",
+        en: "Grow one app through four versions, see what juniors must know, fix your GitHub, and apply for developer jobs in Saudi Arabia.",
+        ar: "خطة عملية لتصبح مهندس برمجيات في السعودية: تطبيق واحد بأربعة إصدارات، ومهارات المبتدئ، وما يُظهره GitHub، ومسميات الوظائف وطريقة التقديم.",
       },
       keywords: {
         en: [
@@ -263,7 +270,7 @@ export const careerPaths: readonly CareerPath[] = [
     },
 
     publishedAt: "2026-07-31T00:00:00.000Z",
-    updatedAt: "2026-07-31T00:00:00.000Z",
+    updatedAt: "2026-12-15",
     reviewedAt: "2026-07-31T00:00:00.000Z",
   },
 
@@ -397,7 +404,7 @@ export const careerPaths: readonly CareerPath[] = [
       {
         id: "cert-google-data-analytics",
         name: {
-          en: "Google Data Analytics Professional Certificate",
+          en: "Google Data Analytics Certificate",
           ar: "شهادة جوجل الاحترافية في تحليل البيانات",
         },
         provider: {
@@ -408,7 +415,7 @@ export const careerPaths: readonly CareerPath[] = [
       {
         id: "cert-power-bi",
         name: {
-          en: "Microsoft Power BI Data Analyst",
+          en: "Microsoft Certified: Power BI Data Analyst Associate",
           ar: "شهادة محلل بيانات Power BI",
         },
         provider: {
@@ -491,19 +498,23 @@ export const careerPaths: readonly CareerPath[] = [
     featured: true,
     displayOrder: 2,
 
+    guide: dataAnalystDetails.guide,
+    faqs: dataAnalystDetails.faqs,
+    sources: dataAnalystDetails.sources,
+
     seo: {
       title: {
-        en: "Data Analyst Career Path in Saudi Arabia | Wali Gran",
-        ar: "المسار المهني لمحلل البيانات في السعودية | واليجران",
+        en: "How to Become a Data Analyst in Saudi Arabia | Wali Gran",
+        ar: "كيف أصبح محلل بيانات في السعودية؟ | واليجران",
       },
       description: {
-        en: "Learn about data analyst responsibilities, skills, qualifications, certifications, progression, and career opportunities in Saudi Arabia.",
-        ar: "تعرّف على مسؤوليات محلل البيانات ومهاراته ومؤهلاته وشهاداته وتدرجه المهني وفرصه في السعودية.",
+        en: "A four-stage plan to become a data analyst in Saudi Arabia: SQL, dashboards, projects, portfolio checklist, certificates and how to apply.",
+        ar: "خطة من أربع مراحل لتصبح محلل بيانات في السعودية: SQL ولوحات المعلومات والمشاريع ومعرض الأعمال والشهادات المفيدة وطريقة التقديم على الوظائف.",
       },
     },
 
     publishedAt: "2026-07-31T00:00:00.000Z",
-    updatedAt: "2026-07-31T00:00:00.000Z",
+    updatedAt: "2026-12-15",
     reviewedAt: "2026-07-31T00:00:00.000Z",
   },
 
@@ -721,19 +732,23 @@ export const careerPaths: readonly CareerPath[] = [
     featured: true,
     displayOrder: 3,
 
+    guide: cybersecuritySpecialistDetails.guide,
+    faqs: cybersecuritySpecialistDetails.faqs,
+    sources: cybersecuritySpecialistDetails.sources,
+
     seo: {
       title: {
-        en: "Cybersecurity Specialist Career in Saudi Arabia | Wali Gran",
-        ar: "المسار المهني لأخصائي الأمن السيبراني في السعودية | واليجران",
+        en: "Start a Cybersecurity Career in Saudi Arabia | Wali Gran",
+        ar: "كيف أدخل مجال الأمن السيبراني في السعودية؟ | واليجران",
       },
       description: {
-        en: "Explore cybersecurity responsibilities, skills, qualifications, certifications, and career progression in Saudi Arabia.",
-        ar: "استكشف مسؤوليات الأمن السيبراني ومهاراته ومؤهلاته وشهاداته والتدرج المهني في السعودية.",
+        en: "See which cybersecurity roles in Saudi Arabia accept beginners, how to build a home lab, which certifications to take first, and how to apply.",
+        ar: "اعرف أدوار الأمن السيبراني التي تقبل المبتدئين في السعودية، وكيف تبني معملاً منزلياً، وترتيب الشهادات، ومسميات الوظائف وطريقة التقديم.",
       },
     },
 
     publishedAt: "2026-07-31T00:00:00.000Z",
-    updatedAt: "2026-07-31T00:00:00.000Z",
+    updatedAt: "2026-12-15",
     reviewedAt: "2026-07-31T00:00:00.000Z",
   },
 ] as const;

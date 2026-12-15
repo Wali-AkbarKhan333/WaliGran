@@ -1,11 +1,13 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
+import {
+  MESSAGE_MIN,
+  NAME_MIN,
+  NOT_PROVIDED,
+  isValidEmail,
+  isValidPhone,
+} from "@/components/forms/validation";
 import { notifyNewLead } from "@/lib/lead-notifications";
 import { prisma } from "@/lib/prisma";
-
-type ContactPersonType =
-  | "student"
-  | "employee"
-  | "other";
 
 interface ContactRequestBody {
   locale?: unknown;
@@ -19,12 +21,7 @@ interface ContactRequestBody {
   website?: unknown;
 }
 
-const personTypes:
-  readonly ContactPersonType[] = [
-    "student",
-    "employee",
-    "other",
-  ];
+const personTypes: readonly string[] = ["student", "employee", "other"];
 
 export async function POST(
   request: Request
@@ -46,30 +43,17 @@ export async function POST(
       });
     }
 
-    if (
-      !isRequiredText(
-        body.name,
-        2,
-        150
-      ) ||
-      !isValidEmail(body.email) ||
-      !isValidPhone(body.phone) ||
-      !isPersonType(body.personType) ||
-      !isOptionalText(
-        body.organizationName,
-        200
-      ) ||
-      !isRequiredText(
-        body.subject,
-        3,
-        200
-      ) ||
-      !isRequiredText(
-        body.message,
-        30,
-        5000
-      )
-    ) {
+    const valid =
+      isText(body.name, NAME_MIN, 150) &&
+      hasValidContact(body.phone, body.email) &&
+      isText(body.message, MESSAGE_MIN, 5000) &&
+      // Everything below is optional and may be an empty string.
+      (body.personType === "" ||
+        personTypes.includes(String(body.personType))) &&
+      isText(body.organizationName, 0, 200) &&
+      isText(body.subject, 0, 200);
+
+    if (!valid) {
       return NextResponse.json(
         {
           error: isArabic
@@ -82,35 +66,19 @@ export async function POST(
       );
     }
 
+    const email = clean(body.email).toLowerCase();
+
     const contactData = {
-      locale:
-        body.locale === "ar"
-          ? "ar"
-          : "en",
-    
-      name: String(body.name).trim(),
-    
-      email: String(body.email)
-        .trim()
-        .toLowerCase(),
-    
-      phone: String(body.phone).trim(),
-    
-      personType:
-        String(body.personType),
-    
-      organizationName:
-        String(
-          body.organizationName ?? ""
-        ).trim() || null,
-    
-      subject:
-        String(body.subject).trim(),
-    
-      message:
-        String(body.message).trim(),
+      locale: isArabic ? "ar" : "en",
+      name: clean(body.name),
+      email: email || NOT_PROVIDED,
+      phone: clean(body.phone) || NOT_PROVIDED,
+      personType: clean(body.personType) || NOT_PROVIDED,
+      organizationName: clean(body.organizationName) || null,
+      subject: clean(body.subject) || NOT_PROVIDED,
+      message: clean(body.message),
     };
-    
+
     let messageId: string | null = null;
 
     try {
@@ -130,7 +98,8 @@ export async function POST(
     const notification = await notifyNewLead({
       kind: "contact",
       name: contactData.name,
-      email: contactData.email,
+      // Becomes the reply-to address of the alert, so it has to be valid.
+      email: email || "not-provided@example.com",
       phone: contactData.phone,
       locale: contactData.locale,
       recordId: messageId,
@@ -178,11 +147,7 @@ export async function POST(
   
 }
 
-function isRequiredText(
-  value: unknown,
-  minimum: number,
-  maximum: number
-): value is string {
+function isText(value: unknown, minimum: number, maximum: number): boolean {
   return (
     typeof value === "string" &&
     value.trim().length >= minimum &&
@@ -190,52 +155,19 @@ function isRequiredText(
   );
 }
 
-function isOptionalText(
-  value: unknown,
-  maximum: number
-): value is string {
-  return (
-    typeof value === "string" &&
-    value.length <= maximum
-  );
-}
-
-function isValidEmail(
-  value: unknown
-): value is string {
-  return (
-    typeof value === "string" &&
-    value.length <= 254 &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-      value.trim()
-    )
-  );
-}
-
-function isValidPhone(
-  value: unknown
-): value is string {
-  if (typeof value !== "string") {
+/** A phone or an email is enough, but whatever is filled in must be valid. */
+function hasValidContact(phone: unknown, email: unknown): boolean {
+  if (typeof phone !== "string" || typeof email !== "string") {
     return false;
   }
 
-  const normalized = value.replace(
-    /[\s()-]/g,
-    ""
-  );
-
-  return /^\+?\d{7,15}$/.test(
-    normalized
+  return (
+    Boolean(phone.trim() || email.trim()) &&
+    (!phone.trim() || isValidPhone(phone)) &&
+    (!email.trim() || isValidEmail(email))
   );
 }
 
-function isPersonType(
-  value: unknown
-): value is ContactPersonType {
-  return (
-    typeof value === "string" &&
-    personTypes.includes(
-      value as ContactPersonType
-    )
-  );
+function clean(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
 }

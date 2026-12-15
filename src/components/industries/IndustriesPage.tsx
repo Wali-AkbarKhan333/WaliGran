@@ -1,347 +1,229 @@
+import { getTranslations } from "next-intl/server";
+
+import { DegreeMap } from "@/components/industries/DegreeMap";
+import { Section } from "@/components/layout/Section";
+import { CtaBand } from "@/components/page/CtaBand";
+import { FaqSection } from "@/components/page/FaqSection";
+import { LinkRows } from "@/components/page/LinkRows";
+import { PageHero } from "@/components/page/PageHero";
+import { SectionHeading } from "@/components/page/SectionHeading";
+import { ButtonLink } from "@/components/ui/Button";
 import {
-    Building2,
-    Search,
-  } from "lucide-react";
-  
-  import { IndustryListingCard } from "@/components/industries/IndustryListingCard";
-  import { Container } from "@/components/layout/Container";
-  import { Badge } from "@/components/ui/Badge";
-  import { Typography } from "@/components/ui/Typography";
-  import {
-    industryRepository,
-    type IndustryQuery,
-  } from "@/data/repositories";
-  import {
-    getLocalizedText,
-  } from "@/lib/localization";
-  import { cn } from "@/lib/utils";
-  import type { Locale } from "@/types/common";
-  import type {
-    IndustryCategory,
-  } from "@/types/industry";
-  
-  interface IndustriesPageTranslations {
-    eyebrow: string;
-    title: string;
-    description: string;
-    searchLabel: string;
-    searchPlaceholder: string;
-    categoryLabel: string;
-    allCategories: string;
-    submitLabel: string;
-    resultsLabel: string;
-    skillsLabel: string;
-    viewLabel: string;
-    emptyTitle: string;
-    emptyDescription: string;
-    clearFiltersLabel: string;
-  }
-  
-  interface IndustriesPageProps {
-    locale: Locale;
-    search?: string;
-    category?: string;
-    translations: IndustriesPageTranslations;
-  }
-  
-  const validCategories: readonly IndustryCategory[] = [
-    "technology",
-    "energy",
-    "finance",
-    "healthcare",
-    "construction",
-    "government",
-    "telecommunications",
-    "education",
-    "tourism",
-  ];
-  
-  function isIndustryCategory(
-    value: string | undefined
-  ): value is IndustryCategory {
-    return validCategories.includes(
-      value as IndustryCategory
-    );
-  }
-  
-  export async function IndustriesPage({
-    locale,
-    search,
-    category,
-    translations,
-  }: Readonly<IndustriesPageProps>) {
-    const allIndustries =
-      await industryRepository.getAll();
-  
-    const selectedCategory =
-      isIndustryCategory(category)
-        ? category
-        : undefined;
-  
-    const query: IndustryQuery = {
-      search,
-      category: selectedCategory,
-    };
-  
-    const filteredIndustries =
-      await industryRepository.getAll(query);
-  
-    const categories = Array.from(
-      new Map(
-        allIndustries.map((industry) => [
-          industry.category,
-          {
-            value: industry.category,
-            label: industry.categoryLabel,
-          },
-        ])
-      ).values()
-    );
-  
-    return (
-      <main>
-        <section
-          className={cn(
-            "border-b border-[var(--border-color)]",
-            "bg-[var(--background-section)]",
-            "py-16 sm:py-20 lg:py-24"
-          )}
-        >
-          <Container size="wide">
-            <div className="max-w-3xl">
-              <Badge variant="primary">
-                {translations.eyebrow}
-              </Badge>
-  
-              <Typography
-                as="h1"
-                variant="heading1"
-                className="mt-5 text-balance"
-              >
-                {translations.title}
-              </Typography>
-  
-              <Typography
-                variant="bodyLarge"
-                tone="secondary"
-                className="mt-5 text-pretty"
-              >
-                {translations.description}
-              </Typography>
+  industriesFaqs,
+  majorFits,
+  sectorCharacter,
+  sectorSlugs,
+  type SectorSlug,
+} from "@/content/industries/comparison";
+import { industryRepository } from "@/data/repositories";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+import type { Locale } from "@/types/common";
+
+const tones: Readonly<Record<SectorSlug, string>> = {
+  technology: "bg-[#cfe5f6] text-[#0b2740]",
+  energy: "bg-[#ffdc94] text-[#1b1304]",
+  finance: "bg-[#c5e8d5] text-[#0c2b1d]",
+};
+
+export async function IndustriesPage({
+  locale,
+}: Readonly<{ locale: Locale }>) {
+  const t = await getTranslations("Industries");
+  const published = await industryRepository.getAll();
+  const nameOf = (slug: SectorSlug) =>
+    published.find((item) => item.slug === slug)?.shortTitle[locale] ?? slug;
+  const sectorNames: Record<SectorSlug, string> = {
+    technology: nameOf("technology"),
+    energy: nameOf("energy"),
+    finance: nameOf("finance"),
+  };
+
+  return (
+    <main>
+      <PageHero
+        locale={locale}
+        crumbs={[{ label: t("hero.crumb"), href: "/industries" }]}
+        title={t("hero.title")}
+        description={t("hero.description")}
+        actions={
+          <>
+            <ButtonLink href="#degrees" variant="accent" size="lg">
+              {t("hero.find")}
+            </ButtonLink>
+            <ButtonLink href="/career-paths" variant="onDark" size="lg">
+              {t("hero.careers")}
+            </ButtonLink>
+          </>
+        }
+        media={<DegreeMap locale={locale} sectorNames={sectorNames} />}
+      />
+
+      <Section
+        id="degrees"
+        aria-labelledby="degrees-title"
+        className="scroll-mt-16"
+      >
+        <SectionHeading
+          id="degrees-title"
+          title={t("degrees.title")}
+          description={t("degrees.description")}
+        />
+
+        <table className="mt-10 hidden w-full table-fixed text-start lg:table">
+          <caption className="sr-only">{t("degrees.title")}</caption>
+          <thead>
+            <tr>
+              <th scope="col" className="w-[28%] pb-4 text-start font-semibold">
+                {t("degrees.major")}
+              </th>
+              {sectorSlugs.map((slug) => (
+                <th
+                  key={slug}
+                  scope="col"
+                  className="px-4 pb-4 text-start text-xl font-bold"
+                >
+                  {sectorNames[slug]}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {majorFits.map((item) => (
+              <tr key={item.major.en} className="border-t border-[var(--border-color)]">
+                <th
+                  scope="row"
+                  className="py-5 pe-6 text-start align-top text-lg font-bold leading-7"
+                >
+                  {item.major[locale]}
+                </th>
+                {sectorSlugs.map((slug) => {
+                  const fit = item.fits[slug];
+
+                  return (
+                    <td key={slug} className="p-2 align-top">
+                      {fit ? (
+                        <p
+                          className={cn(
+                            "rounded-[var(--radius-lg)] px-4 py-3 leading-7",
+                            tones[slug]
+                          )}
+                        >
+                          {fit[locale]}
+                        </p>
+                      ) : (
+                        <p className="px-4 py-3 leading-7 text-[var(--text-secondary)]">
+                          {t("degrees.rare")}
+                        </p>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <div className="mt-8 lg:hidden">
+          {majorFits.map((item) => (
+            <div
+              key={item.major.en}
+              className="border-t border-[var(--border-color)] py-6"
+            >
+              <h3 className="text-xl font-bold leading-8">
+                {item.major[locale]}
+              </h3>
+              <dl className="mt-3 space-y-2">
+                {sectorSlugs.map((slug) => {
+                  const fit = item.fits[slug];
+
+                  return fit ? (
+                    <div
+                      key={slug}
+                      className={cn(
+                        "rounded-[var(--radius-lg)] px-4 py-3 leading-7",
+                        tones[slug]
+                      )}
+                    >
+                      <dt className="font-bold">{sectorNames[slug]}</dt>
+                      <dd>{fit[locale]}</dd>
+                    </div>
+                  ) : null;
+                })}
+              </dl>
             </div>
-          </Container>
-        </section>
-  
-        <section
-          aria-labelledby="industry-results-title"
-          className="py-14 sm:py-16 lg:py-20"
-        >
-          <Container size="wide">
-            <form
-              method="get"
+          ))}
+        </div>
+      </Section>
+
+      <Section background="muted" aria-labelledby="character-title">
+        <SectionHeading
+          id="character-title"
+          title={t("character.title")}
+          description={t("character.description")}
+        />
+        <div className="mt-10 space-y-5">
+          {sectorSlugs.map((slug) => (
+            <div
+              key={slug}
               className={cn(
-                "grid gap-4",
-                "rounded-[var(--radius-xl)]",
-                "border border-[var(--border-color)]",
-                "bg-[var(--background-card)]",
-                "p-5 shadow-[var(--shadow-sm)]",
-                "sm:p-6",
-                "lg:grid-cols-[minmax(0,1fr)_280px_auto]",
-                "lg:items-end"
+                "grid gap-5 rounded-[2rem] p-6 sm:p-8 lg:grid-cols-[0.65fr_1fr_1fr] lg:gap-10",
+                tones[slug]
               )}
             >
               <div>
-                <label
-                  htmlFor="industry-search"
-                  className="block text-sm font-semibold text-[var(--text-primary)]"
+                <h3 className="text-3xl font-bold">{sectorNames[slug]}</h3>
+                <Link
+                  href={`/industries/${slug}`}
+                  className="mt-2 inline-flex min-h-11 items-center rounded-[var(--radius-xs)] font-bold underline decoration-current/40 underline-offset-[6px] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
                 >
-                  {translations.searchLabel}
-                </label>
-  
-                <div className="relative mt-2">
-                  <Search
-                    aria-hidden="true"
-                    focusable="false"
-                    className="pointer-events-none absolute start-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--text-muted)]"
-                  />
-  
-                  <input
-                    id="industry-search"
-                    name="search"
-                    type="search"
-                    defaultValue={search}
-                    placeholder={
-                      translations.searchPlaceholder
-                    }
-                    className={cn(
-                      "min-h-11 w-full",
-                      "rounded-[var(--radius-md)]",
-                      "border border-[var(--border-color)]",
-                      "bg-white py-2 ps-10 pe-3",
-                      "text-[var(--text-primary)]",
-                      "placeholder:text-[var(--text-muted)]",
-                      "focus:border-[var(--color-primary)]",
-                      "focus:outline-none",
-                      "focus:ring-2",
-                      "focus:ring-[var(--color-primary-light)]"
-                    )}
-                  />
-                </div>
+                  {t("character.open")}
+                  <span className="sr-only"> {sectorNames[slug]}</span>
+                </Link>
               </div>
-  
-              <div>
-                <label
-                  htmlFor="industry-category"
-                  className="block text-sm font-semibold text-[var(--text-primary)]"
-                >
-                  {translations.categoryLabel}
-                </label>
-  
-                <select
-                  id="industry-category"
-                  name="category"
-                  defaultValue={
-                    selectedCategory ?? "all"
-                  }
-                  className={cn(
-                    "mt-2 min-h-11 w-full",
-                    "rounded-[var(--radius-md)]",
-                    "border border-[var(--border-color)]",
-                    "bg-white px-3 py-2",
-                    "text-[var(--text-primary)]",
-                    "focus:border-[var(--color-primary)]",
-                    "focus:outline-none",
-                    "focus:ring-2",
-                    "focus:ring-[var(--color-primary-light)]"
-                  )}
-                >
-                  <option value="all">
-                    {translations.allCategories}
-                  </option>
-  
-                  {categories.map((item) => (
-                    <option
-                      key={item.value}
-                      value={item.value}
-                    >
-                      {getLocalizedText(
-                        item.label,
-                        locale
-                      )}
-                    </option>
-                  ))}
-                </select>
+              <p className="text-lg leading-8">
+                {sectorCharacter[slug].choose[locale]}
+              </p>
+              <div className="leading-7">
+                <p>{sectorCharacter[slug].careful[locale]}</p>
+                <p className="mt-3">
+                  <strong>{t("character.proof")}</strong>{" "}
+                  {sectorCharacter[slug].proof[locale]}
+                </p>
               </div>
-  
-              <button
-                type="submit"
-                className={cn(
-                  "inline-flex min-h-11 items-center justify-center",
-                  "rounded-[var(--radius-md)]",
-                  "border border-[var(--color-primary)]",
-                  "bg-[var(--color-primary)] px-6",
-                  "font-semibold text-white",
-                  "transition-colors duration-200",
-                  "motion-reduce:transition-none",
-                  "hover:bg-[var(--color-primary-dark)]",
-                  "focus-visible:outline-none",
-                  "focus-visible:ring-2",
-                  "focus-visible:ring-[var(--color-primary)]",
-                  "focus-visible:ring-offset-2"
-                )}
-              >
-                {translations.submitLabel}
-              </button>
-            </form>
-  
-            <div className="mt-10 flex items-center justify-between gap-4">
-              <Typography
-                id="industry-results-title"
-                as="h2"
-                variant="heading3"
-              >
-                {translations.resultsLabel}
-              </Typography>
-  
-              <Badge variant="outline">
-                {filteredIndustries.length}
-              </Badge>
             </div>
-  
-            {filteredIndustries.length > 0 ? (
-              <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {filteredIndustries.map(
-                  (industry) => (
-                    <IndustryListingCard
-                      key={industry.id}
-                      industry={industry}
-                      locale={locale}
-                      skillsLabel={
-                        translations.skillsLabel
-                      }
-                      viewLabel={
-                        translations.viewLabel
-                      }
-                    />
-                  )
-                )}
-              </div>
-            ) : (
-              <div
-                className={cn(
-                  "mt-8 rounded-[var(--radius-xl)]",
-                  "border border-dashed border-[var(--border-color)]",
-                  "bg-[var(--background-section)]",
-                  "px-6 py-16 text-center"
-                )}
-              >
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                  <Building2
-                    aria-hidden="true"
-                    focusable="false"
-                    className="h-7 w-7"
-                  />
-                </div>
-  
-                <Typography
-                  as="h3"
-                  variant="heading4"
-                  className="mt-5"
-                >
-                  {translations.emptyTitle}
-                </Typography>
-  
-                <Typography
-                  tone="secondary"
-                  className="mx-auto mt-3 max-w-xl"
-                >
-                  {translations.emptyDescription}
-                </Typography>
-  
-                <a
-                  href={`/${locale}/industries`}
-                  className={cn(
-                    "mt-6 inline-flex min-h-11",
-                    "items-center justify-center",
-                    "rounded-[var(--radius-md)]",
-                    "border border-[var(--color-primary)]",
-                    "bg-[var(--color-primary)] px-5",
-                    "font-semibold text-white",
-                    "transition-colors duration-200",
-                    "motion-reduce:transition-none",
-                    "hover:bg-[var(--color-primary-dark)]",
-                    "focus-visible:outline-none",
-                    "focus-visible:ring-2",
-                    "focus-visible:ring-[var(--color-primary)]",
-                    "focus-visible:ring-offset-2"
-                  )}
-                >
-                  {translations.clearFiltersLabel}
-                </a>
-              </div>
-            )}
-          </Container>
-        </section>
-      </main>
-    );
-  }
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        aria-labelledby="next-title"
+        spacing="sm"
+        containerClassName="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16"
+      >
+        <SectionHeading id="next-title" title={t("next.title")} />
+        <LinkRows
+          items={(["companies", "cities", "advisor"] as const).map((key) => ({
+            href: {
+              companies: "/companies",
+              cities: "/cities",
+              advisor: "/solutions/career-consultation",
+            }[key],
+            title: t(`next.links.${key}.title`),
+            description: t(`next.links.${key}.description`),
+          }))}
+        />
+      </Section>
+
+      <FaqSection locale={locale} items={industriesFaqs} />
+
+      <CtaBand
+        locale={locale}
+        title={t("cta.title")}
+        description={t("cta.description")}
+        whatsappMessage={t("cta.whatsapp")}
+        placement="industries"
+      />
+    </main>
+  );
+}

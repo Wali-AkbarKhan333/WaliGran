@@ -1,444 +1,218 @@
-import {
-    BookOpen,
-    CalendarDays,
-    CheckCircle2,
-    Clock3,
-    Lightbulb,
-    Tags,
-    UserRound,
-  } from "lucide-react";
-  
-  import { RelatedResources } from "@/components/resources/RelatedResources";
-  import { Container } from "@/components/layout/Container";
-  import { Section } from "@/components/layout/Section";
-  import { Badge } from "@/components/ui/Badge";
-  import { ButtonLink } from "@/components/ui/Button";
-  import {
-    Card,
-    CardContent,
-    CardHeader,
-  } from "@/components/ui/Card";
-  import { Typography } from "@/components/ui/Typography";
-  import { Link } from "@/i18n/navigation";
-  import {
-    getLocalizedList,
-    getLocalizedText,
-  } from "@/lib/localization";
-  import { cn } from "@/lib/utils";
-  import type { Locale } from "@/types/common";
-  import type { Resource } from "@/types/resource";
-  
-  interface ResourceDetailTranslations {
-    breadcrumbHome: string;
-    breadcrumbResources: string;
-    readingTime: string;
-    published: string;
-    updated: string;
-    author: string;
-    keyTakeaways: string;
-    relatedResources: string;
-    relatedAction: string;
-    consultationTitle: string;
-    consultationDescription: string;
-    consultationAction: string;
-    backToResources: string;
-    disclaimer: string;
-  }
-  
-  interface ResourceDetailPageProps {
-    locale: Locale;
-    resource: Resource;
-    relatedResources: readonly Resource[];
-    translations: ResourceDetailTranslations;
-  }
-  
-  export function ResourceDetailPage({
-    locale,
-    resource,
-    relatedResources,
-    translations,
-  }: Readonly<ResourceDetailPageProps>) {
-    const publishedDate = formatDate(
-      resource.publishedAt,
-      locale
-    );
-  
-    const updatedDate = formatDate(
-      resource.updatedAt,
-      locale
-    );
-  
-    const tags = getLocalizedList(
-      resource.tags,
-      locale
-    );
-  
-    return (
-      <main>
-        <section className="border-b border-[var(--border-color)] bg-[var(--background-section)] py-14 sm:py-20 lg:py-24">
-          <Container size="wide">
-            <nav
-              aria-label="Breadcrumb"
-              className="text-sm text-[var(--text-muted)]"
+import { getTranslations } from "next-intl/server";
+
+import { CtaBand } from "@/components/page/CtaBand";
+import { FaqSection } from "@/components/page/FaqSection";
+import { GuideSections } from "@/components/page/GuideSections";
+import { LinkRows } from "@/components/page/LinkRows";
+import { PageHero } from "@/components/page/PageHero";
+import { SectionHeading } from "@/components/page/SectionHeading";
+import { SourceList } from "@/components/page/SourceList";
+import { TableOfContents } from "@/components/page/TableOfContents";
+import { Section } from "@/components/layout/Section";
+import { MarkedSheet } from "@/components/resources/MarkedSheet";
+import { ButtonLink } from "@/components/ui/Button";
+import { articleExtras } from "@/content/resources/article-extras";
+import type { Locale } from "@/types/common";
+import type { Resource } from "@/types/resource";
+
+interface ResourceDetailPageProps {
+  locale: Locale;
+  resource: Resource;
+  relatedResources: readonly Resource[];
+}
+
+export async function ResourceDetailPage({
+  locale,
+  resource,
+  relatedResources,
+}: Readonly<ResourceDetailPageProps>) {
+  const t = await getTranslations("ResourceDetail");
+  const extras = articleExtras[resource.slug];
+  const guide = resource.guide ?? [];
+  const middle = Math.ceil(guide.length / 2);
+
+  const readingTime = (minutes: number) =>
+    t("readingTime", { minutes, count: String(minutes) });
+
+  const contents = [
+    ...guide,
+    {
+      id: "key-takeaways",
+      heading: { en: t("keyTakeaways"), ar: t("keyTakeaways") },
+    },
+  ];
+
+  return (
+    <main>
+      <PageHero
+        locale={locale}
+        crumbs={[
+          { label: t("resources"), href: "/resources" },
+          {
+            label: resource.title[locale],
+            href: `/resources/${resource.slug}`,
+          },
+        ]}
+        title={resource.title[locale]}
+        description={resource.summary[locale]}
+        facts={[
+          readingTime(resource.readingTimeMinutes),
+          t("updated", { date: formatDate(resource.updatedAt, locale) }),
+        ]}
+        media={
+          extras ? <MarkedSheet locale={locale} sheet={extras.sheet} /> : null
+        }
+      />
+
+      <Section spacing="sm">
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
+          <div className="min-w-0">
+            <section
+              aria-labelledby="short-answer"
+              className="rounded-[2rem] bg-[#ffdc94] p-6 text-[#1b1304] sm:p-9"
             >
-              <ol className="flex flex-wrap items-center gap-2">
-                <li>
-                  <Link
-                    href="/"
-                    className="hover:text-[var(--color-primary)]"
-                  >
-                    {translations.breadcrumbHome}
-                  </Link>
-                </li>
-  
-                <li aria-hidden="true">/</li>
-  
-                <li>
-                  <Link
-                    href="/resources"
-                    className="hover:text-[var(--color-primary)]"
-                  >
-                    {translations.breadcrumbResources}
-                  </Link>
-                </li>
-  
-                <li aria-hidden="true">/</li>
-  
-                <li
-                  aria-current="page"
-                  className="text-[var(--text-primary)]"
+              <h2 id="short-answer" className="text-xl font-bold">
+                {t("shortAnswer")}
+              </h2>
+              <p className="mt-3 max-w-[64ch] text-pretty text-lg leading-8 sm:text-xl sm:leading-9">
+                {resource.introduction[locale]}
+              </p>
+            </section>
+
+            <details className="group mt-6 rounded-[var(--radius-lg)] border border-[var(--border-color)] px-5 lg:hidden">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-[var(--radius-xs)] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] [&::-webkit-details-marker]:hidden">
+                {t("contents")}
+                <span
+                  aria-hidden="true"
+                  className="text-2xl leading-none text-[var(--color-primary)] group-open:rotate-45"
                 >
-                  {getLocalizedText(
-                    resource.title,
-                    locale
-                  )}
-                </li>
-              </ol>
-            </nav>
-  
-            <div className="mt-8 max-w-4xl">
-              <div className="flex flex-wrap gap-2">
-                <Badge variant="primary">
-                  {getLocalizedText(
-                    resource.categoryLabel,
-                    locale
-                  )}
-                </Badge>
-  
-                <Badge variant="outline">
-                  {getLocalizedText(
-                    resource.formatLabel,
-                    locale
-                  )}
-                </Badge>
+                  +
+                </span>
+              </summary>
+              <div className="pb-4 [&_nav>p]:sr-only">
+                <TableOfContents locale={locale} sections={contents} />
               </div>
-  
-              <Typography
-                as="h1"
-                variant="heading1"
-                className="mt-6 text-balance"
-              >
-                {getLocalizedText(
-                  resource.title,
-                  locale
-                )}
-              </Typography>
-  
-              <Typography
-                variant="bodyLarge"
-                tone="secondary"
-                className="mt-5 max-w-3xl text-pretty"
-              >
-                {getLocalizedText(
-                  resource.summary,
-                  locale
-                )}
-              </Typography>
-  
-              <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[var(--text-muted)]">
-                <MetaItem
-                  icon={Clock3}
-                  label={`${resource.readingTimeMinutes} ${translations.readingTime}`}
-                />
-  
-                <MetaItem
-                  icon={CalendarDays}
-                  label={`${translations.published}: ${publishedDate}`}
-                />
-  
-                <MetaItem
-                  icon={UserRound}
-                  label={`${translations.author}: ${getLocalizedText(
-                    resource.author.name,
-                    locale
-                  )}`}
-                />
-              </div>
-            </div>
-          </Container>
-        </section>
-  
-        <Section>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_330px]">
-            <article className="min-w-0">
-              <Typography
-                variant="bodyLarge"
-                tone="secondary"
-                className="text-lg leading-8"
-              >
-                {getLocalizedText(
-                  resource.introduction,
-                  locale
-                )}
-              </Typography>
-  
-              <div className="mt-10 space-y-10">
-                {resource.sections.map((section) => (
-                  <section
-                    key={section.id}
-                    aria-labelledby={`${section.id}-title`}
-                  >
-                    <Typography
-                      id={`${section.id}-title`}
-                      as="h2"
-                      variant="heading3"
-                    >
-                      {getLocalizedText(
-                        section.heading,
-                        locale
-                      )}
-                    </Typography>
-  
-                    <Typography
-                      tone="secondary"
-                      className="mt-4 text-lg leading-8"
-                    >
-                      {getLocalizedText(
-                        section.content,
-                        locale
-                      )}
-                    </Typography>
-                  </section>
-                ))}
-              </div>
-  
-              <section
-                aria-labelledby="resource-takeaways-title"
-                className="mt-12"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                    <Lightbulb
-                      aria-hidden="true"
-                      focusable="false"
-                      className="h-5 w-5"
-                    />
+            </details>
+
+            <article className="mt-14">
+              <GuideSections locale={locale} sections={guide.slice(0, middle)} />
+
+              {extras ? (
+                <aside className="my-14 grid gap-6 rounded-[2rem] bg-[#cfe5f6] p-6 text-[#0b2740] sm:p-9">
+                  <div>
+                    <p className="text-balance text-2xl font-bold leading-snug">
+                      {extras.service.title[locale]}
+                    </p>
+                    <p className="mt-3 max-w-[60ch] text-lg leading-8">
+                      {extras.service.text[locale]}
+                    </p>
                   </div>
-  
-                  <Typography
-                    id="resource-takeaways-title"
-                    as="h2"
-                    variant="heading3"
-                  >
-                    {translations.keyTakeaways}
-                  </Typography>
-                </div>
-  
-                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {getLocalizedList(
-                    resource.keyTakeaways,
-                    locale
-                  ).map((takeaway) => (
-                    <li
-                      key={takeaway}
-                      className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-[var(--border-color)] bg-white p-4"
+                  <div>
+                    <ButtonLink
+                      href={extras.service.href}
+                      className="h-auto min-h-12 py-2 text-center"
                     >
-                      <CheckCircle2
+                      {extras.service.label[locale]}
+                    </ButtonLink>
+                  </div>
+                </aside>
+              ) : null}
+
+              <GuideSections locale={locale} sections={guide.slice(middle)} />
+
+              <section
+                aria-labelledby="key-takeaways"
+                className="mt-14 rounded-[2rem] bg-[#c5e8d5] p-6 text-[#0c2b1d] sm:p-9"
+              >
+                <h2
+                  id="key-takeaways"
+                  className="scroll-mt-28 text-2xl font-bold"
+                >
+                  {t("keyTakeaways")}
+                </h2>
+                <ul className="mt-5 space-y-3 text-lg leading-8">
+                  {resource.keyTakeaways[locale].map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <svg
                         aria-hidden="true"
-                        focusable="false"
-                        className="mt-0.5 h-5 w-5 shrink-0 text-[var(--color-success)]"
-                      />
-  
-                      <span>{takeaway}</span>
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="mt-1 h-6 w-6 shrink-0"
+                      >
+                        <path
+                          d="M4 13 L 10 19 L 21 5"
+                          stroke="currentColor"
+                          strokeWidth="3"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </section>
-  
-              <section
-                aria-labelledby="related-resources-title"
-                className="mt-12"
-              >
-                <Typography
-                  id="related-resources-title"
-                  as="h2"
-                  variant="heading3"
-                >
-                  {translations.relatedResources}
-                </Typography>
-  
-                <div className="mt-6">
-                  <RelatedResources
-                    locale={locale}
-                    resources={relatedResources}
-                    actionLabel={
-                      translations.relatedAction
-                    }
-                  />
-                </div>
-              </section>
             </article>
-  
-            <aside className="space-y-6">
-              <Card variant="elevated">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <Tags
-                      aria-hidden="true"
-                      focusable="false"
-                      className="h-5 w-5 text-[var(--color-primary)]"
-                    />
-  
-                    <Typography
-                      as="h2"
-                      variant="heading4"
-                    >
-                      {getLocalizedText(
-                        resource.categoryLabel,
-                        locale
-                      )}
-                    </Typography>
-                  </div>
-                </CardHeader>
-  
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
-                    {tags.map((tag) => (
-                      <Badge
-                        key={tag}
-                        variant="default"
-                        size="sm"
-                      >
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-  
-                  <dl className="mt-6 space-y-4 text-sm">
-                    <div>
-                      <dt className="font-medium text-[var(--text-muted)]">
-                        {translations.author}
-                      </dt>
-  
-                      <dd className="mt-1 text-[var(--text-primary)]">
-                        {getLocalizedText(
-                          resource.author.name,
-                          locale
-                        )}
-                      </dd>
-                    </div>
-  
-                    <div>
-                      <dt className="font-medium text-[var(--text-muted)]">
-                        {translations.updated}
-                      </dt>
-  
-                      <dd className="mt-1 text-[var(--text-primary)]">
-                        {updatedDate}
-                      </dd>
-                    </div>
-                  </dl>
-                </CardContent>
-              </Card>
-  
-              <Card
-                variant="elevated"
-                className="bg-[var(--color-primary)] text-white"
-              >
-                <CardHeader>
-                  <Typography
-                    as="h2"
-                    variant="heading4"
-                    tone="inverse"
-                  >
-                    {translations.consultationTitle}
-                  </Typography>
-                </CardHeader>
-  
-                <CardContent>
-                  <Typography
-                    tone="inverse"
-                    className="text-white/80"
-                  >
-                    {translations.consultationDescription}
-                  </Typography>
-                </CardContent>
-  
-                <div className="mt-6">
-                  <ButtonLink
-                    href="/consultation"
-                    variant="secondary"
-                    fullWidth
-                  >
-                    {translations.consultationAction}
-                  </ButtonLink>
-                </div>
-              </Card>
-  
-              <ButtonLink
-                href="/resources"
-                variant="outline"
-                fullWidth
-              >
-                {translations.backToResources}
-              </ButtonLink>
-  
-              <Typography
-                variant="bodySmall"
-                tone="muted"
-                className="leading-6"
-              >
-                {translations.disclaimer}
-              </Typography>
-            </aside>
+
+            <div className="mt-12 grid gap-8 border-t border-[var(--border-color)] pt-8 sm:grid-cols-2">
+              <SourceList locale={locale} sources={resource.sources ?? []} />
+              <div className="leading-7 text-[var(--text-secondary)]">
+                <p className="font-bold text-[var(--text-primary)]">
+                  {resource.author.name[locale]}
+                </p>
+                <p className="mt-2">
+                  {t("published", {
+                    date: formatDate(resource.publishedAt, locale),
+                  })}
+                </p>
+                <p className="mt-2">{t("disclaimer")}</p>
+              </div>
+            </div>
+          </div>
+
+          <aside className="hidden lg:block">
+            <div className="sticky top-24 max-h-[calc(100svh-7rem)] overflow-y-auto pe-1">
+              <TableOfContents locale={locale} sections={contents} />
+            </div>
+          </aside>
+        </div>
+      </Section>
+
+      <FaqSection locale={locale} items={resource.faqs ?? []} />
+
+      {relatedResources.length > 0 ? (
+        <Section spacing="sm" aria-labelledby="related-guides">
+          <SectionHeading id="related-guides" title={t("related")} />
+          <div className="mt-8">
+            <LinkRows
+              items={relatedResources.map((item) => ({
+                href: `/resources/${item.slug}`,
+                title: item.title[locale],
+                description: item.summary[locale],
+                meta: readingTime(item.readingTimeMinutes),
+              }))}
+            />
           </div>
         </Section>
-      </main>
-    );
-  }
-  
-  interface MetaItemProps {
-    icon: typeof Clock3;
-    label: string;
-  }
-  
-  function MetaItem({
-    icon: Icon,
-    label,
-  }: Readonly<MetaItemProps>) {
-    return (
-      <div className="flex items-center gap-2">
-        <Icon
-          aria-hidden="true"
-          focusable="false"
-          className="h-4 w-4 shrink-0"
+      ) : null}
+
+      {extras ? (
+        <CtaBand
+          locale={locale}
+          title={extras.cta.title[locale]}
+          description={extras.cta.description[locale]}
+          whatsappMessage={extras.cta.whatsapp[locale]}
+          placement={`resource-${resource.slug}`}
         />
-  
-        <span>{label}</span>
-      </div>
-    );
-  }
-  
-  function formatDate(
-    value: string,
-    locale: Locale
-  ): string {
-    return new Intl.DateTimeFormat(
-      locale === "ar" ? "ar-SA" : "en-SA",
-      {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      }
-    ).format(new Date(value));
-  }
+      ) : null}
+    </main>
+  );
+}
+
+/** Gregorian dates and Western digits in both languages. */
+function formatDate(value: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(
+    locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB",
+    { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }
+  ).format(new Date(value));
+}

@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 
 import { CareerPathDetailPage } from "@/components/careers/CareerPathDetailPage";
-import {
-  careerPathRepository,
-} from "@/data/repositories";
+import { careerPathDetails } from "@/content/career-paths/details";
+import { careerPathRepository } from "@/data/repositories";
 import {
   getLocalizedList,
   getLocalizedText,
@@ -175,19 +171,11 @@ export default async function CareerPathRoute({
   const careerPath =
     await careerPathRepository.getBySlug(slug);
 
-  if (!careerPath) {
+  const details = careerPathDetails[slug];
+
+  if (!careerPath || !details) {
     notFound();
   }
-
-  const relatedCareerPaths =
-    await careerPathRepository.getRelated(
-      careerPath.id,
-      3
-    );
-
-  const t = await getTranslations(
-    "CareerPathDetail"
-  );
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
@@ -245,58 +233,7 @@ export default async function CareerPathRoute({
       <CareerPathDetailPage
         locale={currentLocale}
         careerPath={careerPath}
-        relatedCareerPaths={
-          relatedCareerPaths
-        }
-        translations={{
-          breadcrumbHome: t(
-            "breadcrumb.home"
-          ),
-          breadcrumbCareers: t(
-            "breadcrumb.careers"
-          ),
-          overview: t("sections.overview"),
-          responsibilities: t(
-            "sections.responsibilities"
-          ),
-          skills: t("sections.skills"),
-          technicalSkills: t(
-            "sections.technicalSkills"
-          ),
-          professionalSkills: t(
-            "sections.professionalSkills"
-          ),
-          qualifications: t(
-            "sections.qualifications"
-          ),
-          required: t("labels.required"),
-          useful: t("labels.useful"),
-          certifications: t(
-            "sections.certifications"
-          ),
-          workEnvironment: t(
-            "sections.workEnvironment"
-          ),
-          progression: t(
-            "sections.progression"
-          ),
-          relatedCareers: t(
-            "sections.relatedCareers"
-          ),
-          relatedCareerAction: t(
-            "actions.viewRelated"
-          ),
-          consultationTitle: t(
-            "consultation.title"
-          ),
-          consultationDescription: t(
-            "consultation.description"
-          ),
-          consultationAction: t(
-            "consultation.action"
-          ),
-          disclaimer: t("disclaimer"),
-        }}
+        details={details}
       />
     </>
   );

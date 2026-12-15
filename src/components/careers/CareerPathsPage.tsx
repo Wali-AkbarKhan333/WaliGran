@@ -1,321 +1,227 @@
+import { getTranslations } from "next-intl/server";
+
+import { Section } from "@/components/layout/Section";
+import { CtaBand } from "@/components/page/CtaBand";
+import { FaqSection } from "@/components/page/FaqSection";
+import { LinkRows } from "@/components/page/LinkRows";
+import { PageHero } from "@/components/page/PageHero";
+import { SectionHeading } from "@/components/page/SectionHeading";
+import { ButtonLink } from "@/components/ui/Button";
 import {
-    Compass,
-    Search,
-  } from "lucide-react";
-  
-  import { CareerPathListingCard } from "@/components/careers/CareerPathListingCard";
-  import { Container } from "@/components/layout/Container";
-  import { Badge } from "@/components/ui/Badge";
-  import { Typography } from "@/components/ui/Typography";
-  import { RevealOnScroll } from "@/components/common/RevealOnScroll";
-  import type {
-    CareerPathQuery,
-  } from "@/data/repositories";
-  import {
-    careerPathRepository,
-  } from "@/data/repositories";
-  import {
-    getLocalizedText,
-  } from "@/lib/localization";
-  import { cn } from "@/lib/utils";
-  import type { Locale } from "@/types/common";
-  
-  interface CareerPathsPageProps {
-    locale: Locale;
-    search?: string;
-    family?: string;
-    translations: {
-      eyebrow: string;
-      title: string;
-      description: string;
-      searchLabel: string;
-      searchPlaceholder: string;
-      familyLabel: string;
-      allFamilies: string;
-      submitLabel: string;
-      resultsLabel: string;
-      skillsLabel: string;
-      viewLabel: string;
-      emptyTitle: string;
-      emptyDescription: string;
-      clearFiltersLabel: string;
-    };
-  }
-  
-  export async function CareerPathsPage({
-    locale,
-    search,
-    family,
-    translations,
-  }: Readonly<CareerPathsPageProps>) {
-    const allCareerPaths =
-      await careerPathRepository.getAll();
-  
-    const query: CareerPathQuery = {
-      search,
-      careerFamilyId:
-        family && family !== "all"
-          ? family
-          : undefined,
-    };
-  
-    const filteredCareerPaths =
-      await careerPathRepository.getAll(query);
-  
-    const families = Array.from(
-      new Map(
-        allCareerPaths.map((careerPath) => [
-          careerPath.careerFamily.id,
-          careerPath.careerFamily,
-        ])
-      ).values()
-    );
-  
-    return (
-      <main>
-        <section
-          className={cn(
-            "border-b border-[var(--border-color)]",
-            "bg-[var(--background-section)]",
-            "py-16 sm:py-20 lg:py-24"
-          )}
-        >
-          <Container size="wide">
-            <div className="max-w-3xl">
-              <Badge variant="primary">
-                {translations.eyebrow}
-              </Badge>
-  
-              <Typography
-                as="h1"
-                variant="heading1"
-                className="mt-5 text-balance"
-              >
-                {translations.title}
-              </Typography>
-  
-              <Typography
-                variant="bodyLarge"
-                tone="secondary"
-                className="mt-5 text-pretty"
-              >
-                {translations.description}
-              </Typography>
-            </div>
-          </Container>
-        </section>
-  
-        <section
-          aria-labelledby="career-path-results-title"
-          className="py-14 sm:py-16 lg:py-20"
-        >
-          <Container size="wide">
-            <form
-              method="get"
-              className={cn(
-                "grid gap-4",
-                "rounded-[var(--radius-xl)]",
-                "border border-[var(--border-color)]",
-                "bg-[var(--background-card)]",
-                "p-5 shadow-[var(--shadow-sm)]",
-                "sm:p-6",
-                "lg:grid-cols-[1fr_280px_auto]",
-                "lg:items-end"
-              )}
-            >
-              <div>
-                <label
-                  htmlFor="career-search"
-                  className="block text-sm font-semibold text-[var(--text-primary)]"
-                >
-                  {translations.searchLabel}
-                </label>
-  
-                <div className="relative mt-2">
-                  <Search
-                    aria-hidden="true"
-                    focusable="false"
-                    className="pointer-events-none absolute start-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--text-muted)]"
-                  />
-  
-                  <input
-                    id="career-search"
-                    name="search"
-                    type="search"
-                    defaultValue={search}
-                    placeholder={
-                      translations.searchPlaceholder
-                    }
-                    className={cn(
-                      "min-h-11 w-full",
-                      "rounded-[var(--radius-md)]",
-                      "border border-[var(--border-color)]",
-                      "bg-white py-2 ps-10 pe-3",
-                      "text-[var(--text-primary)]",
-                      "placeholder:text-[var(--text-muted)]",
-                      "focus:border-[var(--color-primary)]",
-                      "focus:outline-none",
-                      "focus:ring-2",
-                      "focus:ring-[var(--color-primary-light)]"
-                    )}
-                  />
-                </div>
-              </div>
-  
-              <div>
-                <label
-                  htmlFor="career-family"
-                  className="block text-sm font-semibold text-[var(--text-primary)]"
-                >
-                  {translations.familyLabel}
-                </label>
-  
-                <select
-                  id="career-family"
-                  name="family"
-                  defaultValue={family ?? "all"}
+  careerComparisons,
+  careerPathsFaqs,
+  comparisonRows,
+} from "@/content/career-paths/comparison";
+import { careerPathRepository } from "@/data/repositories";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+import type { Locale } from "@/types/common";
+
+const tones = [
+  "bg-[#cfe5f6] text-[#0b2740]",
+  "bg-[#ffdc94] text-[#1b1304]",
+  "bg-[#c5e8d5] text-[#0c2b1d]",
+] as const;
+
+export async function CareerPathsPage({
+  locale,
+}: Readonly<{ locale: Locale }>) {
+  const t = await getTranslations("CareerPaths");
+  const published = await careerPathRepository.getAll();
+  const paths = careerComparisons.flatMap((comparison) => {
+    const careerPath = published.find((item) => item.slug === comparison.slug);
+
+    return careerPath
+      ? [{ ...comparison, title: careerPath.title[locale] }]
+      : [];
+  });
+
+  return (
+    <main>
+      <PageHero
+        locale={locale}
+        crumbs={[{ label: t("hero.crumb"), href: "/career-paths" }]}
+        title={t("hero.title")}
+        description={t("hero.description")}
+        actions={
+          <>
+            <ButtonLink href="#compare" variant="accent" size="lg">
+              {t("hero.compare")}
+            </ButtonLink>
+            <ButtonLink href="/tools/career-match" variant="onDark" size="lg">
+              {t("hero.match")}
+            </ButtonLink>
+          </>
+        }
+        media={
+          <div className="mx-auto max-w-xl">
+            <p className="rounded-[2rem] rounded-es-none bg-white p-6 text-xl font-bold leading-8 text-[#14283c]">
+              {t("hero.problem")}
+            </p>
+            <ul className="mt-4 space-y-3">
+              {paths.map((path, index) => (
+                <li
+                  key={path.slug}
                   className={cn(
-                    "mt-2 min-h-11 w-full",
-                    "rounded-[var(--radius-md)]",
-                    "border border-[var(--border-color)]",
-                    "bg-white px-3 py-2",
-                    "text-[var(--text-primary)]",
-                    "focus:border-[var(--color-primary)]",
-                    "focus:outline-none",
-                    "focus:ring-2",
-                    "focus:ring-[var(--color-primary-light)]"
+                    "rounded-[var(--radius-2xl)] p-5",
+                    tones[index],
+                    index === 1 && "lg:ms-6",
+                    index === 2 && "lg:ms-12"
                   )}
                 >
-                  <option value="all">
-                    {translations.allFamilies}
-                  </option>
-  
-                  {families.map((careerFamily) => (
-                    <option
-                      key={careerFamily.id}
-                      value={careerFamily.id}
-                    >
-                      {getLocalizedText(
-                        careerFamily.name,
-                        locale
-                      )}
-                    </option>
-                  ))}
-                </select>
-              </div>
-  
-              <button
-                type="submit"
-                className={cn(
-                  "inline-flex min-h-11 items-center justify-center",
-                  "rounded-[var(--radius-md)]",
-                  "border border-[var(--color-primary)]",
-                  "bg-[var(--color-primary)] px-6",
-                  "font-semibold text-white",
-                  "transition-colors duration-200",
-                  "motion-reduce:transition-none",
-                  "hover:bg-[var(--color-primary-dark)]",
-                  "focus-visible:outline-none",
-                  "focus-visible:ring-2",
-                  "focus-visible:ring-[var(--color-primary)]",
-                  "focus-visible:ring-offset-2"
-                )}
-              >
-                {translations.submitLabel}
-              </button>
-            </form>
-  
-            <div className="mt-10 flex items-center justify-between gap-4">
-              <Typography
-                id="career-path-results-title"
-                as="h2"
-                variant="heading3"
-              >
-                {translations.resultsLabel}
-              </Typography>
-  
-              <Badge variant="outline">
-                {filteredCareerPaths.length}
-              </Badge>
-            </div>
-  
-            {filteredCareerPaths.length > 0 ? (
-              <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {filteredCareerPaths.map(
-  (careerPath, index) => (
-    <RevealOnScroll
-      key={careerPath.id}
-      delay={(index % 3) * 100}
-      className="h-full"
-    >
-      <CareerPathListingCard
-        careerPath={careerPath}
-        locale={locale}
-        skillsLabel={
-          translations.skillsLabel
-        }
-        viewLabel={
-          translations.viewLabel
+                  <p className="font-bold">{path.title}</p>
+                  <p className="mt-1 leading-7">{path.response[locale]}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         }
       />
-    </RevealOnScroll>
-  )
-)}
-              </div>
-            ) : (
-              <div
-                className={cn(
-                  "mt-8 rounded-[var(--radius-xl)]",
-                  "border border-dashed border-[var(--border-color)]",
-                  "bg-[var(--background-section)]",
-                  "px-6 py-16 text-center"
-                )}
-              >
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-                  <Compass
-                    aria-hidden="true"
-                    focusable="false"
-                    className="h-7 w-7"
-                  />
-                </div>
-  
-                <Typography
-                  as="h3"
-                  variant="heading4"
-                  className="mt-5"
-                >
-                  {translations.emptyTitle}
-                </Typography>
-  
-                <Typography
-                  tone="secondary"
-                  className="mx-auto mt-3 max-w-xl"
-                >
-                  {translations.emptyDescription}
-                </Typography>
-  
-                <a
-                  href={`/${locale}/career-paths`}
-                  className={cn(
-                    "mt-6 inline-flex min-h-11",
-                    "items-center justify-center",
-                    "rounded-[var(--radius-md)]",
-                    "border border-[var(--color-primary)]",
-                    "bg-[var(--color-primary)] px-5",
-                    "font-semibold text-white",
-                    "hover:bg-[var(--color-primary-dark)]",
-                    "focus-visible:outline-none",
-                    "focus-visible:ring-2",
-                    "focus-visible:ring-[var(--color-primary)]",
-                    "focus-visible:ring-offset-2"
-                  )}
-                >
-                  {translations.clearFiltersLabel}
-                </a>
-              </div>
-            )}
-          </Container>
-        </section>
-      </main>
-    );
-  }
+
+      <Section id="compare" aria-labelledby="compare-title" className="scroll-mt-16">
+        <SectionHeading
+          id="compare-title"
+          title={t("compare.title")}
+          description={t("compare.description")}
+        />
+
+        {/* Wide screens: one table, so rows can be read across. */}
+        <div className="-mx-3 mt-10 hidden lg:block">
+          <table className="w-full table-fixed border-separate border-spacing-x-3 border-spacing-y-0 text-start">
+            <caption className="sr-only">{t("compare.title")}</caption>
+            <thead>
+              <tr>
+                <td className="w-[19%]" />
+                {paths.map((path, index) => (
+                  <th
+                    key={path.slug}
+                    scope="col"
+                    className={cn(
+                      "rounded-t-[2rem] px-6 pb-4 pt-7 text-start align-bottom text-2xl font-bold",
+                      tones[index]
+                    )}
+                  >
+                    {path.title}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {comparisonRows.map((row) => (
+                <tr key={row.key}>
+                  <th
+                    scope="row"
+                    className="border-t border-[var(--border-color)] py-4 pe-4 text-start align-top font-semibold leading-7"
+                  >
+                    {row.label[locale]}
+                  </th>
+                  {paths.map((path, index) => (
+                    <td
+                      key={path.slug}
+                      className={cn(
+                        "border-t border-black/10 px-6 py-4 align-top leading-7",
+                        tones[index]
+                      )}
+                    >
+                      {path.cells[row.key][locale]}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+              <tr>
+                <td />
+                {paths.map((path, index) => (
+                  <td
+                    key={path.slug}
+                    className={cn(
+                      "rounded-b-[2rem] border-t border-black/10 px-6 pb-5 pt-2",
+                      tones[index]
+                    )}
+                  >
+                    <PathLink slug={path.slug} label={t("compare.open")} title={path.title} />
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        {/* Small screens: one panel per path. */}
+        <div className="mt-8 space-y-5 lg:hidden">
+          {paths.map((path, index) => (
+            <div
+              key={path.slug}
+              className={cn("rounded-[2rem] p-6", tones[index])}
+            >
+              <h3 className="text-2xl font-bold">{path.title}</h3>
+              <dl className="mt-3">
+                {comparisonRows.map((row) => (
+                  <div key={row.key} className="border-t border-black/10 py-3">
+                    <dt className="font-semibold">{row.label[locale]}</dt>
+                    <dd className="mt-0.5 leading-7">
+                      {path.cells[row.key][locale]}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <PathLink slug={path.slug} label={t("compare.open")} title={path.title} />
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        aria-labelledby="unsure-title"
+        background="muted"
+        spacing="sm"
+        containerClassName="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16"
+      >
+        <SectionHeading
+          id="unsure-title"
+          title={t("unsure.title")}
+          description={t("unsure.description")}
+        />
+        <LinkRows
+          items={(["match", "skills", "advisor", "industries"] as const).map(
+            (key) => ({
+              href: {
+                match: "/tools/career-match",
+                skills: "/tools/skills-gap",
+                advisor: "/solutions/career-consultation",
+                industries: "/industries",
+              }[key],
+              title: t(`unsure.links.${key}.title`),
+              description: t(`unsure.links.${key}.description`),
+            })
+          )}
+        />
+      </Section>
+
+      <FaqSection locale={locale} items={careerPathsFaqs} />
+
+      <CtaBand
+        locale={locale}
+        title={t("cta.title")}
+        description={t("cta.description")}
+        whatsappMessage={t("cta.whatsapp")}
+        placement="career-paths"
+      />
+    </main>
+  );
+}
+
+function PathLink({
+  slug,
+  label,
+  title,
+}: Readonly<{ slug: string; label: string; title: string }>) {
+  return (
+    <Link
+      href={`/career-paths/${slug}`}
+      className="inline-flex min-h-11 items-center rounded-[var(--radius-xs)] font-bold underline decoration-current/40 underline-offset-[6px] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+    >
+      {label}
+      <span className="sr-only"> {title}</span>
+    </Link>
+  );
+}

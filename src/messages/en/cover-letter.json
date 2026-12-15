@@ -1,60 +1,93 @@
 {
   "CoverLetterBuilder": {
-    "form": {
-      "title": "Build a targeted cover letter",
-      "description": "Provide accurate details about your background, achievements, motivation, and target job. The generated letter should be reviewed and customized before submission.",
-      "applicantName": "Your full name",
-      "applicantNamePlaceholder": "Enter your full name",
-      "targetRole": "Target role",
-      "targetRolePlaceholder": "For example: Software Engineer",
-      "companyName": "Company name",
-      "companyNamePlaceholder": "Enter the employer or organization name",
-      "experienceLevel": "Experience level",
-      "tone": "Writing tone",
-      "professionalSummary": "Professional background",
-      "professionalSummaryPlaceholder": "Summarize your education, experience, specialization, and professional direction.",
-      "keySkills": "Relevant skills",
-      "keySkillsPlaceholder": "List the skills most relevant to the target role.",
-      "achievements": "Strongest achievements",
-      "achievementsPlaceholder": "Describe projects, results, responsibilities, measurable achievements, or practical evidence.",
-      "motivation": "Why you want this opportunity",
-      "motivationPlaceholder": "Explain why the role, company, industry, or work is relevant to your goals.",
-      "jobDescription": "Target job description",
-      "jobDescriptionPlaceholder": "Optional: paste the job description to improve terminology alignment."
+    "hero": {
+      "title": "Free cover letter builder",
+      "description": "Finish four sentences about yourself and get a complete letter you can edit and copy. For an Arabic letter, switch the site to Arabic."
     },
-    "experience": {
-      "student": "Student",
-      "graduate": "Graduate",
-      "junior": "Junior professional",
-      "midLevel": "Mid-level professional",
-      "senior": "Senior professional"
+    "recipe": {
+      "title": "The yellow parts come from you",
+      "labels": [
+        "Through my academic background, projects, and early professional development, I have developed experience in ",
+        "what you studied or did",
+        ". My relevant capabilities include ",
+        "your skills",
+        ". A key example of my practical contribution is ",
+        "your best example",
+        ". I am particularly interested in this opportunity because ",
+        "your reason",
+        "."
+      ],
+      "note": "The rest is fixed wording, so change it where it does not sound like you."
+    },
+    "form": {
+      "jobTitle": "The job",
+      "backgroundTitle": "What you bring",
+      "reasonTitle": "Your proof and your reason",
+      "sentenceHelp": "Finish each sentence. Your words go into the letter as you type them.",
+      "tone": "Opening style",
+      "advertWords": "Key terms from the ad",
+      "advertWordsPlaceholder": "SQL, Power BI, monthly reporting",
+      "advertWordsHint": "Separate them with commas. We only check whether the letter mentions them.",
+      "requiredError": "Fill this in to continue.",
+      "detailError": "Write at least 20 characters so the sentence says something specific.",
+      "submit": "Build my letter",
+      "busy": "Writing the draft"
+    },
+    "fields": {
+      "applicantName": { "label": "Your full name", "placeholder": "" },
+      "targetRole": { "label": "Job title", "placeholder": "Junior data analyst" },
+      "companyName": { "label": "Company name", "placeholder": "" },
+      "professionalSummary": {
+        "label": "I have developed experience in …",
+        "placeholder": "analysing sales data during my statistics degree and a summer internship"
+      },
+      "keySkills": {
+        "label": "My relevant capabilities include …",
+        "placeholder": "SQL, Excel dashboards and presenting results to people outside the team"
+      },
+      "achievements": {
+        "label": "A key example of my practical contribution is …",
+        "placeholder": "a graduation project that cleaned 12,000 records and cut report time by half"
+      },
+      "motivation": {
+        "label": "I am particularly interested in this opportunity because …",
+        "placeholder": "the role works with delivery data, which was the subject of my project"
+      }
     },
     "tones": {
-      "professional": "Professional",
+      "professional": "Formal",
       "confident": "Confident",
-      "concise": "Concise",
-      "enthusiastic": "Enthusiastic"
-    },
-    "actions": {
-      "generate": "Generate cover letter",
-      "generating": "Generating letter",
-      "copy": "Copy letter",
-      "copied": "Copied",
-      "restart": "Create another letter"
-    },
-    "validation": {
-      "required": "Complete all required fields before generating the letter.",
-      "minimumDetail": "Provide at least 20 characters in each background, skills, achievement, and motivation field.",
-      "requestError": "The cover letter could not be generated. Review your information and try again."
+      "concise": "Short",
+      "enthusiastic": "Warm"
     },
     "result": {
-      "title": "Your generated cover letter",
-      "wordCount": "Word count",
-      "generatedLetter": "Cover letter",
-      "matchedKeywords": "Included job keywords",
-      "missingKeywords": "Potentially missing job keywords",
-      "recommendations": "Review before submitting",
-      "noKeywords": "No job-description keywords were identified."
+      "title": "Your draft is ready to edit",
+      "description": "Change anything in the box, then copy it. Nothing is saved, so copy the letter before you leave the page.",
+      "letter": "Your letter",
+      "copy": "Copy the letter",
+      "copied": "Copied",
+      "copyFailed": "Your browser blocked copying. Select the text and copy it yourself.",
+      "words": "words",
+      "checksTitle": "Before you send it",
+      "checks": [
+        "Replace \"Dear Hiring Manager\" with a name if the ad or the company site gives one.",
+        "Add one fact about the company that shows you read about it.",
+        "Read it aloud. Rewrite any sentence you would not say in an interview.",
+        "Check the company name and job title. They are the mistakes people notice first."
+      ],
+      "missingTitle": "Key terms not in the letter yet",
+      "missingEmpty": "The letter mentions every term you listed."
+    },
+    "next": {
+      "title": "Want a letter that does not read like a template?",
+      "text": "We write cover letters around your real experience and the exact job you are applying for.",
+      "action": "See cover letter writing",
+      "alternative": "Or check the CV you will send with it"
+    },
+    "cta": {
+      "title": "Applying for something that matters to you?",
+      "description": "Send us the job ad and your CV. We will help you decide what the letter should say and what it should leave out.",
+      "whatsapp": "Hello, I drafted a cover letter with your free tool and I would like help improving it."
     }
   }
 }

@@ -1,55 +1,54 @@
 {
   "Cities": {
     "metadata": {
-      "title": "Career Opportunities by City in Saudi Arabia | Wali Gran",
-      "description": "Explore career opportunities by city in Saudi Arabia for students and graduates. Compare major industries, employers, skills, work environments, and career considerations."
+      "title": "Jobs by City in Saudi Arabia: Where to Look | Wali Gran",
+      "description": "Riyadh, Jeddah or the Eastern Province? Match your major to the city with the right employers, then see the work areas, roles and search steps."
     },
+    "breadcrumb": "Cities",
     "hero": {
-      "eyebrow": "City career guides",
-      "title": "Explore Career Opportunities by City in Saudi Arabia",
-      "description": "Compare major industries, employers, career areas, commonly valued skills, work environments, and practical considerations across Saudi cities."
+      "title": "Which Saudi city should you look for work in?",
+      "description": "Start with what you studied, not with where the crowd is going. Match your field to a city, then open its guide for the work areas, employers and search steps.",
+      "action": "Book a consultation"
     },
-    "filters": {
-      "searchLabel": "Search cities",
-      "searchPlaceholder": "Search by city, industry, skill, or career area",
-      "regionLabel": "Region",
-      "allRegions": "All regions",
-      "submit": "Apply filters"
+    "map": {
+      "label": "Simplified map of Saudi Arabia with Jeddah on the west coast, Riyadh in the centre and Dammam on the east coast.",
+      "note": "Simplified outline for city positions only."
     },
-    "results": {
-      "title": "Available city guides"
+    "fields": {
+      "title": "Start from your field",
+      "description": "A first and a second choice for each group of majors, based on where the employers are.",
+      "columns": {
+        "field": "Your field",
+        "first": "Try first",
+        "reason": "Why",
+        "second": "Then try"
+      },
+      "cities": {
+        "riyadh": "Riyadh",
+        "jeddah": "Jeddah",
+        "dammam": "Eastern Province"
+      }
     },
-    "cards": {
-      "careerAreas": "Major career areas",
-      "skills": "Commonly valued skills",
-      "view": "Explore city"
+    "guides": {
+      "title": "Open a city guide",
+      "areas": "Work areas covered",
+      "actions": {
+        "riyadh": "Riyadh guide",
+        "jeddah": "Jeddah guide",
+        "dammam": "Eastern Province guide"
+      }
     },
-    "empty": {
-      "title": "No cities found",
-      "description": "No published city guides match the current search and region filters.",
-      "clearFilters": "Clear filters"
+    "cta": {
+      "title": "Choose the city, then let us help with the applications",
+      "description": "Tell us your major and where you can live. We help you set targets, and can find jobs, tailor your CV and apply after you approve each one.",
+      "whatsapp": "Hello, I need help choosing which Saudi city to look for a job in."
     }
   },
   "CityDetail": {
-    "breadcrumb": {
-      "home": "Home",
-      "cities": "Cities"
-    },
-    "sections": {
-      "overview": "City career overview",
-      "careerAreas": "Major career areas",
-      "considerations": "Professional and living considerations",
-      "commonSkills": "Commonly valued skills",
-      "workEnvironments": "Typical work environments"
-    },
-    "actions": {
-      "backToCities": "View all city guides"
-    },
-    "consultation": {
-      "title": "Considering a career move?",
-      "description": "A structured career consultation can help you compare locations, industries, opportunities, and development requirements before making a decision.",
-      "action": "Book a Consultation"
-    },
-    "disclaimer": "City and employment information is provided for general career-planning purposes. Opportunities, costs, requirements, and market conditions may change over time."
+    "cities": "Cities",
+    "primaryAction": "Book a consultation",
+    "secondaryAction": "Have us apply for you",
+    "mapNote": "Simplified map. Positions are approximate.",
+    "fit": "Good for:"
   }
 }

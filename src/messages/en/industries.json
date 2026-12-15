@@ -1,54 +1,58 @@
 {
   "Industries": {
     "metadata": {
-      "title": "Industries & Career Opportunities in Saudi Arabia | Wali Gran",
-      "description": "Explore major industries in Saudi Arabia for students, graduates, and professionals. Compare career areas, industry trends, valued skills, work environments, and professional opportunities."
+      "title": "Which Sector Fits Your Degree in Saudi Arabia? | Wali Gran",
+      "description": "Match your degree to technology, energy or finance in Saudi Arabia. See typical first jobs in each sector, who it suits and what proof counts."
     },
     "hero": {
-      "eyebrow": "Industry exploration",
-      "title": "Explore Industries and Career Opportunities in Saudi Arabia",
-      "description": "Understand major Saudi industries, the career areas they contain, the skills they value, their work environments, and the trends shaping future opportunities."
+      "crumb": "Industries",
+      "title": "Which sector fits your degree?",
+      "description": "Most degrees open more than one door. Find yours, see the first jobs it usually leads to in three large Saudi sectors, then read the guide for the one you like.",
+      "find": "Find my degree",
+      "careers": "Compare tech careers"
     },
-    "filters": {
-      "searchLabel": "Search industries",
-      "searchPlaceholder": "Search by industry, skill, trend, or career area",
-      "categoryLabel": "Industry category",
-      "allCategories": "All categories",
-      "submit": "Apply filters"
+    "degrees": {
+      "title": "First jobs by degree and sector",
+      "description": "Typical starting points, not limits. Employers set their own requirements, so read each advert.",
+      "major": "Your degree",
+      "rare": "Less common route"
     },
-    "results": {
-      "title": "Available industries"
+    "character": {
+      "title": "Which one could you do every week?",
+      "description": "A sector is also a daily rhythm. Read both sides before you decide.",
+      "open": "Read the guide",
+      "proof": "Proof that counts:"
     },
-    "cards": {
-      "skills": "Common skills",
-      "view": "Explore industry"
+    "next": {
+      "title": "Narrow it down",
+      "links": {
+        "companies": {
+          "title": "Look at employers",
+          "description": "What large Saudi companies do and how to prepare before applying."
+        },
+        "cities": {
+          "title": "Look at cities",
+          "description": "Where each kind of work is concentrated, and what moving involves."
+        },
+        "advisor": {
+          "title": "Talk it through",
+          "description": "Career consultation for current students and recent graduates."
+        }
+      }
     },
-    "empty": {
-      "title": "No industries found",
-      "description": "No published industries match the current search and category filters.",
-      "clearFilters": "Clear filters"
+    "cta": {
+      "title": "Picked a sector? We can start applying",
+      "description": "We find matching jobs, tailor your CV to each one and apply on your behalf after you approve it.",
+      "whatsapp": "Hello Wali Gran, I would like help choosing a sector and applying for jobs."
     }
   },
   "IndustryDetail": {
-    "breadcrumb": {
-      "home": "Home",
-      "industries": "Industries"
-    },
-    "sections": {
-      "overview": "Industry overview",
-      "careerAreas": "Major career areas",
-      "trends": "Industry trends",
-      "commonSkills": "Commonly valued skills",
-      "workEnvironments": "Typical work environments"
-    },
+    "breadcrumb": "Industries",
     "actions": {
-      "backToIndustries": "View all industries"
+      "apply": "Let us apply for you",
+      "roles": "See entry roles"
     },
-    "consultation": {
-      "title": "Need help choosing an industry direction?",
-      "description": "A structured career consultation can help you compare sectors, identify realistic options, and plan the skills needed for your target direction.",
-      "action": "Book a Consultation"
-    },
-    "disclaimer": "Industry information is provided for general career-planning purposes. Market conditions, hiring demand, requirements, and opportunities may change over time."
+    "trailRoles": "Who works here:",
+    "related": "Where to go from here"
   }
 }

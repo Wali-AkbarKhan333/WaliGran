@@ -1,110 +1,117 @@
 {
   "SkillsGapAssessment": {
-    "progress": "Skills assessment progress",
-    "step": "Step",
-    "of": "of",
-    "actions": {
-      "previous": "Previous",
-      "next": "Continue",
-      "analyze": "Analyze my skills gap",
-      "analyzing": "Analyzing skills"
+    "hero": {
+      "title": "Free skills gap analysis for six jobs",
+      "description": "Choose a job, rate your proof for each skill it needs and get your gaps in order, with a plan for the weeks you have."
     },
-    "validation": {
-      "required": "Complete all required information before continuing.",
-      "selectAtLeastOne": "Select at least one current skill before continuing.",
-      "invalidHours": "Enter weekly study hours between 1 and 40.",
-      "requestError": "The skills-gap assessment could not be processed. Review your answers and try again."
+    "recipe": {
+      "title": "Proof counts, not confidence",
+      "labels": ["Not yet", "Know the basics", "Studied it", "Used in a project", "Used at work"],
+      "note": "Each step is worth one point, multiplied by how important the skill is for the job."
     },
-    "steps": {
-      "target": {
-        "title": "Choose your target role",
-        "description": "Select the role against which you want to compare your current skills."
-      },
-      "skills": {
-        "title": "Select your current skills",
-        "description": "Choose skills you currently possess. You will describe the evidence level in the next step."
-      },
-      "evidence": {
-        "title": "Evaluate your practical evidence",
-        "description": "Rate each selected skill honestly and describe your strongest project and current experience."
-      },
-      "plan": {
-        "title": "Set your development capacity",
-        "description": "Choose a realistic timeline and the number of hours you can consistently invest each week."
-      }
-    },
-    "fields": {
-      "targetRole": "Target role",
-      "currentSkills": "Current skills",
-      "additionalSkills": "Other skills",
-      "additionalSkillsPlaceholder": "Add relevant skills not listed above.",
-      "strongestProject": "Strongest project or practical example",
-      "strongestProjectPlaceholder": "Describe what you built or completed, your role, the tools used, and the result.",
-      "currentExperience": "Current experience and evidence",
-      "currentExperiencePlaceholder": "Describe relevant education, projects, internships, work, certificates, or practical exposure.",
-      "weeklyHours": "Available hours per week",
-      "timeline": "Development timeline",
-      "developmentGoal": "Development goal",
-      "developmentGoalPlaceholder": "Explain what you want to achieve by the end of the selected timeline."
+    "form": {
+      "roleTitle": "Which job do you want?",
+      "roleError": "Choose a job to continue.",
+      "skillsTitle": "What can you prove today?",
+      "skillsHelp": "Pick the highest level you could show someone.",
+      "planTitle": "How much time do you have?",
+      "hours": "Hours a week",
+      "hoursHint": "Use a number you can keep in a busy week.",
+      "hoursError": "Enter a whole number from 1 to 40.",
+      "timeline": "Over how long",
+      "submit": "Show my gaps",
+      "busy": "Comparing your skills"
     },
     "roles": {
-      "softwareEngineer": "Software Engineer",
-      "dataAnalyst": "Data Analyst",
-      "cybersecuritySpecialist": "Cybersecurity Specialist",
-      "projectCoordinator": "Project Coordinator",
-      "businessAnalyst": "Business Analyst",
-      "digitalMarketingSpecialist": "Digital Marketing Specialist"
+      "software-engineer": "Software engineer",
+      "data-analyst": "Data analyst",
+      "cybersecurity-specialist": "Cybersecurity specialist",
+      "project-coordinator": "Project coordinator",
+      "business-analyst": "Business analyst",
+      "digital-marketing-specialist": "Digital marketing specialist"
     },
     "skills": {
       "programming": "Programming",
-      "webDevelopment": "Web development",
+      "web-development": "Web development",
       "databases": "Databases and SQL",
-      "dataAnalysis": "Data analysis",
+      "data-analysis": "Data analysis",
       "statistics": "Statistics",
-      "dataVisualization": "Data visualization",
-      "networking": "Computer networking",
+      "data-visualization": "Charts and dashboards",
+      "networking": "Computer networks",
       "cybersecurity": "Cybersecurity",
-      "riskManagement": "Risk management",
-      "projectPlanning": "Project planning",
-      "requirementsAnalysis": "Requirements analysis",
-      "businessProcesses": "Business-process understanding",
-      "digitalMarketing": "Digital marketing",
-      "contentCreation": "Content creation",
-      "communication": "Professional communication",
+      "risk-management": "Risk management",
+      "project-planning": "Project planning",
+      "requirements-analysis": "Requirements analysis",
+      "business-processes": "Business processes",
+      "digital-marketing": "Digital marketing",
+      "content-creation": "Content creation",
+      "communication": "Communication",
       "english": "Professional English",
-      "teamwork": "Team collaboration",
-      "problemSolving": "Problem solving"
+      "teamwork": "Teamwork",
+      "problem-solving": "Problem solving"
     },
     "evidence": {
-      "none": "No current knowledge",
-      "basic": "Basic awareness",
-      "academic": "Studied in a course or degree",
-      "project": "Used in projects",
-      "professional": "Used in professional work"
+      "none": "Not yet",
+      "basic": "Know the basics",
+      "academic": "Studied it in a course",
+      "project": "Used it in a project",
+      "professional": "Used it at work"
     },
     "timelines": {
-      "fourWeeks": "Four weeks",
-      "eightWeeks": "Eight weeks",
-      "twelveWeeks": "Twelve weeks",
-      "sixMonths": "Six months"
+      "four-weeks": "4 weeks",
+      "eight-weeks": "8 weeks",
+      "twelve-weeks": "12 weeks",
+      "six-months": "6 months"
     },
-    "results": {
-      "title": "Your skills-gap analysis",
-      "readiness": "Estimated readiness",
-      "strengths": "Current strengths",
-      "developing": "Developing skills",
-      "priorityGaps": "Priority skill gaps",
-      "noStrengths": "No required skill currently has strong practical evidence.",
-      "noDevelopingSkills": "No skills currently fall within the developing category.",
-      "noPriorityGaps": "No major priority gaps were identified from the selected information.",
-      "evidenceLevel": "Evidence level",
-      "requiredImportance": "Role importance",
-      "recommendations": "Development recommendations",
-      "developmentPlan": "Suggested development plan",
-      "expectedOutcome": "Expected outcome",
-      "cautions": "Important cautions",
-      "explorePath": "Explore target career path",
-      "restart": "Restart assessment"
+    "ranges": {
+      "four-weeks": ["Week 1", "Week 2", "Week 3", "Week 4"],
+      "eight-weeks": ["Weeks 1 and 2", "Weeks 3 and 4", "Weeks 5 and 6", "Weeks 7 and 8"],
+      "twelve-weeks": ["Weeks 1 to 3", "Weeks 4 to 6", "Weeks 7 to 9", "Weeks 10 to 12"],
+      "six-months": ["Month 1", "Months 2 and 3", "Months 4 and 5", "Month 6"]
+    },
+    "plan": [
+      {
+        "title": "Learn the basics",
+        "text": "Follow one course or book, not five, and finish its exercises."
+      },
+      {
+        "title": "Practise with guidance",
+        "text": "Repeat the exercises without looking at the answers. Read job ads for this role and adjust what you practise."
+      },
+      {
+        "title": "Build one project",
+        "text": "Make something small that uses two or three of your gap skills together. Write down the problem, what you did and the result."
+      },
+      {
+        "title": "Show it",
+        "text": "Add the project to your CV and LinkedIn, then practise explaining it in two minutes."
+      }
+    ],
+    "result": {
+      "title": "You can prove about {score}% of what we look for in: {role}",
+      "description": "This compares your own ratings with one general list of skills for the job. Employers differ, so check the order against real ads before you spend weeks on it.",
+      "skillsTitle": "Your skills, biggest gap first",
+      "weight": "Importance {weight} of 5",
+      "status": {
+        "priority-gap": "Learn or practise it",
+        "developing": "Turn it into a project",
+        "strength": "Ready to show"
+      },
+      "planTitle": "Your plan: about {hours} hours in total",
+      "focusGaps": "Start with {skills}.",
+      "focusNone": "You have no major gaps, so strengthen the skill you use least.",
+      "separator": ", "
+    },
+    "next": {
+      "title": "Want a plan built around your own courses?",
+      "text": "A career roadmap sets out what to learn, what to build and when to start applying, based on where you are now.",
+      "action": "See the career roadmap",
+      "alternative": "Or practise explaining your skills"
+    },
+    "cta": {
+      "title": "Not sure which gap to close first?",
+      "description": "Share your result and the job you want. We will help you choose the skill and the project that matter most.",
+      "whatsapp": "Hello, I used the skills gap tool on your website and I would like help with my plan."
     }
   }
 }

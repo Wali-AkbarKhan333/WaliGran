@@ -2,27 +2,18 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { HomeNewsletter } from "@/components/home/HomeNewsletter";
-import { ResourcesPage } from "@/components/resources/ResourcesPage";
+import { ResourcesCta, ResourcesPage } from "@/components/resources/ResourcesPage";
 import { normalizeLocale } from "@/lib/localization";
 
 interface ResourcesRouteProps {
   params: Promise<{
     locale: string;
   }>;
-
-  searchParams: Promise<{
-    search?: string;
-    category?: string;
-    format?: string;
-  }>;
 }
 
 export async function generateMetadata({
   params,
-}: Pick<
-  ResourcesRouteProps,
-  "params"
->): Promise<Metadata> {
+}: ResourcesRouteProps): Promise<Metadata> {
   const { locale } = await params;
 
   const currentLocale =
@@ -106,44 +97,18 @@ export async function generateMetadata({
 
 export default async function ResourcesRoute({
   params,
-  searchParams,
 }: Readonly<ResourcesRouteProps>) {
   const { locale } = await params;
-  const query = await searchParams;
 
   const currentLocale = normalizeLocale(locale);
 
   setRequestLocale(currentLocale);
 
-  const t = await getTranslations("Resources");
   const newsletterT = await getTranslations("Home.newsletter");
 
   return (
     <>
-      <ResourcesPage
-        locale={currentLocale}
-        search={query.search}
-        category={query.category}
-        format={query.format}
-        translations={{
-          eyebrow: t("hero.eyebrow"),
-          title: t("hero.title"),
-          description: t("hero.description"),
-          searchLabel: t("filters.searchLabel"),
-          searchPlaceholder: t("filters.searchPlaceholder"),
-          categoryLabel: t("filters.categoryLabel"),
-          allCategories: t("filters.allCategories"),
-          formatLabel: t("filters.formatLabel"),
-          allFormats: t("filters.allFormats"),
-          submitLabel: t("filters.submit"),
-          resultsLabel: t("results.title"),
-          readingTimeLabel: t("cards.readingTime"),
-          viewLabel: t("cards.view"),
-          emptyTitle: t("empty.title"),
-          emptyDescription: t("empty.description"),
-          clearFiltersLabel: t("empty.clearFilters"),
-        }}
-      />
+      <ResourcesPage locale={currentLocale} />
 
       <HomeNewsletter
         locale={currentLocale}
@@ -159,6 +124,8 @@ export default async function ResourcesRoute({
         invalidEmailMessage={newsletterT("validation.invalidEmail")}
         privacyMessage={newsletterT("privacy")}
       />
+
+      <ResourcesCta locale={currentLocale} />
     </>
   );
 }

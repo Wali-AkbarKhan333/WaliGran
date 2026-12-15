@@ -1,63 +1,62 @@
 {
   "CareerPaths": {
     "metadata": {
-      "title": "Career Paths in Saudi Arabia | Wali Gran",
-      "description": "Explore career paths in Saudi Arabia for students and graduates. Understand roles, skills, qualifications, certifications, work environments, and career progression."
+      "title": "Tech Career Paths in Saudi Arabia Compared | Wali Gran",
+      "description": "Software engineer, data analyst or cybersecurity specialist? Compare the daily work, entry routes and dull parts, then open a full plan."
     },
     "hero": {
-      "eyebrow": "Career exploration",
-      "title": "Explore Career Paths in Saudi Arabia",
-      "description": "Explore professional roles, required skills, qualifications, certifications, work environments, and career progression to make a more informed career choice."
+      "crumb": "Career paths",
+      "title": "Which tech career fits you?",
+      "description": "One problem, three professions. Read how each one reacts, and notice which reaction you would want to be yours. Then compare the work, the entry routes and the parts people rarely mention.",
+      "compare": "Compare the three paths",
+      "match": "Try Career Match",
+      "problem": "8:00 pm. Customers say they cannot pay in the app."
     },
-    "filters": {
-      "searchLabel": "Search career paths",
-      "searchPlaceholder": "Search by career, skill, or field",
-      "familyLabel": "Career family",
-      "allFamilies": "All career families",
-      "submit": "Apply filters"
+    "compare": {
+      "title": "Software, data or security: side by side",
+      "description": "All three are hired across Saudi banks, government bodies, telecom, energy and startups. The difference is in what fills your week.",
+      "open": "Open the full plan"
     },
-    "results": {
-      "title": "Available career paths"
+    "unsure": {
+      "title": "Still between two?",
+      "description": "Use a free tool first, or talk it through with someone who has worked in software.",
+      "links": {
+        "match": {
+          "title": "Career Match",
+          "description": "Answer questions about your interests and see which roles line up with them."
+        },
+        "skills": {
+          "title": "Skills Gap Analyzer",
+          "description": "Compare what you can do today with what a target role asks for."
+        },
+        "advisor": {
+          "title": "Career consultation",
+          "description": "For students and recent graduates: one conversation about your courses, grades and options."
+        },
+        "industries": {
+          "title": "Industries",
+          "description": "Choose the sector first: technology, energy or finance, and see where each job sits."
+        }
+      }
     },
-    "cards": {
-      "skills": "Core skills",
-      "view": "Explore career path"
-    },
-    "empty": {
-      "title": "No career paths found",
-      "description": "No published career paths match the current search and filtering options.",
-      "clearFilters": "Clear filters"
+    "cta": {
+      "title": "Already know your direction?",
+      "description": "We tailor your CV to it, find suitable jobs, and apply on your behalf after you approve each one.",
+      "whatsapp": "Hello Wali Gran, I would like help choosing a career path."
     }
   },
   "CareerPathDetail": {
-    "breadcrumb": {
-      "home": "Home",
-      "careers": "Career Paths"
-    },
-    "sections": {
-      "overview": "Career overview",
-      "responsibilities": "Typical responsibilities",
-      "skills": "Skills and competencies",
-      "technicalSkills": "Technical skills",
-      "professionalSkills": "Professional skills",
-      "qualifications": "Qualifications",
-      "certifications": "Professional certifications",
-      "workEnvironment": "Typical work environments",
-      "progression": "Career progression",
-      "relatedCareers": "Related career paths"
-    },
-    "labels": {
-      "required": "Commonly required",
-      "useful": "Often useful"
-    },
+    "breadcrumb": "Career paths",
     "actions": {
-      "viewRelated": "Explore career path"
+      "plan": "See the learning plan",
+      "apply": "Let us apply for you"
     },
-    "consultation": {
-      "title": "Need help choosing your direction?",
-      "description": "A structured career consultation can help you assess your current position, clarify suitable paths, and create a practical development plan.",
-      "action": "Book a Consultation"
+    "plan": {
+      "learn": "Learn:",
+      "build": "Build:",
+      "ready": "Move on when",
+      "apply": "Start applying when"
     },
-    "disclaimer": "Career information is provided for educational and planning purposes. Responsibilities, qualifications, and progression can vary by employer, industry, and location."
+    "related": "Where to go next"
   }
 }

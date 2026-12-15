@@ -1,130 +1,49 @@
-﻿import type { Metadata } from "next";
-import {
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { accessibilitySections } from "@/app/[locale]/accessibility/content";
 import { InformationalPage } from "@/components/content/InformationalPage";
+import { normalizeLocale } from "@/lib/localization";
 import { createPageMetadata } from "@/lib/seo";
 
 interface AccessibilityPageProps {
-  params: Promise<{
-    locale: string;
-  }>;
+  params: Promise<{ locale: string }>;
 }
 
 export async function generateMetadata({
   params,
 }: AccessibilityPageProps): Promise<Metadata> {
-  const { locale } = await params;
-
+  const locale = normalizeLocale((await params).locale);
   const t = await getTranslations({
     locale,
     namespace: "AccessibilityPage.metadata",
   });
 
-  const currentLocale =
-  locale === "ar" ? "ar" : "en";
-
-return createPageMetadata({
-  locale: currentLocale,
-  title: t("title"),
-  description: t("description"),
-  path: "/accessibility",
-});
+  return createPageMetadata({
+    locale,
+    title: t("title"),
+    description: t("description"),
+    path: "/accessibility",
+  });
 }
 
 export default async function AccessibilityPage({
   params,
 }: Readonly<AccessibilityPageProps>) {
-  const { locale } = await params;
+  const locale = normalizeLocale((await params).locale);
 
   setRequestLocale(locale);
 
-  const t = await getTranslations({
-    locale,
-    namespace: "AccessibilityPage",
-  });
+  const t = await getTranslations({ locale, namespace: "AccessibilityPage" });
 
   return (
     <InformationalPage
-      eyebrow={t("eyebrow")}
+      locale={locale}
+      path="/accessibility"
       title={t("title")}
       description={t("description")}
-      sections={[
-        {
-          id: "commitment",
-          title: t("sections.commitment.title"),
-          content: (
-            <p>
-              {t("sections.commitment.content")}
-            </p>
-          ),
-        },
-        {
-          id: "structure",
-          title: t("sections.structure.title"),
-          content: (
-            <p>
-              {t("sections.structure.content")}
-            </p>
-          ),
-        },
-        {
-          id: "keyboard",
-          title: t("sections.keyboard.title"),
-          content: (
-            <p>
-              {t("sections.keyboard.content")}
-            </p>
-          ),
-        },
-        {
-          id: "forms",
-          title: t("sections.forms.title"),
-          content: (
-            <p>
-              {t("sections.forms.content")}
-            </p>
-          ),
-        },
-        {
-          id: "language",
-          title: t("sections.language.title"),
-          content: (
-            <p>
-              {t("sections.language.content")}
-            </p>
-          ),
-        },
-        {
-          id: "visual",
-          title: t("sections.visual.title"),
-          content: (
-            <p>
-              {t("sections.visual.content")}
-            </p>
-          ),
-        },
-        {
-          id: "limitations",
-          title: t("sections.limitations.title"),
-          content: (
-            <p>
-              {t("sections.limitations.content")}
-            </p>
-          ),
-        },
-        {
-          id: "feedback",
-          title: t("sections.feedback.title"),
-          content: (
-            <p>
-              {t("sections.feedback.content")}
-            </p>
-          ),
-        },
-      ]}
+      updatedAt="2026-12-15"
+      sections={accessibilitySections}
     />
   );
 }

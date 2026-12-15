@@ -2,159 +2,107 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { UniversitiesPage } from "@/components/universities/UniversitiesPage";
+import { universityRepository } from "@/data/repositories";
 import { normalizeLocale } from "@/lib/localization";
 
 interface UniversitiesRouteProps {
-  params: Promise<{
-    locale: string;
-  }>;
-
-  searchParams: Promise<{
-    search?: string;
-    category?: string;
-    ownership?: string;
-  }>;
+  params: Promise<{ locale: string }>;
 }
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.waligran.com";
 
 export async function generateMetadata({
   params,
-}: Pick<
-  UniversitiesRouteProps,
-  "params"
->): Promise<Metadata> {
-  const { locale } = await params;
-
-  const currentLocale =
-    normalizeLocale(locale);
+}: UniversitiesRouteProps): Promise<Metadata> {
+  const locale = normalizeLocale((await params).locale);
 
   const t = await getTranslations({
-    locale: currentLocale,
+    locale,
     namespace: "Universities.metadata",
   });
 
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://www.waligran.com";
-
-  const pageUrl =
-    `${siteUrl}/${currentLocale}/universities`;
-
-  const socialImageUrl =
-    `${siteUrl}/brand/waligran-social.png`;
+  const title = t("title");
+  const description = t("description");
+  const url = `${siteUrl}/${locale}/universities`;
+  const image = `${siteUrl}/brand/waligran-social.png`;
 
   return {
-    title: t("title"),
-    description: t("description"),
-
+    title,
+    description,
     alternates: {
-      canonical: pageUrl,
-
+      canonical: url,
       languages: {
-        en:
-          `${siteUrl}/en/universities`,
-
-        ar:
-          `${siteUrl}/ar/universities`,
-
-        "x-default":
-          `${siteUrl}/ar/universities`,
+        en: `${siteUrl}/en/universities`,
+        ar: `${siteUrl}/ar/universities`,
+        "x-default": `${siteUrl}/ar/universities`,
       },
     },
-
     openGraph: {
       type: "website",
-
-      title: t("title"),
-      description: t("description"),
-
-      url: pageUrl,
+      title,
+      description,
+      url,
       siteName: "Wali Gran",
-
-      locale:
-        currentLocale === "ar"
-          ? "ar_SA"
-          : "en_SA",
-
-      alternateLocale: [
-        currentLocale === "ar"
-          ? "en_SA"
-          : "ar_SA",
-      ],
-
+      locale: locale === "ar" ? "ar_SA" : "en_SA",
+      alternateLocale: [locale === "ar" ? "en_SA" : "ar_SA"],
       images: [
         {
-          url: socialImageUrl,
+          url: image,
           width: 1200,
           height: 630,
-          alt:
-            "Wali Gran - Your Career. Our Guidance.",
+          alt: "Wali Gran - Your Career. Our Guidance.",
         },
       ],
     },
-
     twitter: {
       card: "summary_large_image",
-
-      title: t("title"),
-      description: t("description"),
-
-      images: [socialImageUrl],
+      title,
+      description,
+      images: [image],
     },
   };
 }
 
 export default async function UniversitiesRoute({
   params,
-  searchParams,
 }: Readonly<UniversitiesRouteProps>) {
-  const { locale } = await params;
-  const query = await searchParams;
+  const locale = normalizeLocale((await params).locale);
 
-  const currentLocale = normalizeLocale(locale);
+  setRequestLocale(locale);
 
-  setRequestLocale(currentLocale);
+  const [t, universities] = await Promise.all([
+    getTranslations("Universities"),
+    universityRepository.getAll(),
+  ]);
 
-  const t = await getTranslations("Universities");
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: t("hero.title"),
+    description: t("metadata.description"),
+    url: `${siteUrl}/${locale}/universities`,
+    inLanguage: locale,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: universities.map((university, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: university.name[locale],
+        url: `${siteUrl}/${locale}/universities/${university.slug}`,
+      })),
+    },
+  };
 
   return (
-    <UniversitiesPage
-      locale={currentLocale}
-      search={query.search}
-      category={query.category}
-      ownership={query.ownership}
-      translations={{
-        eyebrow: t("hero.eyebrow"),
-        title: t("hero.title"),
-        description: t("hero.description"),
-
-        searchLabel: t("filters.searchLabel"),
-
-        searchPlaceholder: t("filters.searchPlaceholder"),
-
-        categoryLabel: t("filters.categoryLabel"),
-
-        allCategories: t("filters.allCategories"),
-
-        ownershipLabel: t("filters.ownershipLabel"),
-
-        allOwnershipTypes: t("filters.allOwnershipTypes"),
-
-        submitLabel: t("filters.submit"),
-
-        resultsLabel: t("results.title"),
-
-        programAreasLabel: t("cards.programAreas"),
-
-        skillsLabel: t("cards.skills"),
-
-        viewLabel: t("cards.view"),
-
-        emptyTitle: t("empty.title"),
-
-        emptyDescription: t("empty.description"),
-
-        clearFiltersLabel: t("empty.clearFilters"),
-      }}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
+      <UniversitiesPage locale={locale} universities={universities} />
+    </>
   );
 }

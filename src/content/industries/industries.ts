@@ -1,3 +1,6 @@
+import { energyGuide } from "@/content/industries/energy";
+import { financeGuide } from "@/content/industries/finance";
+import { technologyGuide } from "@/content/industries/technology";
 import type { Industry } from "@/types/industry";
 
 export const industries: readonly Industry[] = [
@@ -80,41 +83,7 @@ export const industries: readonly Industry[] = [
       },
     ],
 
-    trends: [
-      {
-        id: "technology-digital-transformation",
-        title: {
-          en: "Digital transformation",
-          ar: "التحول الرقمي",
-        },
-        description: {
-          en: "Organizations continue replacing manual processes with connected digital systems and services.",
-          ar: "تواصل المؤسسات استبدال العمليات اليدوية بأنظمة وخدمات رقمية مترابطة.",
-        },
-      },
-      {
-        id: "technology-ai-growth",
-        title: {
-          en: "Artificial intelligence adoption",
-          ar: "تبني الذكاء الاصطناعي",
-        },
-        description: {
-          en: "AI is increasingly used in analytics, automation, customer service, operations, and decision support.",
-          ar: "يتزايد استخدام الذكاء الاصطناعي في التحليلات والأتمتة وخدمة العملاء والعمليات ودعم القرار.",
-        },
-      },
-      {
-        id: "technology-cybersecurity-demand",
-        title: {
-          en: "Greater cybersecurity demand",
-          ar: "ارتفاع الطلب على الأمن السيبراني",
-        },
-        description: {
-          en: "Digital expansion creates stronger demand for security governance, monitoring, risk management, and incident response.",
-          ar: "يؤدي التوسع الرقمي إلى زيادة الطلب على الحوكمة الأمنية والمراقبة وإدارة المخاطر والاستجابة للحوادث.",
-        },
-      },
-    ],
+    trends: [],
 
     commonSkills: {
       en: [
@@ -199,15 +168,17 @@ export const industries: readonly Industry[] = [
     featured: true,
     displayOrder: 1,
 
+    ...technologyGuide,
+
     seo: {
       title: {
-        en: "Technology Careers in Saudi Arabia | Wali Gran",
-        ar: "المسارات المهنية في قطاع التقنية بالسعودية | واليجران",
+        en: "Tech Careers in Saudi Arabia: Where to Start | Wali Gran",
+        ar: "العمل في قطاع التقنية بالسعودية: دليل البداية | واليجران",
       },
     
       description: {
-        en: "Explore technology careers in Saudi Arabia across software development, artificial intelligence, data, cybersecurity, cloud computing, digital products, and technology services.",
-        ar: "استكشف المسارات المهنية في قطاع التقنية بالسعودية في تطوير البرمجيات والذكاء الاصطناعي والبيانات والأمن السيبراني والحوسبة السحابية والمنتجات والخدمات الرقمية.",
+        en: "Types of technology employer in Saudi Arabia, the authorities that matter, entry roles by background, and CV lines that recruiters read.",
+        ar: "أنواع جهات العمل التقنية في السعودية، والجهات التنظيمية المهمة، ووظائف البداية حسب خلفيتك، وأمثلة على سيرة ذاتية تقنية يقرؤها مسؤول التوظيف.",
       },
     
       keywords: {
@@ -234,7 +205,7 @@ export const industries: readonly Industry[] = [
     },
 
     publishedAt: "2026-08-01T00:00:00.000Z",
-    updatedAt: "2026-08-01T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-01T00:00:00.000Z",
   },
 
@@ -317,41 +288,7 @@ export const industries: readonly Industry[] = [
       },
     ],
 
-    trends: [
-      {
-        id: "energy-renewables",
-        title: {
-          en: "Renewable-energy expansion",
-          ar: "التوسع في الطاقة المتجددة",
-        },
-        description: {
-          en: "Solar, wind, hydrogen, and other cleaner-energy programs are creating new technical and commercial roles.",
-          ar: "تعمل برامج الطاقة الشمسية وطاقة الرياح والهيدروجين ومصادر الطاقة النظيفة الأخرى على إيجاد وظائف تقنية وتجارية جديدة.",
-        },
-      },
-      {
-        id: "energy-digitalization",
-        title: {
-          en: "Industrial digitalization",
-          ar: "الرقمنة الصناعية",
-        },
-        description: {
-          en: "Automation, sensors, analytics, artificial intelligence, and predictive maintenance are changing industrial operations.",
-          ar: "تغير الأتمتة والمستشعرات والتحليلات والذكاء الاصطناعي والصيانة التنبؤية طبيعة العمليات الصناعية.",
-        },
-      },
-      {
-        id: "energy-sustainability-reporting",
-        title: {
-          en: "Sustainability and efficiency",
-          ar: "الاستدامة والكفاءة",
-        },
-        description: {
-          en: "Organizations increasingly focus on emissions, resource efficiency, environmental performance, and sustainability reporting.",
-          ar: "تركز المؤسسات بصورة متزايدة على الانبعاثات وكفاءة الموارد والأداء البيئي وتقارير الاستدامة.",
-        },
-      },
-    ],
+    trends: [],
 
     commonSkills: {
       en: [
@@ -433,15 +370,17 @@ export const industries: readonly Industry[] = [
     featured: true,
     displayOrder: 2,
 
+    ...energyGuide,
+
     seo: {
       title: {
-        en: "Energy Careers in Saudi Arabia | Wali Gran",
-        ar: "المسارات المهنية في قطاع الطاقة بالسعودية | واليجران",
+        en: "Energy Careers in Saudi Arabia: Roles and Entry | Wali Gran",
+        ar: "العمل في قطاع الطاقة بالسعودية: دليل الخريج | واليجران",
       },
     
       description: {
-        en: "Explore energy careers in Saudi Arabia across oil and gas, petrochemicals, renewable energy, engineering, operations, maintenance, safety, sustainability, and industrial services.",
-        ar: "استكشف المسارات المهنية في قطاع الطاقة بالسعودية في النفط والغاز والبتروكيماويات والطاقة المتجددة والهندسة والعمليات والصيانة والسلامة والاستدامة والخدمات الصناعية.",
+        en: "Who hires in Saudi oil, gas, electricity and renewables, entry roles for engineers, technicians and others, and the conditions to check first.",
+        ar: "من يوظّف في النفط والغاز والكهرباء والطاقة المتجددة في السعودية، ووظائف البداية للمهندسين والفنيين وغيرهم، والشروط التي تتحقق منها أولاً.",
       },
     
       keywords: {
@@ -468,7 +407,7 @@ export const industries: readonly Industry[] = [
     },
 
     publishedAt: "2026-08-01T00:00:00.000Z",
-    updatedAt: "2026-08-01T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-01T00:00:00.000Z",
   },
 
@@ -551,41 +490,7 @@ export const industries: readonly Industry[] = [
       },
     ],
 
-    trends: [
-      {
-        id: "finance-digital-banking",
-        title: {
-          en: "Digital banking",
-          ar: "الخدمات المصرفية الرقمية",
-        },
-        description: {
-          en: "Customers increasingly use digital channels, mobile applications, and automated financial services.",
-          ar: "يتزايد اعتماد العملاء على القنوات الرقمية وتطبيقات الجوال والخدمات المالية الآلية.",
-        },
-      },
-      {
-        id: "finance-fintech-growth",
-        title: {
-          en: "Financial-technology growth",
-          ar: "نمو التقنية المالية",
-        },
-        description: {
-          en: "Fintech companies create opportunities in payments, lending, investment platforms, data, product development, and compliance.",
-          ar: "توفر شركات التقنية المالية فرصاً في المدفوعات والإقراض ومنصات الاستثمار والبيانات وتطوير المنتجات والامتثال.",
-        },
-      },
-      {
-        id: "finance-data-risk",
-        title: {
-          en: "Data-driven risk management",
-          ar: "إدارة المخاطر المعتمدة على البيانات",
-        },
-        description: {
-          en: "Financial institutions increasingly use analytics, automation, and cybersecurity controls to manage risk.",
-          ar: "تستخدم المؤسسات المالية بصورة متزايدة التحليلات والأتمتة وضوابط الأمن السيبراني لإدارة المخاطر.",
-        },
-      },
-    ],
+    trends: [],
 
     commonSkills: {
       en: [
@@ -670,15 +575,17 @@ export const industries: readonly Industry[] = [
     featured: true,
     displayOrder: 3,
 
+    ...financeGuide,
+
     seo: {
       title: {
-        en: "Finance Careers in Saudi Arabia | Wali Gran",
-        ar: "المسارات المهنية في القطاع المالي بالسعودية | واليجران",
+        en: "Finance Careers in Saudi Arabia: Entry Guide | Wali Gran",
+        ar: "العمل في البنوك والقطاع المالي بالسعودية | واليجران",
       },
     
       description: {
-        en: "Explore finance careers in Saudi Arabia across banking, investment, insurance, fintech, accounting, risk, compliance, data analytics, and corporate finance.",
-        ar: "استكشف المسارات المهنية في القطاع المالي بالسعودية في البنوك والاستثمار والتأمين والتقنية المالية والمحاسبة والمخاطر والامتثال وتحليل البيانات والتمويل المؤسسي.",
+        en: "Start in Saudi banking, insurance or investment: who regulates each employer, entry roles by degree, CME-1 and SOCPA explained, and CV examples.",
+        ar: "ابدأ في البنوك أو التأمين أو الاستثمار في السعودية: الجهات المشرفة، ووظائف البداية حسب التخصص، وشرح CME-1 وزمالة SOCPA، وأمثلة للسيرة الذاتية.",
       },
     
       keywords: {
@@ -705,7 +612,7 @@ export const industries: readonly Industry[] = [
     },
 
     publishedAt: "2026-08-01T00:00:00.000Z",
-    updatedAt: "2026-08-01T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-01T00:00:00.000Z",
   },
 ] as const;

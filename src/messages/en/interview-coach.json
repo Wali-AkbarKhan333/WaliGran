@@ -1,83 +1,77 @@
 {
   "InterviewCoach": {
-    "setup": {
-      "title": "Set up your interview practice",
-      "description": "Choose the target role, interview areas, and number of questions. The coach will generate structured questions and evaluate your written answers.",
-      "targetRole": "Target role",
-      "targetRolePlaceholder": "For example: Software Engineer, Data Analyst, Project Coordinator",
-      "industry": "Industry",
-      "industryPlaceholder": "For example: Technology, Healthcare, Finance",
-      "experienceLevel": "Experience level",
-      "focusAreas": "Interview focus areas",
-      "jobDescription": "Target job description",
-      "jobDescriptionPlaceholder": "Optional: paste the job description to provide additional role context.",
-      "backgroundSummary": "Your professional background",
-      "backgroundSummaryPlaceholder": "Summarize your education, experience, projects, skills, and current professional direction.",
-      "questionCount": "Number of questions"
+    "hero": {
+      "title": "Free interview practice with feedback",
+      "description": "Answer common interview questions in writing. After each answer, see what it covers, what it leaves out and how to fix it."
     },
-    "experience": {
-      "student": "Student",
-      "graduate": "Graduate",
-      "junior": "Junior professional",
-      "midLevel": "Mid-level professional",
-      "senior": "Senior professional"
+    "recipe": {
+      "title": "What each answer is scored on",
+      "labels": ["Story structure", "Evidence", "Relevance", "Clear sentences", "Length"],
+      "note": "Structure and evidence are worth more than half of the score."
+    },
+    "form": {
+      "title": "Set up your practice",
+      "role": "Job title",
+      "rolePlaceholder": "Software engineer",
+      "industry": "Industry",
+      "industryPlaceholder": "Healthcare",
+      "focus": "Types of question",
+      "count": "Number of questions",
+      "countHint": "You may get fewer if you choose one type only. Each type has two or three questions.",
+      "roleError": "Enter the job you are preparing for.",
+      "submit": "Start practising",
+      "busy": "Preparing questions"
     },
     "focus": {
-      "behavioral": "Behavioral",
-      "technical": "Technical",
-      "situational": "Situational",
-      "motivation": "Motivation and fit"
+      "behavioral": "Past experience",
+      "situational": "What would you do",
+      "motivation": "Motivation",
+      "technical": "Technical"
     },
     "session": {
       "question": "Question",
-      "of": "of",
-      "purpose": "What this question evaluates",
-      "answerGuidance": "Points to cover",
-      "answerLabel": "Your answer",
-      "answerPlaceholder": "Write your interview answer. Use a clear situation, responsibility, action, and result where relevant."
+      "cover": "What a good answer covers",
+      "answer": "Your answer",
+      "wordsHint": "words. Between 80 and 250 gets full marks for length.",
+      "answerError": "Write at least 120 characters so there is something to review.",
+      "submit": "Review my answer",
+      "busy": "Reviewing",
+      "rewrite": "Rewrite it",
+      "next": "Next question",
+      "finish": "See my summary"
     },
     "feedback": {
-      "title": "Answer feedback",
-      "overallScore": "Overall score",
-      "relevance": "Relevance",
-      "structure": "Structure",
-      "evidence": "Evidence",
-      "clarity": "Clarity",
-      "length": "Answer length",
-      "wordCount": "Word count",
-      "strengths": "Current strengths",
-      "improvements": "Priority improvements",
-      "recommendedStructure": "Recommended answer structure",
-      "improvedGuidance": "How to improve this answer"
+      "title": "This answer scored {score} out of 100",
+      "parts": {
+        "structure": "Story structure",
+        "evidence": "Evidence",
+        "relevance": "Relevance",
+        "clarity": "Clear sentences",
+        "length": "Length"
+      },
+      "improve": "To improve it"
     },
     "summary": {
-      "title": "Interview practice summary",
-      "averageScore": "Average score",
-      "strongestArea": "Strongest area",
-      "developmentPriority": "Main development priority",
-      "strengths": "Session strengths",
-      "improvements": "Session improvements",
-      "nextSteps": "Recommended next steps",
-      "answerReview": "Answer review",
-      "question": "Question",
-      "score": "Score"
+      "title": "Your average was {score} out of 100",
+      "description": "Strongest part: {strongest}. Work on this next: {priority}",
+      "answersTitle": "Your answers",
+      "practiceTitle": "Practise like this before the interview",
+      "practice": [
+        "Rewrite your lowest answer using the points it was missing, then review it again.",
+        "Prepare three true stories you can adapt: a problem you solved, work with other people and a mistake you corrected.",
+        "Say each answer aloud and time it. Writing helps you think, but the interview is spoken."
+      ]
     },
-    "actions": {
-      "start": "Start interview practice",
-      "starting": "Preparing questions",
-      "submitAnswer": "Evaluate answer",
-      "evaluating": "Evaluating answer",
-      "nextQuestion": "Continue to next question",
-      "finishSession": "Finish practice session",
-      "restart": "Start another session"
+    "next": {
+      "title": "Recent graduate? Practise with a person",
+      "text": "Our mock interviews are for recent graduates. You answer aloud, get follow-up questions and hear what to change.",
+      "action": "See interview preparation",
+      "alternative": "Read the interview guide"
     },
-    "validation": {
-      "required": "Enter the target role before starting.",
-      "focus": "Select at least one interview focus area.",
-      "backgroundLength": "Provide at least 30 characters about your professional background.",
-      "answerRequired": "Write an answer before submitting.",
-      "answerLength": "The answer is too short. Write at least 120 characters for a meaningful review.",
-      "requestError": "The interview coach could not process the request. Review the information and try again."
+    "cta": {
+      "title": "Interview coming up?",
+      "description": "Tell us the job and the date. If you are a recent graduate, we can run a mock interview with you before the real one.",
+      "whatsapp": "Hello, I practised with your interview tool and I would like help preparing for an interview."
     }
   }
 }

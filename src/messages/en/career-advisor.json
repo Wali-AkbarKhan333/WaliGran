@@ -1,97 +1,74 @@
 {
   "CareerAdvisorQuestionnaire": {
-    "progress": "Questionnaire progress",
-    "step": "Step",
-    "of": "of",
-    "actions": {
-      "previous": "Previous",
-      "next": "Continue",
-      "analyze": "Analyze my answers",
-      "analyzing": "Analyzing answers"
+    "hero": {
+      "title": "What career should I choose after my degree?",
+      "description": "Say what you enjoy, what you are good at and what matters to you. Get three directions to explore and what to develop first."
     },
-    "validation": {
-      "required": "Complete all required information before continuing.",
-      "selectAtLeastOne": "Select at least one option before continuing.",
-      "requestError": "The questionnaire could not be processed. Review your answers and try again."
+    "recipe": {
+      "title": "How much each answer counts",
+      "labels": ["Work you enjoy", "Work you are good at", "What matters to you", "A matching word you write"],
+      "note": "These are the most points one answer can give to one direction."
     },
-    "steps": {
-      "background": {
-        "title": "Tell us about your background",
-        "description": "Start with your education, field of study, and current experience level."
-      },
-      "interests": {
-        "title": "What type of work interests you?",
-        "description": "Select all activities and responsibilities that you would be interested in exploring."
-      },
-      "strengths": {
-        "title": "Where are your current strengths?",
-        "description": "Choose the areas that best describe your current abilities and natural strengths."
-      },
-      "preferences": {
-        "title": "What matters in your future career?",
-        "description": "Identify your priorities and describe the type of work environment you prefer."
-      },
-      "goals": {
-        "title": "Describe your skills and career goal",
-        "description": "Provide enough detail for a more useful and realistic career-direction analysis."
-      }
+    "form": {
+      "workTitle": "Which kinds of work fit you?",
+      "workHelp": "Tick what is true. Leave the rest empty.",
+      "enjoy": "I enjoy it",
+      "goodAt": "I am good at it",
+      "workError": "Tick at least one kind of work you enjoy and one you are good at.",
+      "prioritiesTitle": "What matters most in your next job?",
+      "prioritiesHelp": "Choose one to three.",
+      "backgroundTitle": "Your background",
+      "experience": "Work experience",
+      "textError": "Write a few words to continue.",
+      "submit": "Show my directions",
+      "busy": "Comparing directions"
     },
     "fields": {
-      "educationLevel": "Highest education level",
-      "fieldOfStudy": "Field of study or specialization",
-      "fieldOfStudyPlaceholder": "For example: Computer Science, Finance, Mechanical Engineering",
-      "experienceLevel": "Professional experience",
-      "interests": "Professional interests",
-      "strengths": "Current strengths",
-      "priorities": "Career priorities",
-      "preferredEnvironment": "Preferred work environment",
-      "preferredEnvironmentPlaceholder": "Describe whether you prefer structured work, teamwork, independent tasks, creative work, office work, technical environments, or another setting.",
-      "currentSkills": "Current skills and evidence",
-      "currentSkillsPlaceholder": "List your technical, analytical, communication, business, and personal skills. Mention projects, courses, certificates, or experience where possible.",
-      "careerGoal": "Career goal",
-      "careerGoalPlaceholder": "Explain what you want to achieve, the roles or sectors you are considering, and your expected timeline."
+      "study": { "label": "What you study or studied", "placeholder": "Business administration" },
+      "skills": { "label": "Skills you can show", "placeholder": "Excel, organising events, writing reports" },
+      "goal": { "label": "What you want in the next year", "placeholder": "A first job where I work with data and people" }
     },
-    "education": {
-      "secondary": "Secondary school",
-      "diploma": "Diploma",
-      "bachelor": "Bachelor's degree",
-      "master": "Master's degree",
-      "doctorate": "Doctorate",
-      "other": "Other"
-    },
-    "experience": {
-      "none": "No professional experience",
-      "lessThanOne": "Less than one year",
-      "oneToThree": "One to three years",
-      "threeToFive": "Three to five years",
-      "moreThanFive": "More than five years"
-    },
-    "preferences": {
-      "technicalProblems": "Solving technical problems and building systems",
-      "dataResearch": "Working with data, research, patterns, and evidence",
-      "securityRisk": "Protecting systems, controlling risk, and investigating problems",
-      "peopleLeadership": "Leading people, supporting teams, and making business decisions",
-      "planningCoordination": "Planning work, coordinating tasks, and managing delivery",
-      "communicationCreativity": "Communicating ideas, creating content, and understanding audiences"
+    "work": {
+      "technical-problems": "Solving technical problems",
+      "data-and-research": "Working with data and research",
+      "security-and-risk": "Protecting systems and managing risk",
+      "people-and-leadership": "Leading and supporting people",
+      "planning-and-coordination": "Planning and coordinating work",
+      "communication-and-creativity": "Communicating and creating content"
     },
     "priorities": {
-      "growth": "Career growth",
-      "income": "Income potential",
+      "growth": "Learning and promotion",
+      "income": "Higher income",
       "stability": "Job stability",
-      "flexibility": "Work flexibility",
-      "leadership": "Leadership opportunities",
-      "specialization": "Technical specialization"
+      "flexibility": "Flexible work",
+      "leadership": "Leading others",
+      "specialization": "Deep technical expertise"
     },
-    "results": {
-      "title": "Your career-direction analysis",
-      "description": "The results summarize patterns found in your answers.",
-      "strongestDirections": "Strongest career directions",
-      "matchLabel": "alignment",
-      "strengths": "Current strengths",
-      "developmentPriorities": "Development priorities",
-      "nextSteps": "Recommended next steps",
-      "explorePath": "Explore career path",
-      "restart": "Restart questionnaire"
+    "experience": {
+      "none": "None yet",
+      "less-than-one": "Less than 1 year",
+      "one-to-three": "1 to 3 years",
+      "three-to-five": "3 to 5 years",
+      "more-than-five": "More than 5 years"
+    },
+    "result": {
+      "title": "Start by exploring {direction}",
+      "description": "These three came out highest of the six directions the tool knows. If your field is medicine, law, teaching or engineering design, it is not on the list and this ranking will not help much.",
+      "both": "You enjoy it and are good at it: {work}",
+      "likes": "You enjoy it: {work}",
+      "good": "You are good at it: {work}",
+      "developTitle": "What to develop first"
+    },
+    "next": {
+      "title": "Bring these three directions to a consultation",
+      "text": "We look at your courses, projects and priorities together and turn the list into one plan. It is for current students and recent graduates.",
+      "action": "See career consultation",
+      "alternative": "Or see what one role asks for"
+    },
+    "cta": {
+      "title": "Still unsure where your degree leads?",
+      "description": "Tell us what you study and what you are considering. We will help you compare the options and choose a first step.",
+      "whatsapp": "Hello, I used the career direction quiz on your website and I would like a consultation."
     }
   }
 }

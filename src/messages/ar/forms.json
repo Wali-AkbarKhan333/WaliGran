@@ -1,191 +1,155 @@
 {
-    "ContactForm": {
-      "name": "الاسم الكامل",
-      "namePlaceholder": "أدخل اسمك",
-  
+  "ContactForm": {
+    "title": "أرسل رسالة",
+    "subject": "ما موضوع رسالتك؟",
+    "subjects": [
+      "سؤال عن خدمة",
+      "مشكلة في الموقع",
+      "بياناتي أو الخصوصية",
+      "موضوع آخر"
+    ],
+    "message": "نص الرسالة",
+    "messagePlaceholder": "اكتب سؤالك، أو اسم الصفحة والمشكلة التي واجهتها.",
+    "name": "الاسم",
+    "contact": {
+      "replyBy": "كيف تفضّل أن نرد عليك؟",
+      "whatsappOption": "واتساب",
+      "phoneOption": "مكالمة",
+      "emailOption": "البريد",
+      "whatsapp": "رقم واتساب",
+      "phone": "رقم الجوال",
+      "phonePlaceholder": "05X XXX XXXX",
+      "phoneHelp": "إذا كان الرقم من خارج السعودية فابدأ برمز الدولة.",
       "email": "البريد الإلكتروني",
-      "emailPlaceholder": "name@example.com",
-  
-      "phone": "رقم الهاتف أو واتساب",
-      "phonePlaceholder": "+966 5X XXX XXXX",
-      "phoneHelp": "اكتب رمز الدولة مع الرقم عند الإمكان.",
-  
-      "personType": "الفئة",
-      "personTypePlaceholder": "اختر الفئة",
-      "studentOption": "طالب جامعي",
-      "employeeOption": "موظف",
-      "otherOption": "أخرى",
-  
-      "universityName": "اسم الجامعة",
-      "universityNamePlaceholder": "أدخل اسم الجامعة",
-  
-      "companyName": "اسم الشركة",
-      "companyNamePlaceholder": "أدخل اسم الشركة",
-  
-      "otherOrganization": "الجهة أو الصفة",
-      "otherOrganizationPlaceholder": "اكتب الجهة أو الصفة المناسبة",
-  
-      "optional": "اختياري",
-  
-      "subject": "موضوع الرسالة",
-      "subjectPlaceholder": "اكتب موضوعاً مختصراً",
-  
-      "message": "الرسالة",
-      "messagePlaceholder": "اشرح استفسارك أو ملاحظتك بوضوح.",
-  
-      "submit": "إرسال الرسالة",
-      "submitting": "جارٍ الإرسال",
-  
-      "requiredError": "أكمل جميع الحقول المطلوبة.",
-      "emailError": "أدخل بريداً إلكترونياً صحيحاً.",
-      "phoneError": "أدخل رقم هاتف أو واتساب صحيحاً.",
-      "personTypeError": "اختر الفئة المناسبة.",
-      "messageLengthError": "اكتب 30 حرفاً على الأقل في الرسالة.",
-      "requestError": "تعذر إرسال الرسالة. حاول مرة أخرى.",
-  
-      "successTitle": "تم استلام رسالتك",
-      "successDescription": "تمت معالجة النموذج بنجاح.",
-      "sendAnother": "إرسال رسالة أخرى"
+      "emailPlaceholder": "name@example.com"
     },
-    "ConsultationForm": {
-        "name": "الاسم الكامل",
-        "namePlaceholder": "أدخل اسمك",
-      
-        "email": "البريد الإلكتروني",
-        "emailPlaceholder": "name@example.com",
-      
-        "phone": "رقم الهاتف أو واتساب",
-        "phonePlaceholder": "+966 5X XXX XXXX",
-        "phoneHelp": "اكتب رمز الدولة مع الرقم عند الإمكان.",
-      
-        "userType": "الفئة",
-        "userTypePlaceholder": "اختر الفئة",
-        "studentOption": "طالب جامعي",
-        "employeeOption": "موظف",
-        "graduateOption": "خريج أو باحث عن عمل",
-        "otherOption": "أخرى",
-      
-        "universityName": "اسم الجامعة",
-        "universityNamePlaceholder": "أدخل اسم الجامعة",
-      
-        "companyName": "اسم الشركة",
-        "companyNamePlaceholder": "أدخل اسم الشركة",
-      
-        "otherOrganization": "الجهة أو الصفة",
-        "otherOrganizationPlaceholder": "أدخل الجهة أو الصفة المناسبة",
-      
-        "optional": "اختياري",
-      
-        "service": "الخدمة المطلوبة",
-"servicePlaceholder": "اختر الخدمة",
-
-"careerConsultationOption": "الاستشارة والإرشاد المهني — 500 ر.س",
-"careerRoadmapOption": "خارطة الطريق المهنية — 300 ر.س",
-"courseSelectionOption": "اختيار الدورات وربطها بالأهداف المهنية — 200 ر.س",
-
-"cvWritingOption": "كتابة سيرة ذاتية احترافية ومتوافقة مع ATS — 250 ر.س",
-"cvCustomizationOption": "تخصيص السيرة الذاتية لوظيفة محددة — 250 ر.س",
-"coverLetterWritingOption": "كتابة خطاب تغطية احترافي — 100 ر.س",
-
-"linkedinCreationOption": "إنشاء وتحسين ملف لينكدإن — 400 ر.س",
-"linkedinReviewOption": "مراجعة لينكدإن وتقديم التوصيات — 150 ر.س",
-
-"jobSearchStrategyOption": "استراتيجية البحث عن الوظائف والتدريب — 200 ر.س",
-"applications5Option": "التقديم على 5 وظائف — 250 ر.س",
-"applications10Option": "التقديم على 10 وظائف — 485 ر.س",
-"applications20Option": "التقديم على 20 وظيفة — 900 ر.س",
-
-"mockInterviewOption": "مقابلة تجريبية للخريجين الجدد — 300 ر.س",
-
-"fypDirectionOption": "اتجاه مشروع التخرج والتخطيط البحثي — 400 ر.س",
-"fypEndToEndOption": "إرشاد مشروع التخرج ومتابعته — 1500–3000 ر.س",
-
-"portfolioReviewOption": "مراجعة GitHub وملف الأعمال — 200 ر.س",
-
-"otherServiceOption": "أخرى / غير متأكد",
-
-"selectedPrice": "سعر الخدمة",
-      
-        "targetArea": "الوظيفة أو المجال المستهدف",
-        "targetAreaPlaceholder": "مثال: هندسة البرمجيات أو تحليل البيانات",
-      
-        "preferredLanguage": "لغة الاستشارة المفضلة",
-        "preferredLanguagePlaceholder": "اختر اللغة",
-        "englishOption": "الإنجليزية",
-        "arabicOption": "العربية",
-      
-        "preferredContactMethod": "طريقة التواصل المفضلة",
-        "preferredContactMethodPlaceholder": "اختر طريقة التواصل",
-        "whatsappOption": "واتساب",
-        "phoneOption": "مكالمة هاتفية",
-        "emailOption": "البريد الإلكتروني",
-      
-        "background": "الخلفية الحالية",
-        "backgroundPlaceholder": "لخص تعليمك وخبرتك ومهاراتك ووضعك المهني الحالي.",
-      
-        "goals": "هدفك من الاستشارة",
-        "goalsPlaceholder": "وضح القرار أو المشكلة أو النتيجة التي تريد الوصول إليها.",
-      
-        "preferredDate": "التاريخ المفضل",
-        "preferredTime": "الوقت المفضل",
-      
-        "consentLabel": "أوافق على استخدام المعلومات التي قدمتها للتواصل معي ومعالجة طلب الاستشارة.",
-      
-        "submit": "إرسال طلب الاستشارة",
-        "submitting": "جارٍ إرسال الطلب",
-      
-        "requiredError": "أكمل جميع الحقول المطلوبة.",
-        "emailError": "أدخل بريداً إلكترونياً صحيحاً.",
-        "phoneError": "أدخل رقم هاتف أو واتساب صحيحاً.",
-        "backgroundLengthError": "اكتب 40 حرفاً على الأقل عن خلفيتك.",
-        "goalsLengthError": "اكتب 30 حرفاً على الأقل عن هدفك.",
-        "consentError": "يجب الموافقة على استخدام المعلومات لمعالجة الطلب.",
-        "requestError": "تعذر إرسال طلب الاستشارة. حاول مرة أخرى.",
-      
-        "successTitle": "تم استلام طلب الاستشارة",
-        "successDescription": "تمت معالجة الطلب بنجاح. لا يعد الموعد مؤكداً حتى يتم التواصل معك.",
-        "sendAnother": "إرسال طلب آخر"
-      },
-      "SearchForm": {
-        "searchLabel": "البحث",
-        "searchPlaceholder": "ابحث بالعنوان أو الموضوع أو المهارة أو الجهة أو الموقع",
-        "searchAction": "بحث",
-        "typeLabel": "نوع المحتوى",
-        "allTypes": "جميع المحتويات",
-        "types": {
-          "career-path": "المسارات المهنية",
-          "career-tool": "الأدوات المهنية",
-          "solution": "الحلول",
-          "resource": "المصادر",
-          "industry": "القطاعات",
-          "city": "المدن",
-          "company": "الشركات",
-          "university": "الجامعات"
-        }
-      },
-      "SearchResults": {
-        "filters": {
-          "all": "الكل"
-        },
-        "results": {
-          "resultCount": "{count} نتيجة",
-          "viewResult": "عرض النتيجة"
-        },
-        "empty": {
-          "initialTitle": "ابدأ البحث",
-          "initialDescription": "أدخل حرفين على الأقل للبحث في محتوى المنصة.",
-          "noResultsTitle": "لم يتم العثور على نتائج",
-          "noResultsDescription": "جرّب عبارة أوسع أو تهجئة مختلفة أو نوع محتوى آخر."
-        },
-        "types": {
-          "career-path": "مسار مهني",
-          "career-tool": "أداة مهنية",
-          "solution": "حل",
-          "resource": "مصدر",
-          "industry": "قطاع",
-          "city": "مدينة",
-          "company": "شركة",
-          "university": "جامعة"
-        }
-      }
+    "submit": "إرسال الرسالة",
+    "submitting": "جارٍ الإرسال",
+    "submitNote": "لا تكتب كلمات مرور أو أرقام هوية أو بيانات بطاقات.",
+    "privacyLink": "كيف نستخدم بياناتك",
+    "errors": {
+      "name": "اكتب اسمك لنعرف مع من نتواصل.",
+      "email": "تحقق من البريد الإلكتروني، مثل name@example.com.",
+      "phone": "تحقق من الرقم. رقم الجوال السعودي من 10 أرقام ويبدأ بـ 05.",
+      "message": "اكتب بضع كلمات على الأقل عما تحتاجه.",
+      "request": "لم تُرسل رسالتك، ونصها ما زال محفوظاً هنا. تحقق من الاتصال ثم اضغط إرسال مرة أخرى."
+    },
+    "success": {
+      "title": "شكراً {name}، وصلتنا رسالتك.",
+      "description": "سنرد عليك عبر وسيلة التواصل التي كتبتها.",
+      "nextTitle": "إلى أن نرد عليك",
+      "next": [
+        "إذا كان سؤالك عن خدمة، فصفحة الأسعار توضح ما تشمله كل خدمة.",
+        "إذا نسيت شيئاً فأضفه عبر واتساب بدلاً من إرسال نموذج ثانٍ."
+      ],
+      "whatsapp": "أضف شيئاً عبر واتساب",
+      "whatsappMessage": "مرحباً واليجران، معك {name}. أرسلت رسالة عبر نموذج التواصل وأود أن أضيف:",
+      "again": "إرسال رسالة أخرى"
+    }
+  },
+  "ConsultationForm": {
+    "title": "أخبرنا بما تحتاجه",
+    "intro": "أربع إجابات قصيرة، والباقي اختياري.",
+    "name": "الاسم",
+    "contact": {
+      "replyBy": "كيف تفضّل أن نرد عليك؟",
+      "whatsappOption": "واتساب",
+      "phoneOption": "مكالمة",
+      "emailOption": "البريد",
+      "whatsapp": "رقم واتساب",
+      "phone": "رقم الجوال",
+      "phonePlaceholder": "05X XXX XXXX",
+      "phoneHelp": "إذا كان الرقم من خارج السعودية فابدأ برمز الدولة.",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "name@example.com"
+    },
+    "service": "ما الخدمة المطلوبة؟",
+    "servicePlaceholder": "اختر خدمة",
+    "serviceUnsure": "لست متأكداً، ساعدوني في الاختيار",
+    "goals": "ما الذي تريد الوصول إليه؟",
+    "goalsPlaceholder": "مثال: تخرجت في تقنية المعلومات وأبحث عن أول وظيفة في الرياض.",
+    "goalsHelp": "سطر أو سطران يكفيان.",
+    "more": "أضف تفاصيل أكثر (اختياري)",
+    "targetArea": "الوظيفة أو المجال المستهدف",
+    "targetAreaPlaceholder": "مثال: محلل بيانات",
+    "background": "خلفيتك",
+    "backgroundPlaceholder": "المؤهل والخبرة وأهم المهارات، أو رابط حسابك في لينكدإن.",
+    "userType": "وضعك الحالي",
+    "choose": "اختر",
+    "userTypes": {
+      "student": "طالب جامعي",
+      "graduate": "خريج جديد أو باحث عن عمل",
+      "employee": "على رأس العمل",
+      "other": "غير ذلك"
+    },
+    "organization": "الجامعة أو جهة العمل",
+    "language": "لغة المحادثة",
+    "date": "التاريخ المفضل",
+    "time": "الوقت المفضل",
+    "timeHelp": "هذا تفضيل فقط، ويتأكد الموعد بعد أن نتفق عليه معك.",
+    "consent": "أوافق على استخدام هذه البيانات للتواصل معي ومعالجة هذا الطلب.",
+    "privacyLink": "سياسة الخصوصية",
+    "submit": "إرسال الطلب",
+    "submitting": "جارٍ الإرسال",
+    "submitNote": "إرسال الطلب لا يحجز موعداً ولا يترتب عليه أي دفع.",
+    "errors": {
+      "name": "اكتب اسمك لنعرف مع من نتواصل.",
+      "email": "تحقق من البريد الإلكتروني، مثل name@example.com.",
+      "phone": "تحقق من الرقم. رقم الجوال السعودي من 10 أرقام ويبدأ بـ 05.",
+      "service": "اختر خدمة، أو اختر «لست متأكداً».",
+      "goals": "اكتب بضع كلمات على الأقل عما تريده.",
+      "consent": "ضع علامة هنا لنتمكن من التواصل معك بشأن الطلب.",
+      "request": "لم يُرسل طلبك، وإجاباتك ما زالت محفوظة هنا. تحقق من الاتصال ثم اضغط إرسال مرة أخرى.",
+      "requestWhatsapp": "أو أرسله عبر واتساب"
+    },
+    "success": {
+      "title": "شكراً {name}، وصلنا طلبك.",
+      "description": "سنرد عليك بالطريقة التي اخترتها. لا يُحجز أي موعد قبل أن نتفق عليه معك.",
+      "nextTitle": "جهّز هذه الأشياء إلى أن نرد",
+      "next": [
+        "سيرتك الذاتية الحالية، حتى لو كانت قديمة أو غير مكتملة.",
+        "رابط حسابك في لينكدإن إن وجد.",
+        "إعلان أو إعلانان لوظائف تود التقديم عليها."
+      ],
+      "whatsapp": "أضف شيئاً عبر واتساب",
+      "whatsappMessage": "مرحباً واليجران، معك {name}. أرسلت طلب استشارة وأود أن أضيف:",
+      "again": "إرسال طلب آخر"
+    }
+  },
+  "SearchForm": {
+    "label": "عمّ تبحث؟",
+    "placeholder": "مثال: محلل بيانات، السيرة الذاتية، الرياض",
+    "action": "بحث"
+  },
+  "SearchResults": {
+    "all": "الكل",
+    "filterLabel": "تصفية النتائج حسب النوع",
+    "types": {
+      "career-path": "المسارات المهنية",
+      "career-tool": "الأدوات المهنية",
+      "solution": "الخدمات",
+      "resource": "الأدلة",
+      "industry": "القطاعات",
+      "city": "المدن",
+      "company": "الشركات",
+      "university": "الجامعات"
+    },
+    "count": "{count, plural, one {نتيجة واحدة} two {نتيجتان} few {# نتائج} other {# نتيجة}} عن «{query}»",
+    "partial": "لا توجد صفحة تطابق عبارة «{query}» كاملة، وهذه صفحات تطابق جزءاً منها.",
+    "tooShort": "اكتب حرفين على الأقل للبحث.",
+    "noneTitle": "لا توجد نتائج عن «{query}»",
+    "noneInType": "لا توجد نتائج عن «{query}» ضمن {type}.",
+    "showAll": "ابحث في كل الصفحات",
+    "noneDescription": "جرّب كلمة واحدة أقصر، مثل مسمى وظيفي أو مدينة أو مهارة. ويمكنك كتابتها باللغة الأخرى أيضاً.",
+    "popularTitle": "عمليات بحث شائعة",
+    "popular": [
+      "السيرة الذاتية",
+      "لينكدإن",
+      "المقابلات",
+      "البرمجيات",
+      "الأمن السيبراني",
+      "الرياض"
+    ],
+    "startTitle": "أو انتقل مباشرة إلى"
   }
+}

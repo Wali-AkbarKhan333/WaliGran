@@ -1,64 +1,148 @@
 {
   "Solutions": {
     "metadata": {
-      "title": "Career Services in Saudi Arabia | Wali Gran",
-      "description": "Explore career services in Saudi Arabia for students, graduates, and professionals, including career consultation, CV writing, LinkedIn optimization, interview preparation, and job application support."
+      "title": "Career Services and Prices in Saudi Arabia | Wali Gran",
+      "description": "Find the right career service for your situation: job applications on your behalf, LinkedIn, CV, student guidance, or mock interviews, with prices."
     },
+    "breadcrumb": "Services",
     "hero": {
-      "eyebrow": "Career services",
-      "title": "Career Services and Professional Support in Saudi Arabia",
-      "description": "Get structured support for career planning, CVs, LinkedIn, interviews, job applications, and professional positioning based on your goals and next career step."
+      "title": "Which career service do you need?",
+      "description": "Start with where you are now. Each service shows its price, the steps, and what you receive, and you can combine them.",
+      "book": "Book a consultation",
+      "whatsapp": "Ask on WhatsApp",
+      "whatsappMessage": "Hello Tutor Wali, I am not sure which service I need. My situation is: ",
+      "pick": "Where are you now?"
     },
-    "filters": {
-      "searchLabel": "Search solutions",
-      "searchPlaceholder": "Search by service, outcome, or category",
-      "categoryLabel": "Solution category",
-      "allCategories": "All categories",
-      "submit": "Apply filters"
+    "groups": {
+      "apply": {
+        "pick": "I want someone to apply for me",
+        "title": "You want the job, not the hours of applying",
+        "description": "We find vacancies that fit, you approve each one, and we tailor your CV and submit. Prefer to apply yourself? Take the search plan.",
+        "choose": {
+          "job-application-support": "Choose this to hand over the searching, tailoring, and form filling.",
+          "job-internship-search": "Choose this to run the search yourself with a clear list and routine."
+        }
+      },
+      "profile": {
+        "pick": "My CV or LinkedIn is weak",
+        "title": "You have the experience, but it does not show",
+        "description": "Fix what the next employer will see first. If you apply through forms, that is the CV. If you want recruiters to find you, it is LinkedIn.",
+        "choose": {
+          "cv-writing": "Choose this if your CV lists duties, is out of date, or does not exist.",
+          "linkedin-profile-optimization": "Choose this if you want recruiters to find you and understand your role.",
+          "cover-letter-writing": "Choose this if one specific advert asks for a letter.",
+          "portfolio-github-review": "Choose this if you apply for technical roles with a GitHub link."
+        }
+      },
+      "direction": {
+        "pick": "I am not sure of my direction",
+        "title": "You need a direction before documents",
+        "description": "Consultation and course guidance are for current students and recent graduates. The roadmap also suits professionals who are changing field.",
+        "choose": {
+          "career-consultation": "Choose this if you are stuck between options.",
+          "course-selection-career-alignment": "Choose this if you know the job and wonder what to study.",
+          "career-roadmap": "Choose this if you know the job and need a plan for a year or two."
+        }
+      },
+      "first": {
+        "pick": "I am graduating, or just graduated",
+        "title": "You are close to your first job",
+        "description": "Use the project you have to do anyway as evidence, and practise talking about it before an interview.",
+        "choose": {
+          "final-year-project-guidance": "For students who are choosing, planning, or building a graduation project.",
+          "interview-preparation": "For recent graduates with an interview coming."
+        }
+      }
     },
-    "results": {
-      "title": "Available solutions"
+    "order": {
+      "title": "Need more than one? Use this order",
+      "description": "Each step makes the next one easier. Skip any that you have already done well.",
+      "steps": [
+        {
+          "title": "Direction",
+          "text": "One target role. Without it, every document stays general."
+        },
+        {
+          "title": "CV",
+          "text": "The base document, with your evidence in one place."
+        },
+        {
+          "title": "LinkedIn",
+          "text": "The same facts, dates, and titles, written to be found."
+        },
+        {
+          "title": "Applications",
+          "text": "Sent by us or by you. Each one uses the CV and the profile."
+        },
+        {
+          "title": "Interview practice",
+          "text": "For recent graduates, when the first reply arrives."
+        }
+      ]
     },
-    "cards": {
-      "outcomes": "Expected outcomes",
-      "view": "View solution"
-    },
-    "empty": {
-      "title": "No solutions found",
-      "description": "No published solutions match the current search and category filters.",
-      "clearFilters": "Clear filters"
+    "faqTitle": "Before you choose",
+    "faqs": [
+      {
+        "question": "What if I choose the wrong service?",
+        "answer": "Send a WhatsApp message or write your situation in the consultation form, and say that you are not sure. We confirm the service, scope, and price with you before any work starts."
+      },
+      {
+        "question": "Do I have to buy a package?",
+        "answer": "No. Every service can be taken alone. Job application packages include tailoring an existing CV for each job, but a new base CV is priced separately."
+      },
+      {
+        "question": "Which services are only for students or graduates?",
+        "answer": "Career consultation and course guidance are for current students and recent graduates. Mock interviews are for recent graduates only, and graduation project guidance is for students. The rest are open to professionals too."
+      },
+      {
+        "question": "Do you guarantee a job?",
+        "answer": "No. We can control the quality of the search, the documents, and the preparation. The employer makes the decision."
+      }
+    ],
+    "cta": {
+      "title": "Still between two services?",
+      "description": "Describe your situation in two lines, and we will tell you which one to start with."
     }
   },
   "SolutionDetail": {
-    "breadcrumb": {
-      "home": "Home",
-      "solutions": "Solutions"
+    "breadcrumb": "Services",
+    "languages": "In Arabic or English",
+    "book": "Book this service",
+    "whatsapp": "Ask on WhatsApp",
+    "price": "Price",
+    "perApplication": "{price, number} SAR per application",
+    "choose": "Choose this option",
+    "deliverables": "What you receive",
+    "fit": {
+      "yes": "A good fit if",
+      "no": "Choose something else if"
     },
-    "pricing": {
-      "title": "Service Pricing",
-      "description": "Choose the option that best matches the support you need.",
-      "includedLabel": "CV customized for each vacancy",
-      "action": "Get started",
-      "note": ""
+    "process": "Who does what",
+    "processHelp": "Your steps are on one side and ours on the other, so you can see how much time it asks of you.",
+    "owners": {
+      "you": "You",
+      "us": "Wali Gran",
+      "both": "Together"
     },
-    "sections": {
-      "overview": "Solution overview",
-      "audience": "Who this solution supports",
-      "outcomes": "Expected outcomes",
-      "features": "What the solution includes",
-      "process": "How the process works",
-      "deliverables": "What you receive"
-    },
-    "actions": {
-      "backToSolutions": "View all solutions"
-    },
-    "consultation": {
-      "title": "Ready to take the next step?",
-      "description": "Book a consultation to discuss your needs, objectives, and the most suitable professional support.",
-      "action": "Book a Consultation"
-    },
-    "disclaimer": "Service scope, delivery format, timelines, and final deliverables may vary according to the client's needs and the information available."
+    "sendUs": "What we need from you",
+    "privacy": "Do not send passwords, ID numbers, or bank details.",
+    "timing": "We agree the scope and timing with you before work starts.",
+    "related": "What helps next",
+    "approval": {
+      "title": "Nothing goes out without your yes",
+      "description": "You should be able to decide in a minute, on your phone. For each vacancy we tell you what the job is, why it made the list, and what might count against you.",
+      "no": "If the answer is no, a short reason helps: too far, wrong level, or you already applied there. The next suggestions get better.",
+      "caption": "An example of the messages before one application",
+      "job": "Accountant, retail group, Jeddah",
+      "fitLabel": "Why it fits",
+      "fit": "You handle month-end closing and VAT returns, which are the two main duties.",
+      "gapLabel": "The gap",
+      "gap": "The advert asks for SAP. Your CV shows Oracle.",
+      "planLabel": "Our plan",
+      "plan": "State your Oracle experience clearly. We will not claim SAP.",
+      "question": "The advert link is attached. Shall we apply?",
+      "reply": "Yes, apply. I used SAP in training for two months, if that helps.",
+      "answer": "It does. We will describe it as training, not work experience."
+    }
   }
 }
-
-

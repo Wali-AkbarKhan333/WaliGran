@@ -1,64 +1,73 @@
 {
   "CvAnalyzer": {
+    "hero": {
+      "title": "Free CV checker with clear fixes",
+      "description": "Upload your CV and get a score out of 100, the sections we could not find and three things to fix first. No job ad needed."
+    },
+    "recipe": {
+      "title": "What the 100 points are made of",
+      "labels": ["Length for your level", "Standard sections", "Action wording", "Numbers and results", "Target role near the top", "Enough content"],
+      "note": "These weights are fixed and the same for everyone."
+    },
     "form": {
-      "title": "Analyze your CV",
-      "description": "Paste the complete text of your CV. Add a target role and optionally include a job description for a more relevant review.",
-      "cvText": "CV text",
-      "cvTextPlaceholder": "Paste the complete CV here, including headings, education, experience, skills, projects, and certifications.",
-      "targetRole": "Target role",
-      "targetRolePlaceholder": "For example: Software Engineer, Data Analyst, Project Coordinator",
-      "jobDescription": "Target job description",
-      "jobDescriptionPlaceholder": "Optional: paste the target job description to compare terminology and relevance.",
-      "experienceLevel": "Experience level"
+      "cvTitle": "Add your CV",
+      "targetTitle": "What are you aiming for?",
+      "role": "Target job title",
+      "roleHint": "We check that these words appear near the top of your CV.",
+      "rolePlaceholder": "Project coordinator",
+      "roleError": "Enter the job title you want.",
+      "submit": "Score my CV",
+      "busy": "Checking your CV"
     },
-    "experience": {
-      "student": "Student",
-      "graduate": "Graduate",
-      "junior": "Junior professional",
-      "midLevel": "Mid-level professional",
-      "senior": "Senior professional"
+    "parts": {
+      "length": {
+        "label": "Length for your level",
+        "note": "Your CV has {words} words. This tool expects {min} to {max} for your level.",
+        "fix": "If it is short, add projects, coursework or duties with detail. If it is long, cut older jobs and repeated skills first."
+      },
+      "structure": {
+        "label": "Standard sections",
+        "note": "Looks for six headings: summary, experience, education, skills, projects and certificates.",
+        "fix": "Give each section a plain heading, such as \"Experience\" or \"Projects\". Skip a section only if you truly have nothing for it."
+      },
+      "clarity": {
+        "label": "Action wording",
+        "note": "Adds points for verbs such as built or improved and takes points off for phrases such as \"responsible for\".",
+        "fix": "Rewrite three bullets so each one starts with what you did. \"Responsible for reports\" becomes \"Prepared the weekly sales report\"."
+      },
+      "evidence": {
+        "label": "Numbers and results",
+        "note": "Counts percentages, amounts, quantities and time periods.",
+        "fix": "Add a real number to at least two bullets: people served, records handled, hours saved, size of the project."
+      },
+      "relevance": {
+        "label": "Target role near the top",
+        "note": "Checks whether the words of your target job title are among roughly the first 50 different words of your CV.",
+        "fix": "Put the job title you want in the headline under your name, then mention it once in the summary."
+      },
+      "content": {
+        "label": "Enough content",
+        "note": "A CV between 150 and 1,200 words gets the most this part can give, about 13 points.",
+        "fix": "Expand thin sections if the CV is under 150 words, or cut it if it is over 1,200."
+      }
     },
-    "actions": {
-      "analyze": "Analyze my CV",
-      "analyzing": "Analyzing CV"
+    "result": {
+      "title": "Your CV scored {score} out of 100",
+      "description": "The score shows how well your CV follows common writing rules. It cannot tell whether your experience fits a job or whether a claim is true. Fix the biggest losses first, then check again.",
+      "sectionsTitle": "Sections we looked for",
+      "found": "found",
+      "notFound": "not found"
     },
-    "validation": {
-      "required": "Paste your CV and enter a target role.",
-      "minimumLength": "The CV text is too short. Paste at least 250 characters for a meaningful analysis.",
-      "requestError": "The CV could not be analyzed. Review the content and try again."
+    "next": {
+      "title": "Want the fixes written for you?",
+      "text": "Our CV writing service turns your real projects and duties into clear bullets for the job you want.",
+      "action": "See CV writing",
+      "alternative": "Have a job ad? Compare your CV with it"
     },
-    "results": {
-      "title": "Your CV analysis",
-      "overallScore": "Estimated CV score",
-      "wordCount": "Word count",
-      "detectedSections": "Detected sections",
-      "missingSections": "Missing or unclear sections",
-      "sectionScores": "Detailed review",
-      "strengths": "Current strengths",
-      "improvements": "Priority improvements",
-      "recommendedActions": "Recommended revisions",
-      "matchedKeywords": "Matched target keywords",
-      "missingKeywords": "Potentially missing target keywords",
-      "noKeywords": "No keywords were identified.",
-      "restart": "Analyze another CV"
-    },
-    "documentUpload": {
-      "label": "Upload your CV",
-      "description": "Upload a PDF, DOCX, or TXT document. The readable text will be extracted and placed in the CV text field for review.",
-      "chooseFile": "Choose document",
-      "replaceFile": "Replace document",
-      "removeFile": "Remove document",
-      "extracting": "Extracting text",
-      "extracted": "Document text extracted",
-      "supportedFiles": "Supported: PDF, DOCX, TXT",
-      "maximumSize": "Maximum size: 5 MB",
-      "fileName": "File name",
-      "fileType": "File type",
-      "pageCount": "Pages",
-      "wordCount": "Extracted words",
-      "invalidType": "Only PDF, DOCX, and TXT files are supported.",
-      "tooLarge": "The selected file exceeds the 5 MB limit.",
-      "extractionError": "The document text could not be extracted."
+    "cta": {
+      "title": "Not sure which fix matters most?",
+      "description": "Send us your CV and the job you want. We will tell you what is holding it back and how we can help.",
+      "whatsapp": "Hello, I checked my CV with your free CV checker and I would like help improving it."
     }
   }
 }

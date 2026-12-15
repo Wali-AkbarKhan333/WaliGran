@@ -1,323 +1,232 @@
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import {
-  CalendarClock,
-  Languages,
-  MessageCircle,
-} from "lucide-react";
-import {
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
-import { Suspense } from "react";
-import { createPageMetadata } from "@/lib/seo";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { consultationFaqs } from "@/app/[locale]/consultation/faqs";
+import { formatPrice } from "@/app/[locale]/pricing/format-price";
+import { WhatsAppLink } from "@/components/common/WhatsAppLink";
 import {
   ConsultationForm,
-  type ConsultationFormTranslations,
+  type ServiceGroup,
 } from "@/components/forms/consultation-form";
+import { Section } from "@/components/layout/Section";
+import { CtaBand } from "@/components/page/CtaBand";
+import { FaqSection } from "@/components/page/FaqSection";
+import { PageHero } from "@/components/page/PageHero";
+import { SectionHeading } from "@/components/page/SectionHeading";
+import {
+  servicePricing,
+  type PricingCategory,
+} from "@/config/service-pricing";
+import { Link } from "@/i18n/navigation";
+import { normalizeLocale } from "@/lib/localization";
+import { createPageMetadata } from "@/lib/seo";
+import { getWhatsAppHref } from "@/lib/whatsapp";
+import { messages } from "@/messages";
+import type { Locale } from "@/types/common";
 
 interface ConsultationPageProps {
-  params: Promise<{
-    locale: string;
-  }>;
+  params: Promise<{ locale: string }>;
 }
+
+/** Headings of the service list in the form, in the order they appear. */
+const serviceGroups: readonly {
+  categories: readonly PricingCategory[];
+  label: Record<Locale, string>;
+}[] = [
+  {
+    categories: ["jobSearch"],
+    label: { en: "Job search", ar: "البحث عن عمل" },
+  },
+  {
+    categories: ["branding", "portfolio"],
+    label: { en: "CV, LinkedIn and portfolio", ar: "السيرة ولينكدإن وملف الأعمال" },
+  },
+  {
+    categories: ["career"],
+    label: {
+      en: "Students and recent graduates",
+      ar: "للطلاب والخريجين الجدد",
+    },
+  },
+  {
+    categories: ["academic"],
+    label: { en: "Graduation project", ar: "مشروع التخرج" },
+  },
+];
 
 export async function generateMetadata({
   params,
 }: ConsultationPageProps): Promise<Metadata> {
-  const { locale } = await params;
-
+  const locale = normalizeLocale((await params).locale);
   const t = await getTranslations({
     locale,
     namespace: "ConsultationPage.metadata",
   });
 
-  const currentLocale =
-  locale === "ar" ? "ar" : "en";
-
-return createPageMetadata({
-  locale: currentLocale,
-  title: t("title"),
-  description: t("description"),
-  path: "/consultation",
-});
+  return createPageMetadata({
+    locale,
+    title: t("title"),
+    description: t("description"),
+    path: "/consultation",
+  });
 }
 
 export default async function ConsultationPage({
   params,
 }: Readonly<ConsultationPageProps>) {
-  const { locale } = await params;
+  const locale = normalizeLocale((await params).locale);
 
   setRequestLocale(locale);
 
-  const pageT = await getTranslations({
-    locale,
-    namespace: "ConsultationPage",
-  });
+  const t = await getTranslations({ locale, namespace: "ConsultationPage" });
+  const pricingT = await getTranslations({ locale, namespace: "PricingPage" });
+  const whatsappHref = getWhatsAppHref(t("whatsapp.message"));
 
-  const formT = await getTranslations({
-    locale,
-    namespace: "ConsultationForm",
-  });
+  const steps = t.raw("steps.items") as {
+    title: string;
+    description: string;
+  }[];
+  const choices = t.raw("choose.items") as {
+    service: string;
+    situation: string;
+  }[];
 
-  const safeLocale: "en" | "ar" =
-    locale === "ar" ? "ar" : "en";
-
-  const formTranslations: ConsultationFormTranslations = {
-    name: formT("name"),
-    namePlaceholder: formT("namePlaceholder"),
-
-    email: formT("email"),
-    emailPlaceholder: formT("emailPlaceholder"),
-
-    phone: formT("phone"),
-    phonePlaceholder: formT("phonePlaceholder"),
-    phoneHelp: formT("phoneHelp"),
-
-    userType: formT("userType"),
-    userTypePlaceholder: formT("userTypePlaceholder"),
-    studentOption: formT("studentOption"),
-    employeeOption: formT("employeeOption"),
-    graduateOption: formT("graduateOption"),
-    otherOption: formT("otherOption"),
-
-    universityName: formT("universityName"),
-    universityNamePlaceholder: formT(
-      "universityNamePlaceholder"
-    ),
-
-    companyName: formT("companyName"),
-    companyNamePlaceholder: formT(
-      "companyNamePlaceholder"
-    ),
-
-    otherOrganization: formT("otherOrganization"),
-    otherOrganizationPlaceholder: formT(
-      "otherOrganizationPlaceholder"
-    ),
-
-    optional: formT("optional"),
-
-    service: formT("service"),
-servicePlaceholder: formT(
-  "servicePlaceholder"
-),
-
-careerConsultationOption: formT(
-  "careerConsultationOption"
-),
-
-careerRoadmapOption: formT(
-  "careerRoadmapOption"
-),
-
-courseSelectionOption: formT(
-  "courseSelectionOption"
-),
-
-cvWritingOption: formT(
-  "cvWritingOption"
-),
-
-cvCustomizationOption: formT(
-  "cvCustomizationOption"
-),
-
-coverLetterWritingOption: formT(
-  "coverLetterWritingOption"
-),
-
-linkedinCreationOption: formT(
-  "linkedinCreationOption"
-),
-
-linkedinReviewOption: formT(
-  "linkedinReviewOption"
-),
-
-jobSearchStrategyOption: formT(
-  "jobSearchStrategyOption"
-),
-
-applications5Option: formT(
-  "applications5Option"
-),
-
-applications10Option: formT(
-  "applications10Option"
-),
-
-applications20Option: formT(
-  "applications20Option"
-),
-
-mockInterviewOption: formT(
-  "mockInterviewOption"
-),
-
-fypDirectionOption: formT(
-  "fypDirectionOption"
-),
-
-fypEndToEndOption: formT(
-  "fypEndToEndOption"
-),
-
-portfolioReviewOption: formT(
-  "portfolioReviewOption"
-),
-
-otherServiceOption: formT(
-  "otherServiceOption"
-),
-
-selectedPrice: formT(
-  "selectedPrice"
-),
-
-    targetArea: formT("targetArea"),
-    targetAreaPlaceholder: formT(
-      "targetAreaPlaceholder"
-    ),
-
-    preferredLanguage: formT("preferredLanguage"),
-    preferredLanguagePlaceholder: formT(
-      "preferredLanguagePlaceholder"
-    ),
-    englishOption: formT("englishOption"),
-    arabicOption: formT("arabicOption"),
-
-    preferredContactMethod: formT(
-      "preferredContactMethod"
-    ),
-    preferredContactMethodPlaceholder: formT(
-      "preferredContactMethodPlaceholder"
-    ),
-    whatsappOption: formT("whatsappOption"),
-    phoneOption: formT("phoneOption"),
-    emailOption: formT("emailOption"),
-
-    background: formT("background"),
-    backgroundPlaceholder: formT(
-      "backgroundPlaceholder"
-    ),
-
-    goals: formT("goals"),
-    goalsPlaceholder: formT("goalsPlaceholder"),
-
-    preferredDate: formT("preferredDate"),
-    preferredTime: formT("preferredTime"),
-
-    consentLabel: formT("consentLabel"),
-
-    submit: formT("submit"),
-    submitting: formT("submitting"),
-
-    requiredError: formT("requiredError"),
-    emailError: formT("emailError"),
-    phoneError: formT("phoneError"),
-    backgroundLengthError: formT(
-      "backgroundLengthError"
-    ),
-    goalsLengthError: formT("goalsLengthError"),
-    consentError: formT("consentError"),
-    requestError: formT("requestError"),
-
-    successTitle: formT("successTitle"),
-    successDescription: formT(
-      "successDescription"
-    ),
-    sendAnother: formT("sendAnother"),
-  };
+  const formGroups: readonly ServiceGroup[] = serviceGroups.map((group) => ({
+    label: group.label[locale],
+    options: servicePricing
+      .filter((item) => group.categories.includes(item.category))
+      .map((item) => ({
+        value: item.key,
+        label: pricingT(`services.${item.key}.title`),
+        price: formatPrice(item, locale),
+        note: item.noteKey ? pricingT(`notes.${item.noteKey}`) : undefined,
+      })),
+  }));
 
   return (
     <main>
-      <section className="border-b border-[var(--border-color)] bg-[var(--background-section)]">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-primary)]">
-            {pageT("eyebrow")}
-          </p>
+      <PageHero
+        locale={locale}
+        crumbs={[{ label: t("crumb"), href: "/consultation" }]}
+        title={t("title")}
+        description={t("description")}
+        className="max-lg:pb-8"
+        // Reserves the second column: the form below slides up into it.
+        media={<div aria-hidden="true" className="hidden lg:block lg:h-72" />}
+      />
 
-          <h1 className="mt-3 max-w-4xl text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
-            {pageT("title")}
-          </h1>
-
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--text-secondary)]">
-            {pageT("description")}
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.8fr_1.4fr] lg:px-8">
-        <aside className="space-y-5">
-          <InformationCard
-            icon={MessageCircle}
-            title={pageT("cards.guidance.title")}
-            description={pageT(
-              "cards.guidance.description"
-            )}
-          />
-
-          <InformationCard
-            icon={Languages}
-            title={pageT("cards.language.title")}
-            description={pageT(
-              "cards.language.description"
-            )}
-          />
-
-          <InformationCard
-            icon={CalendarClock}
-            title={pageT("cards.timing.title")}
-            description={pageT(
-              "cards.timing.description"
-            )}
-          />
-        </aside>
-
-        <Suspense
-          fallback={
-            <div
-              aria-hidden="true"
-              className="min-h-[40rem] rounded-[var(--radius-lg)] border border-[var(--border-color)] bg-[var(--background-card)]"
-            />
-          }
-        >
+      <Section
+        spacing="sm"
+        className="relative pt-0! sm:pt-0!"
+        containerClassName="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16"
+      >
+        <div className="-mt-16 min-w-0 lg:order-2 lg:-mt-[23rem]">
           <ConsultationForm
-            locale={safeLocale}
-            translations={formTranslations}
+            locale={locale}
+            copy={messages[locale].ConsultationForm}
+            serviceGroups={formGroups}
           />
-        </Suspense>
-      </section>
-    </main>
-  );
-}
+        </div>
 
-function InformationCard({
-  icon: Icon,
-  title,
-  description,
-}: Readonly<{
-  icon: typeof MessageCircle;
-  title: string;
-  description: string;
-}>) {
-  return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--border-color)] bg-[var(--background-card)] p-5">
-      <div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-        <Icon
-          aria-hidden="true"
-          className="h-5 w-5"
+        <div className="lg:pt-16">
+          <h2 className="text-balance text-[clamp(1.5rem,2.6vw,2.25rem)] font-bold leading-[1.2]">
+            {t("steps.title")}
+          </h2>
+
+          <ol className="mt-8">
+            {steps.map((step, index) => (
+              <li
+                key={step.title}
+                className="relative flex gap-5 pb-9 last:pb-0"
+              >
+                {index < steps.length - 1 ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute start-[1.1875rem] top-10 h-full w-0.5 bg-[var(--color-accent)]"
+                  />
+                ) : null}
+                <span
+                  aria-hidden="true"
+                  className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] font-bold text-white"
+                >
+                  {index + 1}
+                </span>
+                <div className="pt-1">
+                  <h3 className="text-xl font-bold">{step.title}</h3>
+                  <p className="mt-2 max-w-[52ch] text-lg leading-8 text-[var(--text-secondary)]">
+                    {step.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          {whatsappHref ? (
+            <div className="mt-10 flex flex-col items-start gap-5 rounded-[2rem] bg-[#c5e8d5] p-6 text-[#0c2b1d] sm:p-8">
+              <div>
+                <h2 className="text-2xl font-bold">{t("whatsapp.title")}</h2>
+                <p className="mt-1 text-lg">{t("whatsapp.description")}</p>
+              </div>
+              <WhatsAppLink
+                href={whatsappHref}
+                label={t("whatsapp.label")}
+                locale={locale}
+                placement="consultation-aside"
+              />
+            </div>
+          ) : null}
+        </div>
+      </Section>
+
+      <Section aria-labelledby="choose" background="muted">
+        <SectionHeading
+          id="choose"
+          title={t("choose.title")}
+          description={t("choose.description")}
         />
-      </div>
 
-      <h2 className="mt-4 text-lg font-bold text-[var(--text-primary)]">
-        {title}
-      </h2>
+        <ul className="mt-10 border-t border-[var(--gray-300)]">
+          {choices.map(({ service, situation }) => {
+            const item = servicePricing.find((entry) => entry.key === service);
 
-      <p className="mt-2 leading-7 text-[var(--text-secondary)]">
-        {description}
-      </p>
-    </div>
+            return item ? (
+              <li key={service} className="border-b border-[var(--gray-300)]">
+                <Link
+                  href={`/consultation?service=${service}`}
+                  className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 rounded-[var(--radius-xs)] py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] lg:grid-cols-[1.2fr_1fr_auto]"
+                >
+                  <span className="text-lg leading-7 lg:text-xl">
+                    {situation}
+                  </span>
+                  <span className="col-start-1 font-bold leading-7 text-[var(--color-primary)] lg:col-start-2 lg:text-lg">
+                    {pricingT(`services.${service}.title`)}
+                    <span className="font-normal text-[var(--text-secondary)]">
+                      {" · "}
+                      {formatPrice(item, locale)}
+                    </span>
+                  </span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="col-start-2 row-span-2 row-start-1 h-6 w-6 text-[var(--color-primary)] transition-transform group-hover:translate-x-1 motion-reduce:transition-none lg:col-start-3 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                  />
+                </Link>
+              </li>
+            ) : null;
+          })}
+        </ul>
+      </Section>
+
+      <FaqSection locale={locale} items={consultationFaqs} />
+
+      <CtaBand
+        locale={locale}
+        title={t("cta.title")}
+        description={t("cta.description")}
+        action={{ href: "/pricing", label: t("cta.action") }}
+        whatsappMessage={t("whatsapp.message")}
+        placement="consultation-cta"
+      />
+    </main>
   );
 }

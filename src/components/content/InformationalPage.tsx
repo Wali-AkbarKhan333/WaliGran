@@ -1,63 +1,58 @@
-﻿import type { ReactNode } from "react";
+import { getTranslations } from "next-intl/server";
 
-interface InformationalPageSection {
-  id: string;
-  title: string;
-  content: ReactNode;
-}
+import { Section } from "@/components/layout/Section";
+import { GuideSections } from "@/components/page/GuideSections";
+import { PageHero } from "@/components/page/PageHero";
+import { TableOfContents } from "@/components/page/TableOfContents";
+import type { ContentSection, Locale } from "@/types/common";
 
 interface InformationalPageProps {
-  eyebrow?: string;
+  locale: Locale;
+  /** Path without the locale, for example "/privacy". */
+  path: string;
   title: string;
   description: string;
-  sections: readonly InformationalPageSection[];
+  /** ISO date of the last change to the text. */
+  updatedAt: string;
+  sections: readonly ContentSection[];
 }
 
-export function InformationalPage({
-  eyebrow,
+/** Reading layout for policies: contents list beside plain sections. */
+export async function InformationalPage({
+  locale,
+  path,
   title,
   description,
+  updatedAt,
   sections,
 }: Readonly<InformationalPageProps>) {
+  const t = await getTranslations({ locale, namespace: "LegalPages" });
+
+  const updated = new Intl.DateTimeFormat(
+    locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB",
+    { dateStyle: "long", timeZone: "UTC" }
+  ).format(new Date(updatedAt));
+
   return (
     <main>
-      <section className="border-b border-[var(--border-color)] bg-[var(--background-section)]">
-        <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          {eyebrow ? (
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-primary)]">
-              {eyebrow}
-            </p>
-          ) : null}
+      <PageHero
+        locale={locale}
+        crumbs={[{ label: title, href: path }]}
+        title={title}
+        description={description}
+        facts={[`${t("updated")}: ${updated}`]}
+        className="[&_h1]:text-[clamp(2rem,3.6vw,3rem)]"
+      />
 
-          <h1 className="mt-3 text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
-            {title}
-          </h1>
-
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--text-secondary)]">
-            {description}
-          </p>
+      <Section
+        spacing="sm"
+        containerClassName="grid grid-cols-1 gap-12 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-20"
+      >
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <TableOfContents locale={locale} sections={sections} />
         </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="space-y-12">
-          {sections.map((section) => (
-            <article
-              key={section.id}
-              id={section.id}
-              className="scroll-mt-24"
-            >
-              <h2 className="text-2xl font-bold text-[var(--text-primary)]">
-                {section.title}
-              </h2>
-
-              <div className="mt-4 space-y-4 leading-8 text-[var(--text-secondary)]">
-                {section.content}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+        <GuideSections locale={locale} sections={sections} />
+      </Section>
     </main>
   );
 }

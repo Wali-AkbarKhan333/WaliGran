@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 
 import { ResourceDetailPage } from "@/components/resources/ResourceDetailPage";
 import {
@@ -187,12 +184,8 @@ export default async function ResourceRoute({
   const relatedResources =
     await resourceRepository.getRelated(
       resource.id,
-      2
+      3
     );
-
-  const t = await getTranslations(
-    "ResourceDetail"
-  );
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
@@ -206,9 +199,10 @@ export default async function ResourceRoute({
       currentLocale
     ),
     description: getLocalizedText(
-      resource.summary,
+      resource.seo.description,
       currentLocale
     ),
+    image: `${siteUrl}/brand/waligran-social.png`,
     articleSection: getLocalizedText(
       resource.categoryLabel,
       currentLocale
@@ -231,11 +225,16 @@ export default async function ResourceRoute({
         resource.author.name,
         currentLocale
       ),
+      url: siteUrl,
     },
     publisher: {
       "@type": "Organization",
       name: "Wali Gran",
       url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/brand/waligran-icon.png`,
+      },
     },
   };
 
@@ -254,38 +253,6 @@ export default async function ResourceRoute({
         locale={currentLocale}
         resource={resource}
         relatedResources={relatedResources}
-        translations={{
-          breadcrumbHome: t("breadcrumb.home"),
-          breadcrumbResources: t(
-            "breadcrumb.resources"
-          ),
-          readingTime: t("meta.readingTime"),
-          published: t("meta.published"),
-          updated: t("meta.updated"),
-          author: t("meta.author"),
-          keyTakeaways: t(
-            "sections.keyTakeaways"
-          ),
-          relatedResources: t(
-            "sections.relatedResources"
-          ),
-          relatedAction: t(
-            "actions.readRelated"
-          ),
-          consultationTitle: t(
-            "consultation.title"
-          ),
-          consultationDescription: t(
-            "consultation.description"
-          ),
-          consultationAction: t(
-            "consultation.action"
-          ),
-          backToResources: t(
-            "actions.backToResources"
-          ),
-          disclaimer: t("disclaimer"),
-        }}
       />
     </>
   );

@@ -1,1218 +1,613 @@
-"use client";
-
-import {
-    BriefcaseBusiness,
-    CheckCircle2,
-    ClipboardCheck,
-    FileCheck2,
-    FileText,
-    GraduationCap,
-    Linkedin,
-    Map,
-    MessageCircle,
-    PenLine,
-    ScanSearch,
-    Search,
-    Send,
-    Sparkles,
-    Target,
-    UserCheck,
-    Waypoints,
-    Compass,
-} from "lucide-react";
-import {
-  useEffect,
-  useState,
-} from "react";
+import { Check, X } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
+import type { Locale } from "@/types/common";
 
-interface SolutionHeroVisualProps {
-  slug: string;
-  locale: "en" | "ar";
+/*
+ * One example of the real work per service. Every sheet is readable text, is
+ * labelled as an example, and shows invented people and employers only.
+ */
+
+type Say = (en: string, ar: string) => string;
+
+const ink = "text-[#14283c]";
+const soft = "text-[#4a6076]";
+const markCss = `
+@media (prefers-reduced-motion: no-preference) {
+  .sheet-mark { background-size: 0% 100%; animation: sheet-mark .7s .5s ease-out forwards; }
+  @keyframes sheet-mark { to { background-size: 100% 100%; } }
+}`;
+
+/** Highlighter stroke. It sweeps once when the page opens. */
+function Mark({ children }: Readonly<{ children: ReactNode }>) {
+  return (
+    <mark className="sheet-mark bg-transparent bg-[linear-gradient(#ffdc94,#ffdc94)] bg-[length:100%_100%] bg-no-repeat px-0.5 text-inherit rtl:bg-right">
+      {children}
+    </mark>
+  );
 }
 
-export function SolutionHeroVisual({
-    slug,
-    locale,
-  }: Readonly<SolutionHeroVisualProps>) {
-    if (slug === "cv-writing") {
-      return (
-        <CvWritingVisual
-          locale={locale}
-        />
-      );
-    }
-  
-    const config =
-      getServiceVisualConfig(
-        slug,
-        locale
-      );
-  
-    if (!config) {
-      return null;
-    }
-  
-    return (
-      <ServiceFlowVisual
-        config={config}
-      />
-    );
-  }
-
-interface CvWritingVisualProps {
-  locale: "en" | "ar";
-}
-
-const cvSteps = [
-  {
-    key: "raw",
-    icon: FileText,
-  },
-  {
-    key: "analysis",
-    icon: ScanSearch,
-  },
-  {
-    key: "optimization",
-    icon: Sparkles,
-  },
-  {
-    key: "professional",
-    icon: FileCheck2,
-  },
-  {
-    key: "ready",
-    icon: Target,
-  },
-] as const;
-
-export function CvWritingVisual({
-  locale,
-}: Readonly<CvWritingVisualProps>) {
-  const [activeStep, setActiveStep] =
-    useState(0);
-
-  useEffect(() => {
-    const timer =
-      window.setInterval(() => {
-        setActiveStep((current) =>
-          current ===
-          cvSteps.length - 1
-            ? 0
-            : current + 1
-        );
-      }, 1400);
-
-    return () => {
-      window.clearInterval(timer);
-    };
-  }, []);
-
-  const labels =
-    locale === "ar"
-      ? {
-          title:
-            "من سيرة عادية إلى سيرة جاهزة للتقديم",
-          raw: "السيرة الحالية",
-          analysis: "تحليل ATS",
-          optimization: "التحسين",
-          professional:
-            "سيرة احترافية",
-          ready: "جاهزة للتقديم",
-          score: "درجة ATS",
-          before: "قبل",
-          after: "بعد",
-        }
-      : {
-          title:
-            "From raw CV to application-ready",
-          raw: "Current CV",
-          analysis: "ATS Analysis",
-          optimization: "Optimization",
-          professional:
-            "Professional CV",
-          ready: "Ready to Apply",
-          score: "ATS Score",
-          before: "Before",
-          after: "After",
-        };
-
-  const atsScore =
-    getAnimatedScore(activeStep);
-
+function Paper({
+  children,
+  className,
+}: Readonly<{ children: ReactNode; className?: string }>) {
   return (
     <div
       className={cn(
-        "relative mx-auto w-full",
-        "max-w-[520px]",
-        "overflow-visible"
+        "rounded-2xl bg-white p-5 text-base leading-7 shadow-[0_30px_60px_-30px_#000] sm:p-7",
+        ink,
+        className
       )}
     >
-      {/* Background glow */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute",
-          "inset-[12%]",
-          "rounded-full",
-          "bg-[var(--color-primary-light)]",
-          "opacity-70 blur-3xl"
-        )}
-      />
-
-      <div className="relative py-5">
-        {/* Heading */}
-        <div className="mb-6 text-center">
-          <p className="text-sm font-semibold text-[var(--color-primary)]">
-            {labels.title}
-          </p>
-        </div>
-
-        {/* CV preview */}
-        <div
-          className={cn(
-            "relative mx-auto",
-            "w-[78%]",
-            "rounded-2xl",
-            "bg-white",
-            "p-5",
-            "shadow-[var(--shadow-lg)]",
-            "transition-all duration-700",
-            activeStep >= 3
-              ? "-translate-y-1 scale-[1.02]"
-              : ""
-          )}
-        >
-          {/* CV header */}
-          <div className="flex items-center gap-3">
-            <div
-              className={cn(
-                "flex h-12 w-12",
-                "items-center justify-center",
-                "rounded-full",
-                "bg-[var(--color-primary-light)]",
-                "text-[var(--color-primary)]"
-              )}
-            >
-              <FileText className="h-6 w-6" />
-            </div>
-
-            <div className="flex-1">
-              <div className="h-3 w-32 rounded-full bg-[var(--text-primary)]/80" />
-              <div className="mt-2 h-2 w-24 rounded-full bg-[var(--text-muted)]/30" />
-            </div>
-          </div>
-
-          {/* CV lines */}
-          <div className="mt-6 space-y-3">
-            {[
-              "90%",
-              "74%",
-              "84%",
-              "66%",
-              "80%",
-            ].map(
-              (width, index) => (
-                <div
-                  key={index}
-                  className={cn(
-                    "h-2 rounded-full",
-                    "transition-all duration-700",
-                    activeStep >= 2
-                      ? "bg-[var(--color-primary)]/20"
-                      : "bg-[var(--text-muted)]/20"
-                  )}
-                  style={{
-                    width,
-                  }}
-                />
-              )
-            )}
-          </div>
-
-          {/* Improvements */}
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            {[0, 1, 2, 3].map(
-              (item) => (
-                <div
-                  key={item}
-                  className={cn(
-                    "flex items-center gap-2",
-                    "rounded-lg",
-                    "px-2 py-2",
-                    "text-xs",
-                    "transition-all duration-500",
-
-                    activeStep >= 2
-                      ? [
-                          "bg-[var(--color-primary-light)]",
-                          "text-[var(--color-primary)]",
-                        ].join(" ")
-                      : [
-                          "bg-[var(--background-section)]",
-                          "text-[var(--text-muted)]",
-                        ].join(" ")
-                  )}
-                >
-                  <CheckCircle2
-                    className={cn(
-                      "h-4 w-4",
-                      activeStep >= 2
-                        ? "opacity-100"
-                        : "opacity-30"
-                    )}
-                  />
-
-                  <span className="h-1.5 flex-1 rounded-full bg-current opacity-20" />
-                </div>
-              )
-            )}
-          </div>
-
-          {/* Ready badge */}
-          <div
-            className={cn(
-              "absolute -end-4 -top-4",
-              "flex items-center gap-2",
-              "rounded-full",
-              "bg-[var(--color-success)]",
-              "px-3 py-2",
-              "text-xs font-bold",
-              "text-white",
-              "shadow-md",
-              "transition-all duration-500",
-
-              activeStep === 4
-                ? "scale-100 opacity-100"
-                : "scale-75 opacity-0"
-            )}
-          >
-            <CheckCircle2 className="h-4 w-4" />
-
-            {labels.ready}
-          </div>
-        </div>
-
-        {/* ATS score */}
-        <div
-          className={cn(
-            "absolute",
-            "end-0 top-[30%]",
-            "rounded-2xl",
-            "bg-white",
-            "px-4 py-3",
-            "shadow-[var(--shadow-md)]",
-            "transition-all duration-500",
-
-            activeStep >= 1
-              ? "translate-x-0 opacity-100"
-              : "translate-x-4 opacity-0"
-          )}
-        >
-          <div className="text-xs font-semibold text-[var(--text-muted)]">
-            {labels.score}
-          </div>
-
-          <div className="mt-1 flex items-end gap-1">
-            <span className="text-3xl font-bold text-[var(--color-primary)]">
-              {atsScore}
-            </span>
-
-            <span className="pb-1 text-xs text-[var(--text-muted)]">
-              /100
-            </span>
-          </div>
-        </div>
-
-        {/* Before / After */}
-        <div
-          className={cn(
-            "absolute",
-            "start-0 bottom-[28%]",
-            "rounded-xl",
-            "bg-white",
-            "px-4 py-3",
-            "shadow-[var(--shadow-md)]",
-            "transition-all duration-500",
-
-            activeStep >= 2
-              ? "translate-x-0 opacity-100"
-              : "-translate-x-4 opacity-0"
-          )}
-        >
-          <div className="flex items-center gap-3 text-xs font-semibold">
-            <span className="text-[var(--text-muted)]">
-              {labels.before}
-            </span>
-
-            <span className="text-[var(--color-primary)]">
-              →
-            </span>
-
-            <span className="text-[var(--color-success)]">
-              {labels.after}
-            </span>
-          </div>
-        </div>
-
-        {/* Process timeline */}
-        <div className="relative mt-10">
-          <div
-            aria-hidden="true"
-            className={cn(
-              "absolute start-[6%] end-[6%]",
-              "top-5 h-[2px]",
-              "bg-[var(--border-color)]"
-            )}
-          />
-
-          <div
-            aria-hidden="true"
-            className={cn(
-              "absolute start-[6%]",
-              "top-5 h-[2px]",
-              "bg-[var(--color-primary)]",
-              "transition-all duration-700"
-            )}
-            style={{
-              width:
-                `${(activeStep /
-                  (cvSteps.length - 1)) *
-                  88}%`,
-            }}
-          />
-
-          <div className="relative grid grid-cols-5 gap-1">
-            {cvSteps.map(
-              (
-                step,
-                index
-              ) => {
-                const Icon =
-                  step.icon;
-
-                const isActive =
-                  activeStep ===
-                  index;
-
-                const isComplete =
-                  index <
-                  activeStep;
-
-                return (
-                  <button
-                    key={step.key}
-                    type="button"
-                    onClick={() =>
-                      setActiveStep(
-                        index
-                      )
-                    }
-                    className="group flex min-w-0 flex-col items-center text-center"
-                  >
-                    <span
-                      className={cn(
-                        "relative z-10",
-                        "flex h-10 w-10",
-                        "items-center justify-center",
-                        "rounded-full",
-                        "transition-all duration-500",
-
-                        isActive
-                          ? [
-                              "scale-115",
-                              "bg-[var(--color-primary)]",
-                              "text-white",
-                              "shadow-md",
-                            ].join(
-                              " "
-                            )
-                          : isComplete
-                            ? [
-                                "bg-[var(--color-primary-light)]",
-                                "text-[var(--color-primary)]",
-                              ].join(
-                                " "
-                              )
-                            : [
-                                "bg-white",
-                                "text-[var(--text-muted)]",
-                                "shadow-sm",
-                              ].join(
-                                " "
-                              )
-                      )}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </span>
-
-                    <span
-                      className={cn(
-                        "mt-2 hidden",
-                        "text-[10px]",
-                        "font-semibold",
-                        "leading-4",
-                        "sm:block",
-
-                        isActive
-                          ? "text-[var(--color-primary)]"
-                          : "text-[var(--text-muted)]"
-                      )}
-                    >
-                      {
-                        labels[
-                          step.key
-                        ]
-                      }
-                    </span>
-                  </button>
-                );
-              }
-            )}
-          </div>
-        </div>
-      </div>
+      {children}
     </div>
   );
 }
 
-function getAnimatedScore(
-  activeStep: number
-): number {
-  const scores = [
-    42,
-    56,
-    71,
-    88,
-    94,
+function ApplicationRecord({ say }: Readonly<{ say: Say }>) {
+  const rows = [
+    {
+      job: say("Accountant, retail group", "محاسب، مجموعة تجزئة"),
+      place: say("Jeddah, company careers page", "جدة، موقع الشركة"),
+      state: "sent",
+      status: say("Sent 3 March", "أُرسل 3 مارس"),
+      detail: say("CV version 2", "النسخة 2 من السيرة"),
+    },
+    {
+      job: say("Senior accountant, contractor", "محاسب أول، شركة مقاولات"),
+      place: say("Riyadh, email to HR", "الرياض، بريد الموارد البشرية"),
+      state: "sent",
+      status: say("Sent 5 March", "أُرسل 5 مارس"),
+      detail: say("CV version 3", "النسخة 3 من السيرة"),
+    },
+    {
+      job: say("Auditor, accounting firm", "مراجع حسابات، مكتب محاسبة"),
+      place: say("Dammam", "الدمام"),
+      state: "no",
+      status: say("You said no", "رفضتها"),
+      detail: say("Too much travel", "سفر كثير"),
+    },
+    {
+      job: say("Accounts payable lead", "مسؤول حسابات دائنة"),
+      place: say("Jeddah", "جدة"),
+      state: "wait",
+      status: say("Your decision", "بانتظار قرارك"),
+      detail: say("Not sent yet", "لم يُرسل بعد"),
+    },
+  ] as const;
+
+  return (
+    <Paper>
+      <p className="flex items-baseline justify-between gap-4 border-b-2 border-[#14283c] pb-3 text-xl font-bold">
+        {say("Application record", "سجل الطلبات")}
+        <span className={cn("text-base font-normal", soft)}>
+          {say("2 of 5 sent", "أُرسل 2 من 5")}
+        </span>
+      </p>
+      <ul>
+        {rows.map((row) => (
+          <li
+            key={row.job}
+            className="grid grid-cols-[1fr_auto] gap-x-4 border-b border-[#d7e3ec] py-3.5 last:border-0 last:pb-0"
+          >
+            <span className={cn("font-bold", row.state === "no" && "line-through decoration-2")}>
+              {row.job}
+            </span>
+            <span
+              className={cn(
+                "flex items-center gap-1.5 font-semibold",
+                row.state === "sent" && "text-[#1f6b48]",
+                row.state === "no" && "text-[#9b2c2c]",
+                row.state === "wait" && "text-[#8a4b00]"
+              )}
+            >
+              {row.state === "sent" ? (
+                <Check aria-hidden="true" className="h-5 w-5" strokeWidth={3} />
+              ) : null}
+              {row.state === "no" ? (
+                <X aria-hidden="true" className="h-5 w-5" strokeWidth={3} />
+              ) : null}
+              {row.state === "wait" ? <Mark>{row.status}</Mark> : row.status}
+            </span>
+            <span className={soft}>{row.place}</span>
+            <span className={cn("text-end", soft)}>{row.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </Paper>
+  );
+}
+
+function LinkedInProfile({ say }: Readonly<{ say: Say }>) {
+  return (
+    <Paper className="overflow-hidden p-0 sm:p-0">
+      <svg aria-hidden="true" viewBox="0 0 480 96" className="block w-full rtl:-scale-x-100">
+        <rect width="480" height="96" fill="#2f78b7" />
+        <path d="M250 96 340 24 480 96Z" fill="#8db5d3" />
+        <path d="M150 96 226 52 300 96Z" fill="#0f4c81" />
+      </svg>
+      <div className="px-5 pb-6 sm:px-7">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 88 88"
+          className="relative -mt-11 h-[5.5rem] w-[5.5rem] rounded-full border-4 border-white"
+        >
+          <rect width="88" height="88" fill="#ffdc94" />
+          <circle cx="44" cy="35" r="15" fill="#14283c" />
+          <path d="M14 88a30 32 0 0 1 60 0Z" fill="#14283c" />
+        </svg>
+        <p className="mt-3 text-2xl font-bold">{say("Noura A.", "نورة أ.")}</p>
+        <p className={cn("mt-1 line-through decoration-2", soft)}>
+          {say("HR employee", "موظفة موارد بشرية")}
+        </p>
+        <p className="text-lg font-semibold leading-7">
+          <Mark>
+            {say(
+              "HR operations specialist | Payroll and attendance | Contracting",
+              "أخصائية عمليات موارد بشرية | الرواتب والحضور | قطاع المقاولات"
+            )}
+          </Mark>
+        </p>
+        <p className="mt-4 border-t border-[#d7e3ec] pt-4 font-bold">
+          {say("About", "نبذة")}
+        </p>
+        <p className={cn("mt-1 line-through decoration-2", soft)}>
+          {say("Motivated team player with a passion for people.", "طموحة وأحب العمل ضمن فريق.")}
+        </p>
+        <p className="mt-1">
+          {say(
+            "I run payroll for a contracting company of 300 people and moved our leave requests online last year.",
+            "أدير رواتب 300 شخص في شركة مقاولات، ونقلت طلبات الإجازة إلى نظام إلكتروني العام الماضي."
+          )}
+        </p>
+      </div>
+    </Paper>
+  );
+}
+
+function MarkedCv({ say }: Readonly<{ say: Say }>) {
+  return (
+    <Paper>
+      <p className="text-2xl font-bold">{say("Khalid M.", "خالد م.")}</p>
+      <p className={soft}>
+        {say("Maintenance technician, Dammam", "فني صيانة، الدمام")}
+      </p>
+      <p className="mt-4 border-b-2 border-[#14283c] pb-1 font-bold">
+        {say("Experience", "الخبرات")}
+      </p>
+      <p className="mt-3 font-semibold">
+        {say("Food factory, 2022 to now", "مصنع أغذية، 2022 حتى الآن")}
+      </p>
+      <p className={cn("mt-2 line-through decoration-2", soft)}>
+        {say("Responsible for machine maintenance.", "مسؤول عن صيانة الآلات.")}
+      </p>
+      <p className="mt-1">
+        {say("Maintain ", "أتولى صيانة ")}
+        <Mark>{say("14 packing machines", "14 آلة تغليف")}</Mark>
+        {say(" on two lines and introduced a ", " على خطي إنتاج، وأعددت ")}
+        <Mark>{say("weekly checklist", "قائمة فحص أسبوعية")}</Mark>
+        {say(" that the night shift now uses.", " تستخدمها الآن المناوبة الليلية.")}
+      </p>
+      <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl bg-[#eef5fa] p-4">
+        <dt className="col-span-2 font-bold">
+          {say("What we asked to get there", "الأسئلة التي أوصلتنا إلى ذلك")}
+        </dt>
+        <dd className="border-s-4 border-[#f59e0b] ps-3">
+          {say("How many machines?", "كم عدد الآلات؟")}
+        </dd>
+        <dd className="border-s-4 border-[#f59e0b] ps-3">
+          {say("What exists now because of you?", "ما الذي أضفته بنفسك؟")}
+        </dd>
+      </dl>
+    </Paper>
+  );
+}
+
+function LetterAndAdvert({ say }: Readonly<{ say: Say }>) {
+  return (
+    <div>
+      <div className="me-8 rounded-t-2xl bg-[#cfe5f6] p-5 pb-10 text-base leading-7 text-[#0b2740] sm:me-16 sm:px-7">
+        <p className="font-bold">{say("From the advert", "من الإعلان")}</p>
+        <p>
+          {say("The supervisor will run ", "يتولى المشرف ")}
+          <Mark>{say("monthly stock counts", "الجرد الشهري")}</Mark>
+          {say(" and ", " و")}
+          <Mark>{say("train new staff", "تدريب الموظفين الجدد")}</Mark>.
+        </p>
+      </div>
+      <Paper className="relative -mt-6 ms-4 sm:ms-10">
+        <p>{say("Dear Hiring Manager,", "السادة فريق التوظيف المحترمين،")}</p>
+        <p className="mt-3">
+          {say("I have led ", "توليت ")}
+          <Mark>{say("monthly stock counts", "الجرد الشهري")}</Mark>
+          {say(
+            " for two years in a spare-parts warehouse in Dammam. Last summer I ",
+            " لمدة عامين في مستودع قطع غيار في الدمام. وفي الصيف الماضي "
+          )}
+          <Mark>
+            {say("trained three new colleagues", "دربت ثلاثة زملاء جدد")}
+          </Mark>
+          {say(" on the scanning system.", " على نظام المسح الضوئي.")}
+        </p>
+        <p className="mt-3">
+          {say(
+            "Your new branch is close to the suppliers I already work with.",
+            "فرعكم الجديد قريب من الموردين الذين أتعامل معهم."
+          )}
+        </p>
+        <p className="mt-3 font-semibold">{say("Faisal S.", "فيصل س.")}</p>
+      </Paper>
+    </div>
+  );
+}
+
+function InterviewAnswer({ say }: Readonly<{ say: Say }>) {
+  const parts = [
+    { key: "S", size: "20%", name: say("Situation", "الموقف"), color: "bg-[#8db5d3]" },
+    { key: "T", size: "10%", name: say("Task", "المهمة"), color: "bg-[#cfe5f6]" },
+    { key: "A", size: "60%", name: say("Action", "الإجراء"), color: "bg-[#f59e0b]" },
+    { key: "R", size: "10%", name: say("Result", "النتيجة"), color: "bg-[#c5e8d5]" },
   ];
 
   return (
-    scores[activeStep] ??
-    42
-  );
-}
-type FlowIcon =
-  typeof Target;
-
-interface ServiceFlowStep {
-  label: string;
-  icon: FlowIcon;
-}
-
-interface ServiceFlowConfig {
-  title: string;
-  result: string;
-  steps: readonly ServiceFlowStep[];
-}
-
-function ServiceFlowVisual({
-  config,
-}: Readonly<{
-  config: ServiceFlowConfig;
-}>) {
-  const [activeStep, setActiveStep] =
-    useState(0);
-
-  useEffect(() => {
-    const timer =
-      window.setInterval(() => {
-        setActiveStep(
-          (current) =>
-            (current + 1) %
-            config.steps.length
-        );
-      }, 1500);
-
-    return () => {
-      window.clearInterval(timer);
-    };
-  }, [config.steps.length]);
-
-  const ActiveIcon =
-    config.steps[
-      activeStep
-    ].icon;
-
-  return (
-    <div className="relative mx-auto w-full max-w-[520px] py-4">
-      {/* soft background */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "absolute inset-[12%]",
-          "rounded-full",
-          "bg-[var(--color-primary-light)]",
-          "opacity-70 blur-3xl"
+    <div className="space-y-4 text-base leading-7">
+      <p className="me-10 rounded-2xl rounded-es-none bg-white p-5 text-xl font-bold leading-8 text-[#14283c] sm:me-20">
+        {say(
+          "Tell me about a problem you solved in your project.",
+          "حدثني عن مشكلة حللتها في مشروعك."
         )}
-      />
-
-      <div className="relative">
-        <p className="mb-6 text-center text-sm font-semibold text-[var(--color-primary)]">
-          {config.title}
-        </p>
-
-        {/* central active card */}
-        <div
-          className={cn(
-            "relative mx-auto",
-            "flex min-h-[280px]",
-            "w-[78%]",
-            "flex-col",
-            "items-center",
-            "justify-center",
-            "rounded-[2rem]",
-            "bg-white",
-            "px-8 py-8",
-            "text-center",
-            "shadow-[var(--shadow-lg)]"
+      </p>
+      <div className="ms-4 rounded-2xl rounded-ee-none bg-[#c5e8d5] p-5 text-[#0c2b1d] sm:ms-10">
+        <p>
+          {say(
+            "Two weeks before the demo our map screen kept crashing. It was my part. I switched features off one by one until I found a list we loaded twice...",
+            "قبل العرض بأسبوعين كانت شاشة الخريطة تتوقف وكانت مسؤوليتي. عطلت المزايا واحدة تلو الأخرى حتى وجدت قائمة تُحمّل مرتين..."
           )}
-        >
-          <div
-            className={cn(
-              "flex h-20 w-20",
-              "items-center justify-center",
-              "rounded-2xl",
-              "bg-[var(--color-primary)]",
-              "text-white",
-              "shadow-md",
-              "transition-all duration-500"
-            )}
-          >
-            <ActiveIcon
-              className="h-9 w-9"
-              strokeWidth={1.7}
-            />
-          </div>
-
-          <div
-            key={activeStep}
-            className={cn(
-              "mt-6",
-              "animate-[fadeIn_0.45s_ease-out]"
-            )}
-          >
-            <p className="text-xl font-bold text-[var(--text-primary)]">
-              {
-                config.steps[
-                  activeStep
-                ].label
-              }
-            </p>
-
-            <p className="mt-2 text-sm font-medium text-[var(--text-muted)]">
-              {activeStep + 1} /{" "}
-              {config.steps.length}
-            </p>
-          </div>
-
-          {/* progress bar */}
-          <div className="mt-7 h-2 w-full overflow-hidden rounded-full bg-[var(--background-section)]">
-            <div
-              className="h-full rounded-full bg-[var(--color-primary)] transition-all duration-700"
-              style={{
-                width: `${
-                  ((activeStep + 1) /
-                    config.steps
-                      .length) *
-                  100
-                }%`,
-              }}
-            />
-          </div>
-
-          {/* final result */}
-          <div
-            className={cn(
-              "absolute -end-5 -bottom-5",
-              "flex items-center gap-2",
-              "rounded-2xl",
-              "bg-[var(--color-success)]",
-              "px-4 py-3",
-              "text-sm font-bold",
-              "text-white",
-              "shadow-[var(--shadow-md)]",
-              "transition-all duration-500",
-
-              activeStep ===
-                config.steps.length - 1
-                ? "scale-100 opacity-100"
-                : "scale-90 opacity-50"
-            )}
-          >
-            <CheckCircle2 className="h-5 w-5" />
-
-            {config.result}
-          </div>
+        </p>
+      </div>
+      <div className="rounded-2xl bg-white p-5 text-[#14283c]">
+        <p className="font-bold">
+          {say("How to divide your answer", "كيف توزع إجابتك")}
+        </p>
+        <div aria-hidden="true" className="mt-3 flex h-12 overflow-hidden rounded-lg">
+          {parts.map((part) => (
+            <span
+              key={part.key}
+              style={{ width: part.size }}
+              className={cn("grid place-items-center font-bold text-[#1b1304]", part.color)}
+            >
+              {part.key}
+            </span>
+          ))}
         </div>
-
-        {/* timeline */}
-        <div className="relative mt-10">
-          <div
-            aria-hidden="true"
-            className="absolute start-[7%] end-[7%] top-5 h-[2px] bg-[var(--border-color)]"
-          />
-
-          <div
-            aria-hidden="true"
-            className="absolute start-[7%] top-5 h-[2px] bg-[var(--color-primary)] transition-all duration-700"
-            style={{
-              width: `${
-                activeStep === 0
-                  ? 0
-                  : (activeStep /
-                      (config.steps
-                        .length -
-                        1)) *
-                    86
-              }%`,
-            }}
-          />
-
-          <div
-            className="relative grid gap-1"
-            style={{
-              gridTemplateColumns:
-                `repeat(${config.steps.length}, minmax(0, 1fr))`,
-            }}
-          >
-            {config.steps.map(
-              (
-                step,
-                index
-              ) => {
-                const Icon =
-                  step.icon;
-
-                const isActive =
-                  activeStep ===
-                  index;
-
-                const isDone =
-                  index <
-                  activeStep;
-
-                return (
-                  <button
-                    key={
-                      step.label
-                    }
-                    type="button"
-                    onClick={() =>
-                      setActiveStep(
-                        index
-                      )
-                    }
-                    className="flex min-w-0 flex-col items-center text-center"
-                  >
-                    <span
-                      className={cn(
-                        "relative z-10",
-                        "flex h-10 w-10",
-                        "items-center justify-center",
-                        "rounded-full",
-                        "transition-all duration-400",
-
-                        isActive
-                          ? [
-                              "scale-110",
-                              "bg-[var(--color-primary)]",
-                              "text-white",
-                              "shadow-md",
-                            ].join(
-                              " "
-                            )
-                          : isDone
-                            ? [
-                                "bg-[var(--color-primary-light)]",
-                                "text-[var(--color-primary)]",
-                              ].join(
-                                " "
-                              )
-                            : [
-                                "bg-white",
-                                "text-[var(--text-muted)]",
-                                "shadow-sm",
-                              ].join(
-                                " "
-                              )
-                      )}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </span>
-
-                    <span
-                      className={cn(
-                        "mt-2 hidden",
-                        "max-w-[95px]",
-                        "text-[10px]",
-                        "font-semibold",
-                        "leading-4",
-                        "sm:block",
-
-                        isActive
-                          ? "text-[var(--color-primary)]"
-                          : "text-[var(--text-muted)]"
-                      )}
-                    >
-                      {
-                        step.label
-                      }
-                    </span>
-                  </button>
-                );
-              }
-            )}
-          </div>
-        </div>
+        <ul className="mt-3 grid grid-cols-2 gap-x-4">
+          {parts.map((part) => (
+            <li key={part.key}>
+              <strong>{part.key}</strong> {part.name}{" "}
+              <span className={soft}>{part.size}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
 }
 
-function getServiceVisualConfig(
-    slug: string,
-    locale: "en" | "ar"
-  ): ServiceFlowConfig | null {
-    const ar =
-      locale === "ar";
-  
-    const configs: Record<
-      string,
-      ServiceFlowConfig
-    > = {
-      "career-consultation": {
-        title: ar
-          ? "من الحيرة إلى اتجاه مهني واضح"
-          : "From uncertainty to clear direction",
-  
-        result: ar
-          ? "اتجاه مهني أوضح"
-          : "Clear Career Direction",
-  
-        steps: [
-          {
-            label: ar
-              ? "وضعك الحالي"
-              : "Current Situation",
-            icon: UserCheck,
-          },
-          {
-            label: ar
-              ? "فهم الأهداف"
-              : "Understand Goals",
-            icon: Target,
-          },
-          {
-            label: ar
-              ? "تحليل الخيارات"
-              : "Explore Options",
-            icon: Search,
-          },
-          {
-            label: ar
-              ? "اختيار الاتجاه"
-              : "Choose Direction",
-            icon: Compass,
-          },
-          {
-            label: ar
-              ? "خطة العمل"
-              : "Action Plan",
-            icon: Map,
-          },
-        ],
-      },
-  
-      "linkedin-profile-optimization": {
-        title: ar
-          ? "حوّل ملفك إلى حضور مهني أقوى"
-          : "Build a stronger professional presence",
-  
-        result: ar
-          ? "ملف لينكدإن أقوى"
-          : "Stronger LinkedIn Profile",
-  
-        steps: [
-          {
-            label: ar
-              ? "مراجعة الملف"
-              : "Profile Review",
-            icon: Linkedin,
-          },
-          {
-            label: ar
-              ? "العنوان المهني"
-              : "Headline",
-            icon: PenLine,
-          },
-          {
-            label: ar
-              ? "النبذة"
-              : "About Section",
-            icon: FileText,
-          },
-          {
-            label: ar
-              ? "الخبرات والمهارات"
-              : "Experience & Skills",
-            icon: Sparkles,
-          },
-          {
-            label: ar
-              ? "تحسين الظهور"
-              : "Better Visibility",
-            icon: Target,
-          },
-        ],
-      },
-  
-      "job-internship-search": {
-        title: ar
-          ? "حوّل البحث العشوائي إلى بحث مستهدف"
-          : "Turn random searching into a targeted strategy",
-  
-        result: ar
-          ? "بحث أكثر تركيزاً"
-          : "Focused Job Search",
-  
-        steps: [
-          {
-            label: ar
-              ? "تحديد الهدف"
-              : "Target Roles",
-            icon: Target,
-          },
-          {
-            label: ar
-              ? "اختيار الشركات"
-              : "Target Employers",
-            icon: BriefcaseBusiness,
-          },
-          {
-            label: ar
-              ? "قنوات البحث"
-              : "Search Channels",
-            icon: Search,
-          },
-          {
-            label: ar
-              ? "تنظيم الفرص"
-              : "Organize Leads",
-            icon: ClipboardCheck,
-          },
-          {
-            label: ar
-              ? "خطة أسبوعية"
-              : "Weekly Routine",
-            icon: Map,
-          },
-        ],
-      },
-  
-      "job-application-support": {
-        title: ar
-          ? "من العثور على الفرصة إلى تقديم طلب قوي"
-          : "From finding the role to submitting a strong application",
-  
-        result: ar
-          ? "تم التقديم"
-          : "Application Submitted",
-  
-        steps: [
-          {
-            label: ar
-              ? "العثور على الفرصة"
-              : "Find Role",
-            icon: Search,
-          },
-          {
-            label: ar
-              ? "فحص المتطلبات"
-              : "Check Requirements",
-            icon: ScanSearch,
-          },
-          {
-            label: ar
-              ? "تخصيص السيرة"
-              : "Tailor CV",
-            icon: FileText,
-          },
-          {
-            label: ar
-              ? "مراجعة الطلب"
-              : "Review",
-            icon: FileCheck2,
-          },
-          {
-            label: ar
-              ? "إرسال الطلب"
-              : "Submit",
-            icon: Send,
-          },
-        ],
-      },
-  
-      "interview-preparation": {
-        title: ar
-          ? "تدرّب قبل أن تدخل المقابلة الحقيقية"
-          : "Practice before the real interview",
-  
-        result: ar
-          ? "جاهز للمقابلة"
-          : "Interview Ready",
-  
-        steps: [
-          {
-            label: ar
-              ? "فهم الوظيفة"
-              : "Understand Role",
-            icon: BriefcaseBusiness,
-          },
-          {
-            label: ar
-              ? "أسئلة الموارد البشرية"
-              : "HR Questions",
-            icon: MessageCircle,
-          },
-          {
-            label: ar
-              ? "أسئلة التخصص"
-              : "Role Questions",
-            icon: Target,
-          },
-          {
-            label: ar
-              ? "مقابلة تجريبية"
-              : "Mock Interview",
-            icon: UserCheck,
-          },
-          {
-            label: ar
-              ? "تحسين الأداء"
-              : "Improve",
-            icon: Sparkles,
-          },
-        ],
-      },
-  
-      "career-roadmap": {
-        title: ar
-          ? "حوّل هدفك المهني إلى خارطة طريق"
-          : "Turn your career goal into a roadmap",
-  
-        result: ar
-          ? "خارطة طريق واضحة"
-          : "Clear Career Roadmap",
-  
-        steps: [
-          {
-            label: ar
-              ? "الهدف المهني"
-              : "Career Goal",
-            icon: Target,
-          },
-          {
-            label: ar
-              ? "المهارات"
-              : "Skills",
-            icon: Waypoints,
-          },
-          {
-            label: ar
-              ? "الشهادات"
-              : "Certifications",
-            icon: FileCheck2,
-          },
-          {
-            label: ar
-              ? "المشاريع والخبرة"
-              : "Projects",
-            icon: BriefcaseBusiness,
-          },
-          {
-            label: ar
-              ? "المحطات المهنية"
-              : "Milestones",
-            icon: Map,
-          },
-        ],
-      },
-  
-      "course-selection-career-alignment": {
-        title: ar
-          ? "اختر ما تتعلمه بناءً على مستقبلك"
-          : "Choose what to learn based on where you want to go",
-  
-        result: ar
-          ? "مسار تعلم مناسب"
-          : "Aligned Learning Path",
-  
-        steps: [
-          {
-            label: ar
-              ? "هدفك"
-              : "Career Goal",
-            icon: Target,
-          },
-          {
-            label: ar
-              ? "المهارات المطلوبة"
-              : "Required Skills",
-            icon: Waypoints,
-          },
-          {
-            label: ar
-              ? "مراجعة الدورات"
-              : "Review Courses",
-            icon: Search,
-          },
-          {
-            label: ar
-              ? "تحديد الأولويات"
-              : "Prioritize",
-            icon: ClipboardCheck,
-          },
-          {
-            label: ar
-              ? "خطة التعلم"
-              : "Learning Plan",
-            icon: Map,
-          },
-        ],
-      },
-  
-      "cover-letter-writing": {
-        title: ar
-          ? "من إعلان الوظيفة إلى خطاب مخصص"
-          : "From job description to tailored cover letter",
-  
-        result: ar
-          ? "خطاب جاهز للإرسال"
-          : "Cover Letter Ready",
-  
-        steps: [
-          {
-            label: ar
-              ? "إعلان الوظيفة"
-              : "Job Description",
-            icon: BriefcaseBusiness,
-          },
-          {
-            label: ar
-              ? "تحليل المتطلبات"
-              : "Analyze Role",
-            icon: ScanSearch,
-          },
-          {
-            label: ar
-              ? "ربط خبراتك"
-              : "Match Experience",
-            icon: Target,
-          },
-          {
-            label: ar
-              ? "كتابة الخطاب"
-              : "Write Letter",
-            icon: PenLine,
-          },
-          {
-            label: ar
-              ? "المراجعة النهائية"
-              : "Final Review",
-            icon: FileCheck2,
-          },
-        ],
-      },
-  
-      "portfolio-github-review": {
-        title: ar
-          ? "حوّل مشاريعك إلى ملف يعرض قدراتك"
-          : "Turn your projects into evidence of your skills",
-  
-        result: ar
-          ? "ملف أعمال أقوى"
-          : "Stronger Portfolio",
-  
-        steps: [
-          {
-            label: ar
-              ? "مراجعة المشاريع"
-              : "Review Projects",
-            icon: Search,
-          },
-          {
-            label: ar
-              ? "مستودعات GitHub"
-              : "GitHub Repos",
-            icon: FileText,
-          },
-          {
-            label: ar
-              ? "ملفات README"
-              : "README Files",
-            icon: PenLine,
-          },
-          {
-            label: ar
-              ? "طريقة العرض"
-              : "Presentation",
-            icon: Sparkles,
-          },
-          {
-            label: ar
-              ? "التوصيات"
-              : "Recommendations",
-            icon: CheckCircle2,
-          },
-        ],
-      },
-  
-      "final-year-project-guidance": {
-        title: ar
-          ? "من فكرة المشروع إلى العرض النهائي"
-          : "From project idea to final presentation",
-  
-        result: ar
-          ? "مشروع تخرج متكامل"
-          : "Graduation Project Ready",
-  
-        steps: [
-          {
-            label: ar
-              ? "فكرة المشروع"
-              : "Project Idea",
-            icon: Sparkles,
-          },
-          {
-            label: ar
-              ? "تحديد النطاق"
-              : "Scope",
-            icon: Target,
-          },
-          {
-            label: ar
-              ? "التخطيط"
-              : "Planning",
-            icon: Map,
-          },
-          {
-            label: ar
-              ? "التنفيذ"
-              : "Development",
-            icon: GraduationCap,
-          },
-          {
-            label: ar
-              ? "التوثيق والعرض"
-              : "Document & Present",
-            icon: FileCheck2,
-          },
-        ],
-      },
-    };
-  
-    return configs[slug] ?? null;
+function ProjectScope({ say }: Readonly<{ say: Say }>) {
+  const outside = [
+    say("Every clinic in the city", "كل عيادات المدينة"),
+    say("Online payment", "الدفع الإلكتروني"),
+    say("Diagnosis by photo", "التشخيص بالصور"),
+  ];
+  const inside = [
+    say("Book and cancel a visit", "حجز الموعد وإلغاؤه"),
+    say("Reminder the day before", "تذكير قبل الموعد بيوم"),
+    say("List of confirmed patients", "قائمة من أكدوا الحضور"),
+  ];
+
+  return (
+    <div className="rounded-[2rem] border-2 border-dashed border-white/60 p-5 text-base leading-7 sm:p-8">
+      <p className="text-lg font-bold text-white">
+        {say("The first idea: a platform for all healthcare", "الفكرة الأولى: منصة لكل الخدمات الصحية")}
+      </p>
+      <ul className="mt-2 flex flex-wrap gap-x-6 text-[#a9c6e0]">
+        {outside.map((entry) => (
+          <li key={entry} className="line-through decoration-2">
+            {entry}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-6 rounded-2xl bg-[#c5e8d5] p-5 text-[#0c2b1d] sm:ms-10 sm:p-7">
+        <p className="text-xl font-bold">
+          {say("What the team builds: one dental clinic", "ما يبنيه الفريق: عيادة أسنان واحدة")}
+        </p>
+        <ul className="mt-3 space-y-1.5">
+          {inside.map((entry) => (
+            <li key={entry} className="flex gap-2">
+              <Check aria-hidden="true" className="mt-1 h-5 w-5 shrink-0" strokeWidth={3} />
+              {entry}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 border-t border-[#0c2b1d]/25 pt-3">
+          <strong>{say("It works if: ", "ينجح المشروع إذا: ")}</strong>
+          {say(
+            "five people can book without help.",
+            "استطاع خمسة أشخاص الحجز دون مساعدة."
+          )}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function CourseChoices({ say }: Readonly<{ say: Say }>) {
+  const groups = [
+    {
+      verdict: say("Take now", "الآن"),
+      panel: "bg-[#c5e8d5] text-[#0c2b1d]",
+      course: say("SQL for beginners", "SQL للمبتدئين"),
+      why: say("Named in most of the adverts you saved.", "يظهر في معظم الإعلانات التي حفظتها."),
+    },
+    {
+      verdict: say("After that", "بعدها"),
+      panel: "bg-[#ffdc94] text-[#1b1304]",
+      course: "Power BI",
+      why: say("Easier once you can query the data.", "أسهل عندما تستطيع الاستعلام عن البيانات."),
+    },
+    {
+      verdict: say("Later", "لاحقاً"),
+      panel: "bg-[#cfe5f6] text-[#0b2740]",
+      course: "PMP",
+      why: say("Needs years of leading projects first.", "تحتاج أولاً إلى سنوات في قيادة المشاريع."),
+    },
+    {
+      verdict: say("Skip", "تجاوزها"),
+      panel: "bg-white/10 text-white",
+      course: say("General leadership diploma", "دبلوم عام في القيادة"),
+      why: say("No advert for this role asks for it.", "لا يطلبها أي إعلان لهذه الوظيفة."),
+    },
+  ];
+
+  return (
+    <div className="text-base leading-7">
+      <p className="text-lg font-bold">
+        {say("Goal: junior data analyst", "الهدف: محلل بيانات مبتدئ")}
+      </p>
+      <ol className="mt-4 space-y-2">
+        {groups.map((group, index) => (
+          <li
+            key={group.course}
+            className={cn(
+              "grid grid-cols-[5.5rem_1fr] gap-4 rounded-2xl p-4 sm:grid-cols-[7rem_1fr] sm:px-6",
+              ["", "sm:ms-6", "sm:ms-12", "sm:ms-[4.5rem]"][index],
+              group.panel
+            )}
+          >
+            <span className="text-lg font-bold">{group.verdict}</span>
+            <span>
+              <strong className={cn("block text-lg", index === 3 && "line-through")}>
+                {group.course}
+              </strong>
+              {group.why}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function RoadmapTimeline({ say }: Readonly<{ say: Say }>) {
+  const stages = [
+    [say("Months 1 to 4", "الأشهر 1 إلى 4"), say("SQL and Excel", "SQL وExcel"), say("One published report", "تقرير واحد منشور")],
+    [say("Months 5 to 8", "الأشهر 5 إلى 8"), say("Graduation project with real data", "مشروع التخرج ببيانات حقيقية"), say("A demo and a README", "عرض وملف README")],
+    [say("Months 9 to 12", "الأشهر 9 إلى 12"), say("Cooperative training", "التدريب التعاوني"), say("A work example you may share", "نموذج عمل يُسمح بمشاركته")],
+    [say("Months 13 to 15", "الأشهر 13 إلى 15"), say("CV, LinkedIn, applications", "السيرة ولينكدإن والتقديم"), say("Applications for one clear role", "طلبات لوظيفة واحدة واضحة")],
+  ];
+
+  return (
+    <div className="relative text-base leading-7">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 60 400"
+        preserveAspectRatio="none"
+        className="absolute inset-y-4 start-0 h-[calc(100%-2rem)] w-12 rtl:-scale-x-100"
+        fill="none"
+      >
+        <path
+          d="M30 400C-5 350 65 300 30 250S-5 170 30 130 60 40 30 0"
+          stroke="#f59e0b"
+          strokeWidth="5"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <ol className="relative space-y-3 ps-16">
+        {[...stages].reverse().map(([time, work, proof], index) => (
+          <li
+            key={time}
+            className={cn(
+              "rounded-2xl p-4 sm:px-6",
+              index === 0 ? "bg-[#ffdc94] text-[#1b1304]" : "bg-white/10 text-white"
+            )}
+          >
+            <p className={index === 0 ? "" : "text-[#a9c6e0]"}>{time}</p>
+            <p className="text-lg font-bold">{work}</p>
+            <p>
+              <span className="font-semibold">{say("Proof: ", "الدليل: ")}</span>
+              {proof}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function OptionNotes({ say }: Readonly<{ say: Say }>) {
+  const rows = [
+    [say("An ordinary day", "يوم عمل عادي"), say("Talking to users, writing requirements", "حديث مع المستخدمين وكتابة المتطلبات"), say("Solving tickets, fixing devices", "حل البلاغات وإصلاح الأجهزة")],
+    [say("You already have", "لديك الآن"), say("Systems analysis course", "مقرر تحليل النظم"), say("Summer job in a computer shop", "عمل صيفي في محل حاسوب")],
+    [say("Test it this month", "جرّبه هذا الشهر"), say("Document one process at your college", "وثّق إجراءً واحداً في كليتك"), say("Help the college lab for a week", "ساعد معمل الكلية لمدة أسبوع")],
+  ];
+
+  return (
+    <Paper>
+      <p className="text-xl font-bold">
+        {say("Notes: which of the two?", "ملاحظات: أي الخيارين؟")}
+      </p>
+      <div className="mt-4 grid grid-cols-2 gap-x-3 sm:gap-x-5">
+        <p className="rounded-t-xl bg-[#ffdc94] px-3 pt-3 text-lg font-bold leading-6 sm:px-4">
+          {say("Business analysis", "تحليل الأعمال")}
+        </p>
+        <p className="px-3 pt-3 text-lg font-bold leading-6 sm:px-4">
+          {say("IT support", "الدعم التقني")}
+        </p>
+        {rows.map(([label, first, second], index) => (
+          <div key={label} className="contents">
+            <p
+              className={cn(
+                "bg-[#ffdc94] px-3 py-3 sm:px-4",
+                index === rows.length - 1 && "rounded-b-xl"
+              )}
+            >
+              <span className="block text-sm font-semibold">{label}</span>
+              {first}
+            </p>
+            <p className="px-3 py-3 sm:px-4">
+              <span className={cn("block text-sm font-semibold", soft)}>{label}</span>
+              {second}
+            </p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 border-t border-[#d7e3ec] pt-4">
+        <strong>{say("For now: ", "حالياً: ")}</strong>
+        {say(
+          "try business analysis first. Decide again after the test.",
+          "جرّب تحليل الأعمال أولاً، ثم أعد القرار بعد التجربة."
+        )}
+      </p>
+    </Paper>
+  );
+}
+
+function SearchWeek({ say }: Readonly<{ say: Say }>) {
+  const days = [
+    { day: say("Sunday", "الأحد"), width: "w-1/2", time: say("1 hour", "ساعة"), task: say("Check 3 sites, save 5 jobs", "راجع 3 مواقع واحفظ 5 وظائف"), color: "bg-[#8db5d3]" },
+    { day: say("Tuesday", "الثلاثاء"), width: "w-full", time: say("2 hours", "ساعتان"), task: say("Tailor the CV, send 2", "خصص السيرة وأرسل طلبين"), color: "bg-[#f59e0b]" },
+    { day: say("Thursday", "الخميس"), width: "w-3/4", time: say("1.5 hours", "ساعة ونصف"), task: say("Send 1, message 2 people", "أرسل طلباً وراسل شخصين"), color: "bg-[#f59e0b]" },
+    { day: say("Saturday", "السبت"), width: "w-1/4", time: say("30 minutes", "30 دقيقة"), task: say("Update the tracker, follow up", "حدّث الجدول وتابع الطلبات"), color: "bg-[#c5e8d5]" },
+  ];
+
+  return (
+    <Paper>
+      <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-xl font-bold">
+        {say("A week with 5 hours to spare", "أسبوع فيه 5 ساعات متاحة")}
+      </p>
+      <ul className="mt-4 space-y-4">
+        {days.map((entry) => (
+          <li key={entry.day}>
+            <p className="flex justify-between gap-4">
+              <strong>{entry.day}</strong>
+              <span className={soft}>{entry.time}</span>
+            </p>
+            <span aria-hidden="true" className="mt-1 block h-4 rounded-full bg-[#eef5fa]">
+              <span className={cn("block h-full rounded-full", entry.width, entry.color)} />
+            </span>
+            <p className="mt-1">{entry.task}</p>
+          </li>
+        ))}
+      </ul>
+    </Paper>
+  );
+}
+
+function ReadmeReview({ say }: Readonly<{ say: Say }>) {
+  const lines = [
+    { code: "# clinic-booking", note: "" },
+    { code: say("Booking app for patients and reception staff.", "تطبيق حجز للمرضى وموظفي الاستقبال."), note: say("Added: who it is for", "أضفنا: لمن هذا المشروع") },
+    { code: "## " + say("My part", "مساهمتي"), note: "" },
+    { code: say("API and the double-booking check.", "الواجهة البرمجية ومنع تكرار الحجز."), note: say("Added: your own work in the team", "أضفنا: عملك أنت ضمن الفريق") },
+    { code: "## " + say("Run it", "التشغيل"), note: "" },
+    { code: "npm install && npm run dev", note: say("Tested from a clean copy", "اختُبر من نسخة جديدة"), ltr: true },
+  ];
+
+  return (
+    <div className="overflow-hidden rounded-2xl bg-[#0b1a29] text-base leading-7 text-[#e6eff7] shadow-[0_30px_60px_-30px_#000]">
+      <p dir="ltr" className="border-b border-white/15 px-5 py-3 text-start font-mono font-semibold sm:px-7">
+        README.md
+      </p>
+      <ol className="space-y-2 p-5 sm:p-7">
+        {lines.map((line) => (
+          <li key={line.code} className="grid gap-x-4">
+            <span
+              dir={line.ltr || line.code.startsWith("# ") ? "ltr" : undefined}
+              className={cn(
+                line.ltr && "font-mono",
+                line.code.startsWith("#") && "text-lg font-bold text-white"
+              )}
+            >
+              {line.code}
+            </span>
+            {line.note ? (
+              <span className="mb-2 mt-1 w-fit rounded-lg bg-[#ffdc94] px-3 py-0.5 font-semibold text-[#1b1304]">
+                {line.note}
+              </span>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+      <p className="border-t border-white/15 px-5 py-4 sm:px-7">
+        {say("Was one line: \"My final project, React and Node.\"", "كان سطراً واحداً: «مشروعي النهائي، React وNode»")}
+      </p>
+    </div>
+  );
+}
+
+const visuals: Record<string, (props: { say: Say }) => ReactNode> = {
+  "job-application-support": ApplicationRecord,
+  "linkedin-profile-optimization": LinkedInProfile,
+  "cv-writing": MarkedCv,
+  "cover-letter-writing": LetterAndAdvert,
+  "portfolio-github-review": ReadmeReview,
+  "job-internship-search": SearchWeek,
+  "career-consultation": OptionNotes,
+  "career-roadmap": RoadmapTimeline,
+  "course-selection-career-alignment": CourseChoices,
+  "interview-preparation": InterviewAnswer,
+  "final-year-project-guidance": ProjectScope,
+};
+
+interface SolutionHeroVisualProps {
+  slug: string;
+  locale: Locale;
+}
+
+export function SolutionHeroVisual({
+  slug,
+  locale,
+}: Readonly<SolutionHeroVisualProps>) {
+  const Visual = visuals[slug];
+
+  if (!Visual) {
+    return null;
   }
+
+  const say: Say = (en, ar) => (locale === "ar" ? ar : en);
+
+  return (
+    <figure className="mx-auto w-full max-w-xl">
+      <style>{markCss}</style>
+      <Visual say={say} />
+      <figcaption className="mt-4 text-[#a9c6e0]">
+        {say(
+          "Illustrative example, not a real client.",
+          "مثال توضيحي وليس لعميل حقيقي."
+        )}
+      </figcaption>
+    </figure>
+  );
+}
