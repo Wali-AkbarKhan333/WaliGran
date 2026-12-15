@@ -1,3 +1,4 @@
+import { countMeasurableEvidence } from "@/lib/ats-scanner";
 import type {
     InterviewCoachAnswerRecord,
     InterviewCoachEvaluation,
@@ -1160,26 +1161,6 @@ import type {
               !stopWords.has(word)
           )
       )
-    );
-  }
-  
-  function countMeasurableEvidence(
-    text: string
-  ): number {
-    const patterns = [
-      /\b\d+%/g,
-      /\b\d+٪/g,
-      /\b\d+\+?\s+(users|clients|projects|employees|students|systems|applications|reports|tasks)\b/g,
-      /\b\d+\s+(مستخدم|عميل|مشروع|موظف|طالب|نظام|تطبيق|تقرير|مهمة)\b/g,
-      /\b\d+\s?(hours|days|weeks|months)\b/g,
-      /\b\d+\s?(ساعة|يوم|أسبوع|شهر)\b/g,
-    ];
-  
-    return patterns.reduce(
-      (total, pattern) =>
-        total +
-        (text.match(pattern)?.length ?? 0),
-      0
     );
   }
   

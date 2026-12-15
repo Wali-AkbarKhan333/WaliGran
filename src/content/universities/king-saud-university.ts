@@ -296,10 +296,10 @@ export const kingSaudUniversity = defineUniversity(
       },
       {
         label: t(
-          "KSU Information Technology plan 2026 (PDF)",
-          "خطة برنامج تقنية المعلومات 2026 (PDF)"
+          "KSU College of Computer and Information Sciences",
+          "كلية علوم الحاسب والمعلومات"
         ),
-        url: "https://ccis.ksu.edu.sa/sites/ccis.ksu.edu.sa/files/users/user410/BSIT-Plan-Arabic%202026.pdf",
+        url: "https://ccis.ksu.edu.sa/en",
       },
       {
         label: t("SABIC: headquarters", "سابك: المقر الرئيسي"),

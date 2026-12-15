@@ -17,7 +17,6 @@ interface UniversityRouteProps {
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.waligran.com";
 
-
 export async function generateStaticParams() {
   const universities = await universityRepository.getAll();
 

@@ -222,13 +222,6 @@ export const kingAbdulazizUniversity = defineUniversity(
         ),
       },
       {
-        question: t("Does KAU have a jobs portal?", "هل لدى الجامعة بوابة توظيف؟"),
-        answer: t(
-          "There is a recruitment portal at jobs.kau.edu.sa. Read each notice carefully to see which jobs it covers, and keep applying outside the university at the same time.",
-          "نعم، توجد بوابة توظيف على jobs.kau.edu.sa. اقرأ كل إعلان لتعرف الوظائف التي يشملها، واستمر في التقديم خارج الجامعة في الوقت نفسه."
-        ),
-      },
-      {
         question: t(
           "Is a KAU tourism degree recognised internationally?",
           "هل لكلية السياحة في الجامعة اعتماد دولي؟"
@@ -249,10 +242,6 @@ export const kingAbdulazizUniversity = defineUniversity(
         url: "https://kau.edu.sa/faculty/ar/engineering/page-legacy/training-programs",
       },
       {
-        label: t("KAU Engineering: academic departments", "كلية الهندسة: الأقسام الأكاديمية"),
-        url: "https://engineering.kau.edu.sa/Pages-Academic-Departments-E.aspx",
-      },
-      {
         label: t("KAU: Nautical Science", "بكالوريوس الملاحة البحرية"),
         url: "https://kau.edu.sa/en/programs/bachelor-of-nautical-science",
       },
@@ -267,10 +256,6 @@ export const kingAbdulazizUniversity = defineUniversity(
       {
         label: t("KAU: Faculty of Tourism", "كلية السياحة"),
         url: "https://kau.edu.sa/faculty/ar/tourism",
-      },
-      {
-        label: t("KAU: recruitment portal", "بوابة التوظيف في الجامعة"),
-        url: "https://jobs.kau.edu.sa/ar",
       },
       {
         label: t("DP World: Jeddah Islamic Port logistics park, 2024", "موانئ دبي العالمية: المنطقة اللوجستية في ميناء جدة، 2024"),

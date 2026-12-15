@@ -68,6 +68,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
   if (!hasLocale(routing.locales, locale)) {
+    setRequestLocale(routing.defaultLocale);
     notFound();
   }
 

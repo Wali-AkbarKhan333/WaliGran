@@ -568,6 +568,8 @@ import type {
         word
           .replace(/^[.-]+(?=[.-])|^-+|[.-]+$/g, "")
           .replace(/^\.(?!\p{L})/u, "")
+          /* An Arabic prefix on a Latin word: "وSQL" is "sql". */
+          .replace(/^و?(?:ال|بال|لل|ب|ل)?(?=[a-z])/, "")
       )
       .filter(Boolean);
   }

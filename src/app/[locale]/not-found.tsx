@@ -7,11 +7,10 @@ import { QuickLinks } from "@/components/search/quick-links";
 import { SearchBox } from "@/components/search/search-box";
 import { normalizeLocale } from "@/lib/localization";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("NotFoundPage");
-
-  return { title: `${t("crumb")} | Wali Gran` };
-}
+// Static on purpose: reading the language here would make static routes fail.
+export const metadata: Metadata = {
+  title: "الصفحة غير موجودة | Page not found | Wali Gran",
+};
 
 export default async function LocaleNotFoundPage() {
   const locale = normalizeLocale(await getLocale());

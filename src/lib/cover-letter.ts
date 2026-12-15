@@ -1,7 +1,6 @@
 import type {
     CoverLetterAnswers,
     CoverLetterResult,
-    CoverLetterTone,
   } from "@/types/cover-letter";
   import type { Locale } from "@/types/common";
   import {
