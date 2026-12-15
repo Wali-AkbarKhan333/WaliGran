@@ -48,7 +48,7 @@ export const dammamPlace: CityPlace = {
     ar: "3 مدن متجاورة، والصناعة على جانبيها",
   },
   areasIntro: {
-    en: "Dammam, Khobar and Dhahran work as one job market. The large plants are an hour or so north or south of it, so always ask which site a job is at.",
+    en: "Dammam, Khobar and Dhahran work as one job market. The large plants are outside it, to the north and south, so always ask which site a job is at.",
     ar: "الدمام والخبر والظهران سوق عمل واحد، أما المصانع الكبرى فتقع إلى الشمال والجنوب خارجها. لذلك اسأل دائماً عن موقع العمل.",
   },
   areas: [
@@ -214,8 +214,8 @@ export const dammamGuide: Required<GuideContent> = {
         {
           type: "paragraph",
           text: {
-            en: "Most graduates here apply only to the two or three biggest names. Around each plant owner there is a ring of service companies, contractors and equipment makers that also need engineers and technicians, and the first job there can be easier to reach. Work on all three layers at once.",
-            ar: "يكتفي كثير من الخريجين هنا بالتقديم على اسمين أو ثلاثة من كبرى الشركات. لكن حول كل شركة مالكة للمصانع شركات خدمات ومقاولين ومصنّعي معدات تحتاج أيضاً إلى مهندسين وفنيين، وقد يكون الوصول إلى أول وظيفة فيها أسهل. اعمل على المستويات الثلاثة معاً.",
+            en: "It is tempting to apply only to the two or three biggest names. But around each plant owner there is a ring of service companies, contractors and equipment makers that also need engineers and technicians, and the first job there can be easier to reach. Work on all three layers at once.",
+            ar: "لا تكتفِ بالتقديم على اسمين أو ثلاثة من كبرى الشركات. فحول كل شركة مالكة للمصانع شركات خدمات ومقاولين ومصنّعي معدات تحتاج أيضاً إلى مهندسين وفنيين، وقد يكون الوصول إلى أول وظيفة فيها أسهل. اعمل على المستويات الثلاثة معاً.",
           },
         },
         {

@@ -236,8 +236,8 @@ export const financeGuide: Required<GuideContent> = {
         {
           type: "paragraph",
           text: {
-            en: "The SOCPA fellowship is for accountants and auditors. The Saudi Organization for Chartered and Professional Accountants accepts accounting graduates, and other administrative sciences graduates with 21 credit hours in accounting. The exam is offered in Arabic and English. Treat it as a goal for your first working years, not a condition for the first job.",
-            ar: "زمالة SOCPA للمحاسبين والمراجعين. تقبل الهيئة السعودية للمراجعين والمحاسبين خريجي المحاسبة، وخريجي العلوم الإدارية الأخرى الذين أتموا 21 ساعة معتمدة في المحاسبة. ويُقدَّم الاختبار بالعربية والإنجليزية. اجعلها هدفاً لسنوات عملك الأولى، لا شرطاً لأول وظيفة.",
+            en: "The SOCPA fellowship is for accountants and auditors. The Saudi Organization for Chartered and Professional Accountants accepts accounting graduates, and graduates of related degrees with enough credit hours in accounting. Check the current number on its site before you register. The exam is offered in Arabic and English. Treat it as a goal for your first working years, not a condition for the first job.",
+            ar: "زمالة SOCPA للمحاسبين والمراجعين. تقبل الهيئة السعودية للمراجعين والمحاسبين خريجي المحاسبة، وخريجي التخصصات ذات الصلة الذين أتموا عدداً كافياً من الساعات المعتمدة في المحاسبة. تحقق من العدد المطلوب حالياً في موقعها قبل التسجيل. ويُقدَّم الاختبار بالعربية والإنجليزية. اجعلها هدفاً لسنوات عملك الأولى، لا شرطاً لأول وظيفة.",
           },
         },
       ],

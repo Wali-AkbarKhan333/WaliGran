@@ -56,7 +56,7 @@ export async function CompaniesPage({ locale }: Readonly<{ locale: Locale }>) {
                       <span className="block">{company.name[locale]}</span>
                       <span
                         dir="ltr"
-                        className="block text-xl font-bold underline decoration-current/30 underline-offset-4 group-hover:decoration-current sm:text-2xl"
+                        className="block text-xl rtl:text-right font-bold underline decoration-current/30 underline-offset-4 group-hover:decoration-current sm:text-2xl"
                       >
                         {route.portal.display}
                       </span>

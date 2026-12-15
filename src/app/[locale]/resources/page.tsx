@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { HomeNewsletter } from "@/components/home/HomeNewsletter";
 import { ResourcesCta, ResourcesPage } from "@/components/resources/ResourcesPage";
 import { normalizeLocale } from "@/lib/localization";
 
@@ -104,26 +103,9 @@ export default async function ResourcesRoute({
 
   setRequestLocale(currentLocale);
 
-  const newsletterT = await getTranslations("Home.newsletter");
-
   return (
     <>
       <ResourcesPage locale={currentLocale} />
-
-      <HomeNewsletter
-        locale={currentLocale}
-        eyebrow={newsletterT("eyebrow")}
-        title={newsletterT("title")}
-        description={newsletterT("description")}
-        emailLabel={newsletterT("form.emailLabel")}
-        emailPlaceholder={newsletterT("form.emailPlaceholder")}
-        submitLabel={newsletterT("form.submit")}
-        submittingLabel={newsletterT("form.submitting")}
-        successTitle={newsletterT("success.title")}
-        successDescription={newsletterT("success.description")}
-        invalidEmailMessage={newsletterT("validation.invalidEmail")}
-        privacyMessage={newsletterT("privacy")}
-      />
 
       <ResourcesCta locale={currentLocale} />
     </>

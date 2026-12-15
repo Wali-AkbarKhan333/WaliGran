@@ -5,7 +5,6 @@ import { useState } from "react";
 import {
   requestTool,
   sharePoints,
-  withoutFullStops,
   type ExperienceLevel,
   type ToolSharedCopy,
 } from "@/components/tools/shared/copy";
@@ -71,7 +70,7 @@ export function CvAnalyzerTool({
       {
         locale,
         answers: {
-          cvText: withoutFullStops(cvText),
+          cvText,
           targetRole: targetRole.trim(),
           jobDescription: "",
           experienceLevel: level,

@@ -183,14 +183,14 @@ export const applyForJobsInSaudiArabia = article({
       ),
       list(
         [
-          "It asks you for money: registration, training, a medical or file opening fee.",
+          "The advertiser asks you for money: a registration, training, medical or file opening fee.",
           "It asks for a Nafath or bank code, your card details, or a photo of your ID before any interview.",
           "The sender uses a free email address while claiming to be a large company.",
           "It offers the job with no interview, or presses you to decide today.",
           "The same job does not appear on the company's official site or accounts.",
         ],
         [
-          "يطلب منك مالاً: رسوم تسجيل أو تدريب أو فحص أو فتح ملف.",
+          "صاحب الإعلان يطلب منك مالاً: رسوم تسجيل أو تدريب أو فحص أو فتح ملف.",
           "يطلب رمز النفاذ الوطني أو رمز البنك أو بيانات بطاقتك أو صورة هويتك قبل أي مقابلة.",
           "يراسلك من بريد مجاني وهو يدّعي أنه شركة كبرى.",
           "يعرض الوظيفة دون مقابلة، أو يضغط عليك لتقرر اليوم.",
@@ -221,14 +221,14 @@ export const applyForJobsInSaudiArabia = article({
       "Saudis start with Jadarat, then employer careers pages and LinkedIn.",
       "Apply when you meet the conditions that cannot be learned quickly.",
       "Keep a tracker with the CV version you sent.",
-      "Never pay to apply, and never share a Nafath code.",
+      "Never pay an employer or recruiter for a job, and never share a Nafath code.",
       "Read the Qiwa contract line by line before approving it.",
     ],
     ar: [
       "السعودي يبدأ بجدارات، ثم مواقع الشركات ولينكدإن.",
       "قدّم إذا استوفيت الشروط التي لا يمكن تعلمها بسرعة.",
       "احتفظ بجدول يبيّن نسخة السيرة التي أرسلتها لكل جهة.",
-      "لا تدفع مقابل التقديم، ولا تشارك رمز النفاذ الوطني مع أحد.",
+      "لا تدفع لصاحب العمل أو لمن يدّعي تمثيله مقابل الوظيفة، ولا تشارك رمز النفاذ الوطني مع أحد.",
       "اقرأ عقد قوى بنداً بنداً قبل الموافقة عليه.",
     ],
   },
@@ -276,7 +276,7 @@ export const applyForJobsInSaudiArabia = article({
   careerPathIds: ["career-software-engineer", "career-data-analyst", "career-cybersecurity-specialist"],
   solutionIds: ["solution-job-application-support", "solution-job-internship-search", "solution-cv-writing"],
   relatedResourceIds: ["resource-cover-letter-email", "resource-ats-guide", "resource-interview-guide"],
-  featured: false,
+  featured: true,
   displayOrder: 4,
   seo: {
     title: t("Apply for Jobs in Saudi Arabia: Steps | Wali Gran", "التقديم على الوظائف في السعودية خطوة بخطوة | واليجران"),

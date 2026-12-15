@@ -24,14 +24,6 @@ export async function requestTool<Result>(
   return (await response.json()) as Result;
 }
 
-/**
- * Removes the full stop that ends a word. The scoring code keeps it as part
- * of the word, so "SQL." in an advert would not match "SQL" in a CV.
- */
-export function withoutFullStops(text: string): string {
-  return text.replace(/\.+(?=\s|$)/g, "");
-}
-
 export function countWords(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }

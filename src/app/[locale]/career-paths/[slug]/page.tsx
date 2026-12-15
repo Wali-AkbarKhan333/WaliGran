@@ -20,7 +20,6 @@ interface CareerPathRouteProps {
   }>;
 }
 
-export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const careerPaths =

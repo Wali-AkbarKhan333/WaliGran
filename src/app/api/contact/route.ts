@@ -98,9 +98,8 @@ export async function POST(
     const notification = await notifyNewLead({
       kind: "contact",
       name: contactData.name,
-      // Becomes the reply-to address of the alert, so it has to be valid.
-      email: email || "not-provided@example.com",
-      phone: contactData.phone,
+      email: email || undefined,
+      phone: clean(body.phone) || undefined,
       locale: contactData.locale,
       recordId: messageId,
       fields: [

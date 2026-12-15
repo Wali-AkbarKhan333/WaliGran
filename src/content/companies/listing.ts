@@ -16,7 +16,7 @@ export const companiesGuide: readonly ContentSection[] = [
             "Put dates first. A programme that closes this month comes before a job board that is always open.",
             "Ask where you would really work. A headquarters job in Riyadh and a shift job in Jubail are different lives.",
             "Write one CV for each company. The same project can stress process safety for SABIC and automation for stc.",
-            "Add ten smaller employers in the same field. Large programmes take few people, and suppliers give you experience that counts later.",
+            "Add ten smaller employers in the same field. Places in large programmes are limited, and suppliers give you experience that counts later.",
           ],
           ar: [
             "استبعد البرامج التي لا ينطبق عليك شرط المعدل أو الخبرة المعلن فيها، وأبقِ الشركة إن كان لديها وظائف معلنة أيضاً.",
@@ -49,13 +49,13 @@ export const companiesGuide: readonly ContentSection[] = [
           en: [
             "Find the same job on the employer’s own site. If it is not there, do not send documents.",
             "Read the address after the @ letter by letter. An extra word or a different ending is enough to fool you.",
-            "Never pay for an application, an interview, a medical test “booking” or a guaranteed place.",
+            "Never pay an employer, or anyone who claims to represent one, for a job, an interview, a medical test “booking” or a guaranteed place. This is a common fraud. A preparation service like ours is separate: you pay for help with your CV and applications, and it has no effect on the employer’s decision.",
             "Do not send your national ID, bank details or a one-time code in a chat.",
           ],
           ar: [
             "ابحث عن الوظيفة نفسها في موقع الشركة. إن لم تجدها فلا ترسل مستنداتك.",
             "اقرأ ما بعد علامة @ حرفاً حرفاً. فكلمة زائدة أو نهاية مختلفة تكفي لخداعك.",
-            "لا تدفع مقابل التقديم أو المقابلة أو «حجز» الفحص الطبي أو ضمان القبول.",
+            "لا تدفع أبداً لجهة العمل أو لمن يدّعي تمثيلها مقابل وظيفة أو مقابلة أو «حجز» فحص طبي أو ضمان قبول، فهذا أسلوب احتيال شائع. أما خدمة التحضير مثل خدمتنا فأمر مختلف: تدفع مقابل المساعدة في سيرتك وطلباتك، ولا يؤثر ذلك في قرار جهة العمل.",
             "لا ترسل الهوية الوطنية أو بياناتك البنكية أو رمز التحقق في محادثة.",
           ],
         },

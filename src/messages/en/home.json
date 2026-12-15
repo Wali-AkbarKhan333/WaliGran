@@ -185,25 +185,6 @@
       "description": "Send a short message about your situation and we will suggest the right next step.",
       "primaryAction": "Book a consultation",
       "secondaryAction": "View pricing"
-    },
-    "newsletter": {
-      "eyebrow": "Career insights",
-      "title": "Receive practical career guidance in your inbox",
-      "description": "Get selected career resources, preparation tips, and platform updates without unnecessary emails.",
-      "form": {
-        "emailLabel": "Email address",
-        "emailPlaceholder": "Enter your email address",
-        "submit": "Join the newsletter",
-        "submitting": "Joining..."
-      },
-      "success": {
-        "title": "You are subscribed",
-        "description": "Your email has been added successfully. You will receive future Wali Gran career updates."
-      },
-      "validation": {
-        "invalidEmail": "Enter a valid email address."
-      },
-      "privacy": "You can unsubscribe at any time. We do not share your email address."
     }
   }
 }

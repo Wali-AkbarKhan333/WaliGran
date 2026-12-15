@@ -62,8 +62,8 @@ export function CoverLetterTool({
       {
         locale,
         /*
-         * The advert words stay in the browser. Sending them would add a
-         * sentence made of loose advert words to the letter.
+         * The advert words stay in the browser, where they are compared
+         * with the draft as the person edits it.
          */
         answers: {
           ...text,
@@ -204,6 +204,16 @@ export function CoverLetterTool({
   );
 }
 
+/** Whole terms only: "R" is not in "for". Arabic terms may carry a prefix. */
+function mentions(text: string, term: string): boolean {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  return new RegExp(
+    `(?<![\\p{L}\\p{N}])و?(?:ال|بال|لل)?${escaped}(?![\\p{L}\\p{N}])`,
+    "iu"
+  ).test(text);
+}
+
 function LetterResult({
   initialLetter,
   advertWords,
@@ -230,9 +240,7 @@ function LetterResult({
       ),
     [advertWords]
   );
-  const missing = terms.filter(
-    (term) => !letter.toLowerCase().includes(term.toLowerCase())
-  );
+  const missing = terms.filter((term) => !mentions(letter, term));
 
   async function copyLetter() {
     try {

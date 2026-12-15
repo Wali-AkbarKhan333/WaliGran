@@ -13,7 +13,7 @@ import {
 } from "@/components/universities/city-tones";
 import {
   cityGroups,
-  comparisonNotes,
+  comparisonAdvice,
   fieldLabels,
   listingFaqs,
 } from "@/content/universities/listing";
@@ -27,10 +27,6 @@ interface UniversitiesPageProps {
   locale: Locale;
   universities: readonly University[];
 }
-
-/** GuideSections wants both languages; these strings are already localised. */
-const text = (value: string) => ({ en: value, ar: value });
-const cells = (...values: string[]) => ({ en: values, ar: values });
 
 export async function UniversitiesPage({
   locale,
@@ -155,35 +151,35 @@ export async function UniversitiesPage({
         </div>
       </Section>
 
-      <Section background="muted" spacing="sm">
-        <GuideSections
-          locale={locale}
-          sections={[
-            {
-              id: "training-comparison",
-              heading: text(t("comparison.title")),
-              blocks: [
-                { type: "paragraph", text: text(t("comparison.description")) },
-                {
-                  type: "table",
-                  caption: text(t("comparison.caption")),
-                  head: cells(
-                    t("comparison.university"),
-                    t("comparison.training")
-                  ),
-                  rows: entries.map(({ university, profile }) =>
-                    cells(
-                      university.name[locale],
-                      profile.trainingSummary[locale]
-                    )
-                  ),
-                },
-                ...comparisonNotes,
-                { type: "paragraph", text: text(t("independence")) },
-              ],
-            },
-          ]}
+      <Section
+        background="muted"
+        spacing="sm"
+        aria-labelledby="training-comparison"
+      >
+        <SectionHeading
+          id="training-comparison"
+          title={t("comparison.title")}
+          description={t("comparison.description")}
         />
+        <dl className="mb-14 mt-8 border-t border-[var(--gray-300)]">
+          {entries.map(({ university, profile }) => (
+            <div
+              key={university.id}
+              className="grid gap-x-10 gap-y-1 border-b border-[var(--gray-300)] py-4 md:grid-cols-[0.7fr_1.3fr]"
+            >
+              <dt className="text-lg font-bold leading-8 text-[var(--text-primary)]">
+                {university.name[locale]}
+              </dt>
+              <dd className="text-lg leading-8 text-[var(--gray-700)]">
+                {profile.trainingSummary[locale]}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <GuideSections locale={locale} sections={[comparisonAdvice]} />
+        <p className="mt-8 max-w-[68ch] leading-8 text-[var(--gray-700)]">
+          {t("independence")}
+        </p>
       </Section>
 
       <FaqSection locale={locale} items={listingFaqs} />

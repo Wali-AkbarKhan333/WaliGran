@@ -12,7 +12,6 @@ interface CompanyRouteProps {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const companies = await companyRepository.getAll();

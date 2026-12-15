@@ -55,8 +55,6 @@ interface LocaleLayoutProps {
   }>;
 }
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({
     locale,

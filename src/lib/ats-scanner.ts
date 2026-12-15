@@ -319,8 +319,7 @@ import type {
           (first, second) =>
             second.importance -
             first.importance
-        )
-        .slice(0, 25);
+        );
   
     const missingKeywords =
       keywordResults
@@ -370,7 +369,7 @@ import type {
         normalizedCv
       );
   
-    const actionVerbCount = countMatches(
+    const actionVerbCount = countActionVerbs(
       normalizedCv,
       actionVerbs
     );
@@ -479,7 +478,9 @@ import type {
       cvWordCount,
       jobWordCount,
   
-      matchedKeywords,
+      /* All matches count in the score. The list shows the main ones. */
+      matchedKeywords:
+        matchedKeywords.slice(0, 25),
       missingKeywords,
   
       categories,
@@ -496,68 +497,252 @@ import type {
     cvText: string,
     jobText: string
   ): AtsKeywordResult[] {
-    const jobWords = extractWords(jobText);
-    const cvWords = extractWords(cvText);
-  
-    const jobFrequency =
-      createFrequencyMap(jobWords);
-  
-    const cvFrequency =
-      createFrequencyMap(cvWords);
-  
-    return Array.from(
-      jobFrequency.entries()
-    )
-      .filter(
-        ([keyword]) =>
-          keyword.length >= 3 &&
-          !commonStopWords.has(keyword)
-      )
-      .map(([keyword, jobCount]) => {
-        const cvCount =
-          cvFrequency.get(keyword) ?? 0;
-  
-        return {
-          keyword,
-          importance: Math.min(
-            5,
-            Math.max(1, jobCount)
-          ),
-          cvCount,
-          jobCount,
-          matched: cvCount > 0,
-        };
-      });
-  }
-  
-  function createFrequencyMap(
-    words: readonly string[]
-  ): Map<string, number> {
-    const frequency =
-      new Map<string, number>();
-  
-    for (const word of words) {
-      frequency.set(
-        word,
-        (frequency.get(word) ?? 0) + 1
+    const cvWords = extractWordForms(cvText);
+
+    return groupKeywords(
+      jobText,
+      commonStopWords
+    ).map((group) => {
+      const cvCount = countKeyword(
+        group,
+        cvWords
       );
-    }
-  
-    return frequency;
+
+      return {
+        keyword: group.keyword,
+        importance: Math.min(5, group.count),
+        cvCount,
+        jobCount: group.count,
+        matched: cvCount > 0,
+      };
+    });
   }
-  
-  function extractWords(
+
+  /* Text rules shared by the ATS, CV and cover letter tools. */
+
+  /**
+   * Words that start with "و" as a root letter and whose remainder is a
+   * different real word, so the letter must not be read as "and".
+   */
+  const wordsStartingWithWaw = new Set([
+    "والدين",
+    "والدان",
+    "والدة",
+    "والديه",
+    "وسائل",
+    "وسائط",
+    "وجهات",
+    "وصفات",
+    "وسادة",
+    "وصلات",
+    "ورقية",
+    "وردية",
+  ]);
+
+  /** Lowercase, Western digits, no Arabic vowel marks, single spaces. */
+  export function normalizeText(
     value: string
-  ): string[] {
+  ): string {
     return value
       .toLowerCase()
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u0640]/g, "")
+      .replace(/[\u0660-\u0669]/g, (digit) =>
+        String(digit.charCodeAt(0) - 0x0660)
+      )
+      .replace(/٪/g, "%")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  /** Splits into words without the punctuation around them: "SQL." is "sql". */
+  export function extractWords(
+    value: string
+  ): string[] {
+    return normalizeText(value)
       .replace(
         /[^\p{L}\p{N}+#.-]/gu,
         " "
       )
-      .split(/\s+/)
-      .map((word) => word.trim())
+      .split(" ")
+      .map((word) =>
+        word
+          .replace(/^[.-]+(?=[.-])|^-+|[.-]+$/g, "")
+          .replace(/^\.(?!\p{L})/u, "")
+      )
       .filter(Boolean);
+  }
+
+  /**
+   * The word itself plus its forms without "و" and without the article
+   * (ال، بال، لل). Short remainders are ignored, because taking letters off
+   * a short word usually leaves a different word.
+   */
+  function getWordForms(
+    word: string
+  ): string[] {
+    const forms = [word];
+
+    if (
+      /^و\p{L}{4,}$/u.test(word) &&
+      !wordsStartingWithWaw.has(word)
+    ) {
+      forms.push(word.slice(1));
+    }
+
+    for (const form of [...forms]) {
+      const stem = form.match(
+        /^(?:ال|بال|لل)(\p{L}{3,})$/u
+      )?.[1];
+
+      if (stem) {
+        forms.push(stem);
+      }
+    }
+
+    return forms;
+  }
+
+  export interface KeywordGroup {
+    keyword: string;
+    forms: ReadonlySet<string>;
+    count: number;
+  }
+
+  /** Groups the different words of a text, so "التحليل" and "وتحليل" are one. */
+  export function groupKeywords(
+    value: string,
+    stopWords: ReadonlySet<string>
+  ): KeywordGroup[] {
+    const groups: {
+      keyword: string;
+      forms: Set<string>;
+      count: number;
+    }[] = [];
+    const ignored = new Set(
+      [...stopWords].flatMap(getWordForms)
+    );
+    const groupByForm = new Map<
+      string,
+      (typeof groups)[number]
+    >();
+
+    for (const word of extractWords(value)) {
+      const forms = getWordForms(word);
+
+      if (
+        word.length < 3 ||
+        forms.some((form) =>
+          ignored.has(form)
+        )
+      ) {
+        continue;
+      }
+
+      const known = forms.find((form) =>
+        groupByForm.has(form)
+      );
+      let group =
+        known === undefined
+          ? undefined
+          : groupByForm.get(known);
+
+      if (group) {
+        group.count += 1;
+
+        /* Show the plain form when the text has one: "التحليل", not "وتحليل". */
+        if (
+          group.keyword.startsWith("و") &&
+          !word.startsWith("و")
+        ) {
+          group.keyword = word;
+        }
+      } else {
+        group = {
+          keyword: word,
+          forms: new Set<string>(),
+          count: 1,
+        };
+        groups.push(group);
+      }
+
+      for (const form of forms) {
+        group.forms.add(form);
+
+        if (!groupByForm.has(form)) {
+          groupByForm.set(form, group);
+        }
+      }
+    }
+
+    return groups;
+  }
+
+  /** How often each word form occurs, for looking up keyword groups. */
+  export function countKeyword(
+    group: KeywordGroup,
+    words: readonly string[][]
+  ): number {
+    return words.filter((forms) =>
+      forms.some((form) =>
+        group.forms.has(form)
+      )
+    ).length;
+  }
+
+  export function extractWordForms(
+    value: string
+  ): string[][] {
+    return extractWords(value).map(
+      getWordForms
+    );
+  }
+
+  /**
+   * Counts whole words only, so "led" is not found in "skilled". Arabic verbs
+   * may carry "و" before them and an object pronoun after them.
+   */
+  export function countActionVerbs(
+    text: string,
+    verbs: readonly string[]
+  ): number {
+    const known = new Set(verbs);
+
+    return extractWords(text).filter(
+      (word) =>
+        [
+          word,
+          word.replace(/^و/, ""),
+        ].some(
+          (form) =>
+            known.has(form) ||
+            known.has(
+              form.replace(/(?:ها|هم|ه)$/, "")
+            )
+        )
+    ).length;
+  }
+
+  const evidencePatterns = [
+    /(?<![\d.,])\d[\d.,]*\s?%/g,
+    /\b\d+\+?\s+(users|clients|customers|projects|employees|students|systems|applications|reports|tasks)\b/g,
+    /\b(sar|usd|aed|pkr)\s?\d+/g,
+    /\b\d+\s?(hours|days|weeks|months)\b/g,
+    /\d\+?\s*(?:بالمئة|بالمائة|في المئة|في المائة)(?!\p{L})/gu,
+    /\d\+?\s+(?:عميلا?|عملاء|مستخدما?|مستخدمين|مشروعا?|مشاريع|مشروعات|موظفا?|موظفين|طالبا?|طالبة|طلاب|طلبة|طالبات|نظاما?|أنظمة|تطبيقا?|تطبيقات|تقريرا?|تقارير|مهمة|مهام)(?!\p{L})/gu,
+    /\d\+?\s+(?:ساعة|ساعات|يوما?|أيام|أسبوعا?|أسابيع|شهرا?|أشهر|شهور)(?!\p{L})/gu,
+    /\d\+?\s*(?:ريالا?|ريالات)(?!\p{L})/gu,
+  ];
+
+  /** Expects text from normalizeText. */
+  export function countMeasurableEvidence(
+    text: string
+  ): number {
+    return evidencePatterns.reduce(
+      (total, pattern) =>
+        total +
+        (text.match(pattern)?.length ?? 0),
+      0
+    );
   }
   
   function detectFormattingRisks(
@@ -912,26 +1097,6 @@ import type {
     );
   }
   
-  function countMeasurableEvidence(
-    text: string
-  ): number {
-    const patterns = [
-      /\b\d+%/g,
-      /\b\d+\+?\s+(users|clients|customers|projects|employees|students|systems|applications|reports|tasks)\b/g,
-      /\b(sar|usd|aed|pkr)\s?\d+/g,
-      /\b\d+\s?(hours|days|weeks|months)\b/g,
-      /\b\d+٪/g,
-      /\b\d+\s+(عميل|مستخدم|مشروع|موظف|طالب|نظام|تطبيق|تقرير|مهمة)\b/g,
-    ];
-  
-    return patterns.reduce(
-      (total, pattern) =>
-        total +
-        (text.match(pattern)?.length ?? 0),
-      0
-    );
-  }
-  
   function countMatches(
     text: string,
     phrases: readonly string[]
@@ -945,15 +1110,6 @@ import type {
           1),
       0
     );
-  }
-  
-  function normalizeText(
-    value: string
-  ): string {
-    return value
-      .toLowerCase()
-      .replace(/\s+/g, " ")
-      .trim();
   }
   
   function countWords(

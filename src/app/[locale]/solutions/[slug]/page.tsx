@@ -22,7 +22,6 @@ interface SolutionRouteProps {
   }>;
 }
 
-export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const solutions =

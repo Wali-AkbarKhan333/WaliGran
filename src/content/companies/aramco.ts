@@ -37,8 +37,8 @@ export const aramcoRoute: CompanyRoute = {
     },
   ],
   independence: {
-    en: "Wali Gran is an independent career service. We are not part of Saudi Aramco, do not represent it and have no say in its hiring. Apply only on its official site. Aramco states that it never asks for fees or payment at any stage of recruitment.",
-    ar: "واليجران خدمة مهنية مستقلة. لسنا جزءاً من أرامكو السعودية ولا نمثلها ولا دور لنا في قرارات التوظيف لديها. قدّم عبر موقعها الرسمي فقط. وتؤكد أرامكو أنها لا تطلب أي رسوم أو مدفوعات في أي مرحلة من مراحل التوظيف.",
+    en: "Wali Gran is an independent career service. We are not part of Saudi Aramco, do not represent it and have no say in its hiring. Apply only on its official site. Aramco states that it never asks for fees or payment at any stage of recruitment. What you pay us covers our help with your CV and application, and does not affect Aramco’s decision.",
+    ar: "واليجران خدمة مهنية مستقلة. لسنا جزءاً من أرامكو السعودية ولا نمثلها ولا دور لنا في قرارات التوظيف لديها. قدّم عبر موقعها الرسمي فقط. وتؤكد أرامكو أنها لا تطلب أي رسوم أو مدفوعات في أي مرحلة من مراحل التوظيف. وما تدفعه لنا هو مقابل مساعدتك في السيرة والتقديم، ولا يؤثر في قرار أرامكو.",
   },
   stagesTitle: {
     en: "What happens after you apply",

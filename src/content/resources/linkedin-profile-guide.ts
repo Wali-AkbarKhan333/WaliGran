@@ -265,7 +265,7 @@ export const linkedinProfileGuide = article({
   careerPathIds: ["career-software-engineer", "career-data-analyst", "career-cybersecurity-specialist"],
   solutionIds: ["solution-linkedin-profile-optimization", "solution-cv-writing"],
   relatedResourceIds: ["resource-resume-guide", "resource-apply-jobs-saudi", "resource-cover-letter-email"],
-  featured: true,
+  featured: false,
   displayOrder: 3,
   seo: {
     title: t("How to Improve Your LinkedIn Profile | Wali Gran", "كيفية تحسين ملف لينكدإن مع أمثلة جاهزة | واليجران"),

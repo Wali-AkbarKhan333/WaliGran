@@ -69,6 +69,10 @@ function Block({
 
     case "table":
       return (
+        <div>
+          <p className="mb-2 text-base text-[var(--text-secondary)] sm:hidden">
+            {locale === "ar" ? "اسحب الجدول جانباً لرؤية بقيته" : "Swipe the table to see the rest"}
+          </p>
         <div
           role="region"
           aria-label={block.caption[locale]}
@@ -115,6 +119,7 @@ function Block({
               ))}
             </tbody>
           </table>
+        </div>
         </div>
       );
 

@@ -332,6 +332,7 @@ import type {
   
       activities: {
         studyPrioritySkills: string;
+          noPriorityGaps: string;
         completeExercises: string;
         reviewJobDescriptions: string;
         createProject: string;
@@ -444,7 +445,10 @@ import type {
   
         activities: {
           studyPrioritySkills:
-            "Study the highest-priority missing skills.",
+            "Study the highest-priority missing skills:",
+  
+          noPriorityGaps:
+            "No major gaps were found. Strengthen the required skill you use least.",
   
           completeExercises:
             "Complete practical exercises and record difficulties.",
@@ -568,7 +572,10 @@ import type {
   
         activities: {
           studyPrioritySkills:
-            "ادرس أهم المهارات المفقودة ذات الأولوية.",
+            "ادرس أهم المهارات المفقودة ذات الأولوية:",
+  
+          noPriorityGaps:
+            "لم تظهر فجوات كبيرة. قوِّ المهارة المطلوبة الأقل استخداماً لديك.",
   
           completeExercises:
             "أكمل تمارين عملية وسجل الصعوبات.",
@@ -783,7 +790,10 @@ import type {
       readonly SkillsGapSkillResult[],
     locale: Locale
   ): SkillsGapPlanItem[] {
-    const ranges = getPlanRanges(timeline);
+    const ranges = getPlanRanges(
+      timeline,
+      locale
+    );
   
     const topSkills = priorityGaps
       .slice(0, 3)
@@ -804,7 +814,9 @@ import type {
             .foundationsTitle,
   
         activities: [
-          `${labels[locale].plan.activities.studyPrioritySkills} ${topSkills}.`,
+          topSkills
+            ? `${labels[locale].plan.activities.studyPrioritySkills} ${topSkills}.`
+            : labels[locale].plan.activities.noPriorityGaps,
   
           labels[locale].plan.activities
             .completeExercises,
@@ -884,40 +896,30 @@ import type {
     ];
   }
   
+  const planRanges: Record<
+    Locale,
+    Record<
+      SkillsGapTimeline,
+      readonly [string, string, string, string]
+    >
+  > = {
+    en: {
+      "four-weeks": ["Week 1", "Week 2", "Week 3", "Week 4"],
+      "eight-weeks": ["Weeks 1–2", "Weeks 3–4", "Weeks 5–6", "Weeks 7–8"],
+      "twelve-weeks": ["Weeks 1–3", "Weeks 4–6", "Weeks 7–9", "Weeks 10–12"],
+      "six-months": ["Month 1", "Months 2–3", "Months 4–5", "Month 6"],
+    },
+    ar: {
+      "four-weeks": ["الأسبوع 1", "الأسبوع 2", "الأسبوع 3", "الأسبوع 4"],
+      "eight-weeks": ["الأسبوعان 1 و2", "الأسبوعان 3 و4", "الأسبوعان 5 و6", "الأسبوعان 7 و8"],
+      "twelve-weeks": ["الأسابيع 1 إلى 3", "الأسابيع 4 إلى 6", "الأسابيع 7 إلى 9", "الأسابيع 10 إلى 12"],
+      "six-months": ["الشهر 1", "الشهران 2 و3", "الشهران 4 و5", "الشهر 6"],
+    },
+  };
+
   function getPlanRanges(
-    timeline: SkillsGapTimeline
-  ): [string, string, string, string] {
-    switch (timeline) {
-      case "four-weeks":
-        return [
-          "Week 1",
-          "Week 2",
-          "Week 3",
-          "Week 4",
-        ];
-  
-      case "eight-weeks":
-        return [
-          "Weeks 1–2",
-          "Weeks 3–4",
-          "Weeks 5–6",
-          "Weeks 7–8",
-        ];
-  
-      case "six-months":
-        return [
-          "Month 1",
-          "Months 2–3",
-          "Months 4–5",
-          "Month 6",
-        ];
-  
-      default:
-        return [
-          "Weeks 1–3",
-          "Weeks 4–6",
-          "Weeks 7–9",
-          "Weeks 10–12",
-        ];
-    }
+    timeline: SkillsGapTimeline,
+    locale: Locale
+  ) {
+    return planRanges[locale][timeline];
   }

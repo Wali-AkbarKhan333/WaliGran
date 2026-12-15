@@ -111,7 +111,7 @@ export const atsScanner: CareerTool = {
             },
             {
               en: ["Evidence and numbers", "20", "Percentages, quantities, and verbs such as built or reduced"],
-              ar: ["الأدلة والأرقام", "20", "نسب مثل 25%، وأفعال مثل طورت ونفذت"],
+              ar: ["الأدلة والأرقام", "20", "نسب وكميات مثل 25% و12 مشروعاً، وأفعال مثل طورت ونفذت"],
             },
             {
               en: ["Clarity and length", "15", "A length that suits your level and few vague phrases"],
@@ -122,8 +122,8 @@ export const atsScanner: CareerTool = {
         {
           type: "note",
           text: {
-            en: "Long ads score lower, because the tool counts no more than 25 matches. Paste only the duties and requirements, and compare your scores on the same ad, not between ads.",
-            ar: "الإعلانات الطويلة تعطي نتيجة أقل، لأن الأداة لا تحتسب أكثر من 25 كلمة متطابقة. الصق المهام والمتطلبات فقط، وقارن نتائجك على الإعلان نفسه لا بين إعلان وآخر.",
+            en: "Long ads usually score lower, because there are more words to match. Paste only the duties and requirements, and compare your scores on the same ad, not between ads.",
+            ar: "الإعلانات الطويلة تعطي غالباً نتيجة أقل، لأن الكلمات المطلوب تطابقها أكثر. الصق المهام والمتطلبات فقط، وقارن نتائجك على الإعلان نفسه لا بين إعلان وآخر.",
           },
         },
       ],
@@ -208,8 +208,8 @@ export const atsScanner: CareerTool = {
         ar: "هل يعمل الفحص مع السيرة العربية؟",
       },
       answer: {
-        en: "Yes, if the CV and the ad are both in Arabic. It is stricter in Arabic, because a word with \"ال\" or \"و\" attached counts as a different word. If the ad is in English, check your English CV.",
-        ar: "نعم، بشرط أن تكون السيرة والإعلان بالعربية. لكنه أشد دقة في العربية، لأن \"التحليل\" و\"تحليل\" و\"وتحليل\" تُحسب ثلاث كلمات مختلفة. لذلك تأكد بنفسك قبل إضافة كلمة ظهرت ناقصة. وإن كان الإعلان بالإنجليزية فافحص سيرتك الإنجليزية.",
+        en: "Yes, if the CV and the ad are both in Arabic. Common prefixes such as \"ال\" and \"و\" are ignored, but singular and plural still count as different words. If the ad is in English, check your English CV.",
+        ar: "نعم، بشرط أن تكون السيرة والإعلان بالعربية. وتتجاهل الأداة السوابق الشائعة، فتُعامل \"التحليل\" و\"تحليل\" و\"وتحليل\" كلمة واحدة. لكن المفرد والجمع يُحسبان كلمتين، مثل \"تقرير\" و\"تقارير\"، لذلك تأكد بنفسك قبل إضافة كلمة ظهرت ناقصة. وإن كان الإعلان بالإنجليزية فافحص سيرتك الإنجليزية.",
       },
     },
     {

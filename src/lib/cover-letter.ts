@@ -4,6 +4,11 @@ import type {
     CoverLetterTone,
   } from "@/types/cover-letter";
   import type { Locale } from "@/types/common";
+  import {
+    countKeyword,
+    extractWordForms,
+    groupKeywords,
+  } from "@/lib/ats-scanner";
   
   const stopWords = new Set([
     "and",
@@ -233,27 +238,30 @@ import type {
       signOff,
     ].join("\n");
   
-    const jobKeywords = extractKeywords(
-      `${answers.targetRole} ${answers.jobDescription}`
+    const jobKeywords = groupKeywords(
+      `${answers.targetRole} ${answers.jobDescription}`,
+      stopWords
     );
-  
-    const letterKeywords = new Set(
-      extractKeywords(completeLetter)
+
+    const letterWords = extractWordForms(
+      completeLetter
     );
-  
-    const matchedKeywords =
-      jobKeywords.filter((keyword) =>
-        letterKeywords.has(keyword)
-      );
-  
-    const missingKeywords =
-      jobKeywords
-        .filter(
-          (keyword) =>
-            !letterKeywords.has(keyword)
-        )
-        .slice(0, 15);
-  
+
+    const matchedKeywords = jobKeywords
+      .filter(
+        (group) =>
+          countKeyword(group, letterWords) > 0
+      )
+      .map((group) => group.keyword);
+
+    const missingKeywords = jobKeywords
+      .filter(
+        (group) =>
+          countKeyword(group, letterWords) === 0
+      )
+      .map((group) => group.keyword)
+      .slice(0, 15);
+
     return {
       subject,
       greeting,
@@ -327,45 +335,17 @@ import type {
       answers.motivation
     );
   
-    const jobContext = createJobContext(
-      answers.jobDescription,
-      locale
-    );
-  
     if (locale === "ar") {
       return (
         `${labels.ar.motivationPrefix} ${motivation}. ` +
-        `${jobContext}`
+        "كما أن طبيعة المسؤوليات تتوافق مع اتجاهي المهني الحالي."
       );
     }
   
     return (
       `${labels.en.motivationPrefix} ${motivation}. ` +
-      `${jobContext}`
+      "The responsibilities also align with my current professional direction."
     );
-  }
-  
-  function createJobContext(
-    jobDescription: string,
-    locale: Locale
-  ): string {
-    const keywords = extractKeywords(
-      jobDescription
-    ).slice(0, 5);
-  
-    if (keywords.length === 0) {
-      return locale === "ar"
-        ? "كما أن طبيعة المسؤوليات تتوافق مع اتجاهي المهني الحالي."
-        : "The responsibilities also align with my current professional direction.";
-    }
-  
-    const joined = keywords.join(
-      locale === "ar" ? "، " : ", "
-    );
-  
-    return locale === "ar"
-      ? `كما أن تركيز الوظيفة على ${joined} يتوافق مع المهارات التي أعمل على تطبيقها وتطويرها.`
-      : `The role's focus on ${joined} also aligns with the capabilities I am applying and continuing to develop.`;
   }
   
   function replaceTemplate(
@@ -389,28 +369,6 @@ import type {
       .trim()
       .replace(/\s+/g, " ")
       .replace(/[.!?،؛]+$/u, "");
-  }
-  
-  function extractKeywords(
-    value: string
-  ): string[] {
-    return Array.from(
-      new Set(
-        value
-          .toLowerCase()
-          .replace(
-            /[^\p{L}\p{N}+#.-]/gu,
-            " "
-          )
-          .split(/\s+/)
-          .map((word) => word.trim())
-          .filter(
-            (word) =>
-              word.length >= 3 &&
-              !stopWords.has(word)
-          )
-      )
-    ).slice(0, 50);
   }
   
   function countWords(

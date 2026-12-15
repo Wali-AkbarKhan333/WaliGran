@@ -5,7 +5,6 @@ import { useState } from "react";
 import {
   requestTool,
   sharePoints,
-  withoutFullStops,
   type ExperienceLevel,
   type ToolSharedCopy,
 } from "@/components/tools/shared/copy";
@@ -37,7 +36,7 @@ interface AtsScannerToolProps {
 
 const minimumAdvertLength = 150;
 
-/** The scoring code counts at most this many matched words. */
+/** The route lists at most this many matched words. All of them count. */
 const matchedWordLimit = 25;
 
 const partIds = ["keywords", "formatting", "evidence", "readability"] as const;
@@ -60,8 +59,8 @@ export function AtsScannerTool({
       {
         locale,
         answers: {
-          cvText: withoutFullStops(cvText),
-          jobDescription: withoutFullStops(jobDescription),
+          cvText,
+          jobDescription,
           targetRole: targetRole.trim(),
           experienceLevel: level,
         },

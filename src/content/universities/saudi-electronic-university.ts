@@ -17,7 +17,7 @@ export const saudiElectronicUniversity = defineUniversity(
       "جامعة الأمير مساعد (الإلكترونية سابقًا)"
     ),
     summary: t(
-      "Saudi Electronic University took a new name in September 2026: Prince Musaid bin Abdulrahman University. Many of its students study around a job, so this guide is about using blended study, work experience and on-site training together.",
+      "Saudi Electronic University took a new name in September 2026: Prince Musaid bin Abdulrahman University. Blended study suits people who work, so this guide is about combining your classes, your job and on-site training.",
       "أصبح اسم الجامعة السعودية الإلكترونية منذ سبتمبر 2026 جامعة الأمير مساعد بن عبدالرحمن. ولأن التعليم المدمج يناسب من يعمل أثناء الدراسة، يركز هذا الدليل على الجمع بين الدراسة والخبرة والتدريب الحضوري."
     ),
     description: t(

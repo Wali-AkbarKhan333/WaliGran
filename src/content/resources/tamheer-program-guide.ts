@@ -167,8 +167,8 @@ export const tamheerGuide = article({
         ]
       ),
       p(
-        "If you receive a job offer during training, use the withdrawal service on the Fund's website and keep the confirmation before your first working day. Timing matters: the Fund's page says withdrawing in the first 14 days takes nothing from your balance, while leaving later deducts the time you trained plus one extra month.",
-        "إذا حصلت على عرض وظيفي أثناء التدريب فاستخدم خدمة الانسحاب في موقع الصندوق واحتفظ بالتأكيد قبل يوم المباشرة. وللتوقيت أهمية: تذكر صفحة الصندوق أن الانسحاب خلال أول 14 يوماً لا يُخصم من رصيدك، أما بعدها فتُخصم المدة التي تدربتها مع شهر إضافي."
+        "If you receive a job offer during training, use the withdrawal service on the Fund's website and keep the confirmation before your first working day. Read the Fund's withdrawal rules before you confirm, because leaving early can reduce your remaining balance.",
+        "إذا حصلت على عرض وظيفي أثناء التدريب فاستخدم خدمة الانسحاب في موقع الصندوق واحتفظ بالتأكيد قبل يوم المباشرة. واقرأ ضوابط الانسحاب في صفحة الصندوق قبل تأكيد الطلب، فقد يؤثر الانسحاب في رصيدك المتبقي."
       )
     ),
     section(

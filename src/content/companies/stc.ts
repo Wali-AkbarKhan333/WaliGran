@@ -33,8 +33,8 @@ export const stcRoute: CompanyRoute = {
     },
   ],
   independence: {
-    en: "Wali Gran is independent and not affiliated with stc or its subsidiaries. We cannot see its applications or move yours forward. Apply on stc’s own careers site and never pay anyone for a place in TIP or co-op.",
-    ar: "واليجران جهة مستقلة غير تابعة لـ stc أو شركاتها. لا نطّلع على الطلبات لديها ولا نستطيع تقديم طلبك على غيره. قدّم عبر موقع التوظيف الرسمي لـ stc، ولا تدفع لأحد مقابل مقعد في احتضان المواهب أو التدريب التعاوني.",
+    en: "Wali Gran is independent and not affiliated with stc or its subsidiaries. We cannot see its applications or move yours forward. Apply on stc’s own careers site and never pay stc, or anyone claiming to represent it, for a place in TIP or co-op. What you pay us covers our help with your CV and application, and does not affect stc’s decision.",
+    ar: "واليجران جهة مستقلة غير تابعة لـ stc أو شركاتها. لا نطّلع على الطلبات لديها ولا نستطيع تقديم طلبك على غيره. قدّم عبر موقع التوظيف الرسمي لـ stc، ولا تدفع لـ stc أو لمن يدّعي تمثيلها مقابل مقعد في احتضان المواهب أو التدريب التعاوني. وما تدفعه لنا هو مقابل مساعدتك في السيرة والتقديم، ولا يؤثر في قرار stc.",
   },
   stagesTitle: {
     en: "The stc hiring journey, stop by stop",
@@ -273,14 +273,14 @@ export const stcGuide: Required<GuideContent> = {
               "Go to careers.stc.com.sa and choose Trainee, Fresh graduate or Experienced under “Join us”.",
               "Fill in every field. Enter the GPA with its scale, because 3.4 of 4 and 3.4 of 5 are very different results.",
               "Upload the English test result before you need it. A TIP application without a score misses a published condition.",
-              "Subscribe to job alerts for your category. When we looked in December 2026 the co-op and early career lists were empty, which is normal between batches.",
+              "Subscribe to job alerts for your category. When we looked in December 2026 the co-op and early career lists were empty, so an alert saves you checking by hand.",
               "Check the company name on each job. The group includes other firms, such as solutions by stc, center3, sirar and STC Bank, and each may recruit in its own way.",
             ],
             ar: [
               "ادخل إلى careers.stc.com.sa واختر من قائمة «انضم إلينا» متدرب أو حديث تخرج أو ذو خبرة.",
               "املأ جميع الحقول، واكتب المعدل مع مقياسه، فالفرق كبير بين 3.4 من 4 و3.4 من 5.",
               "ارفع نتيجة اختبار الإنجليزية قبل أن تحتاج إليها. فطلب احتضان المواهب دون درجة يخالف شرطاً معلناً.",
-              "اشترك في تنبيهات الوظائف لفئتك. عند اطلاعنا في ديسمبر 2026 كانت قائمتا التدريب التعاوني وبداية المسار فارغتين، وهذا طبيعي بين الدفعات.",
+              "اشترك في تنبيهات الوظائف لفئتك. عند اطلاعنا في ديسمبر 2026 كانت قائمتا التدريب التعاوني وبداية المسار فارغتين، فالتنبيه يغنيك عن المراجعة اليومية.",
               "انتبه إلى اسم الشركة في كل وظيفة. تضم المجموعة شركات أخرى مثل solutions by stc وcenter3 وسرار وبنك STC، وقد يكون لكل منها طريقته في التوظيف.",
             ],
           },

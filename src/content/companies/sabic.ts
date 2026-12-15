@@ -40,8 +40,8 @@ export const sabicRoute: CompanyRoute = {
     },
   ],
   independence: {
-    en: "Wali Gran is an independent career service with no link to SABIC. We do not collect applications for the company or sell training places. Apply through SABIC’s own careers site, and treat any request to pay for a SABIC job as a warning sign.",
-    ar: "واليجران خدمة مهنية مستقلة لا صلة لها بسابك. لا نستقبل الطلبات نيابة عن الشركة ولا نبيع مقاعد تدريب. قدّم عبر موقع التوظيف الرسمي لسابك، واعتبر أي طلب للدفع مقابل وظيفة فيها علامة تحذير.",
+    en: "Wali Gran is an independent career service with no link to SABIC. We do not collect applications for the company or sell training places. Apply through SABIC’s own careers site, and treat any request to pay SABIC, or someone claiming to represent it, for a job as a warning sign. What you pay us covers our help with your CV and application, and does not affect SABIC’s decision.",
+    ar: "واليجران خدمة مهنية مستقلة لا صلة لها بسابك. لا نستقبل الطلبات نيابة عن الشركة ولا نبيع مقاعد تدريب. قدّم عبر موقع التوظيف الرسمي لسابك، واعتبر أي طلب للدفع لسابك أو لمن يدّعي تمثيلها مقابل وظيفة علامة تحذير. وما تدفعه لنا هو مقابل مساعدتك في السيرة والتقديم، ولا يؤثر في قرار سابك.",
   },
   stagesTitle: {
     en: "From nomination to the first day",
@@ -237,12 +237,12 @@ export const sabicGuide: Required<GuideContent> = {
               en: [
                 "Scholarship Program",
                 "Full scholarship at local and international universities",
-                "High school graduates with 90% or more and aged up to 20; also some current university students",
+                "Science-stream high school graduates with 90% or more and aged up to 20; also some current university students",
               ],
               ar: [
                 "برنامج الابتعاث",
                 "ابتعاث كامل في جامعات محلية وعالمية",
-                "خريجو الثانوية بمعدل 90% فأعلى وعمر لا يتجاوز 20 سنة، وبعض الطلبة الجامعيين الحاليين",
+                "خريجو الثانوية (المسار العلمي) بمعدل 90% فأعلى وعمر لا يتجاوز 20 سنة، وبعض الطلبة الجامعيين الحاليين",
               ],
             },
             {
@@ -278,8 +278,8 @@ export const sabicGuide: Required<GuideContent> = {
         {
           type: "paragraph",
           text: {
-            en: "Many students apply on the website and never hear back because nobody nominated them. The nomination comes first.",
-            ar: "قد تقدّم في الموقع ولا يصلك رد لأن جامعتك لم ترشحك. الترشيح هو الخطوة الأولى.",
+            en: "SABIC’s conditions ask for a nomination from your university, so an application on the website is not enough alone. The nomination comes first.",
+            ar: "تشترط سابك ترشيح الجامعة، لذلك لا يكفي التقديم في الموقع وحده. الترشيح هو الخطوة الأولى.",
           },
         },
         {

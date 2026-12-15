@@ -51,7 +51,7 @@
       "missingEmpty": "Every word we compared is already in your CV.",
       "matchedTitle": "Found in both",
       "matchedEmpty": "No words in common. Check that the CV and the ad are in the same language.",
-      "longAdvert": "This ad contains many words, and only 25 matches are counted. Your real overlap may be higher than the score suggests."
+      "longAdvert": "This list shows up to 25 words, starting with the ones the ad repeats most. Every match counts in the score."
     },
     "next": {
       "title": "Short on time to tailor it?",

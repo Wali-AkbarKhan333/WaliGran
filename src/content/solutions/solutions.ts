@@ -1344,7 +1344,7 @@ export const solutions: readonly Solution[] = [
           ),
           t(
             "A clinic booking app for patients and reception staff. I built the API and the double-booking check. To run it: copy .env.example, then npm install and npm run dev. Test login and screenshots below.",
-            "تطبيق حجز مواعيد للمرضى وموظفي الاستقبال. طورت الواجهة البرمجية والتحقق من عدم تكرار الحجز. للتشغيل: انسخ ملف .env.example ثم نفذ npm install وnpm run dev. تجد حساب التجربة والصور في الأسفل."
+            "تطبيق حجز مواعيد للمرضى وموظفي الاستقبال. طورت الواجهة البرمجية والتحقق من عدم تكرار الحجز. للتشغيل: انسخ ملف \u2066.env.example\u2069 ثم نفذ \u2066npm install\u2069 ثم \u2066npm run dev\u2069. تجد حساب التجربة والصور في الأسفل."
           )
         )
       ),

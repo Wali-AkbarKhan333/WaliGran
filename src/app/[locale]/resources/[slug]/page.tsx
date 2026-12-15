@@ -19,7 +19,6 @@ interface ResourceRouteProps {
   }>;
 }
 
-export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const resources =

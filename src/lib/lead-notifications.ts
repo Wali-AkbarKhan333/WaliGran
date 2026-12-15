@@ -17,8 +17,10 @@
 export interface LeadNotification {
   kind: "consultation" | "contact";
   name: string;
-  email: string;
-  phone: string;
+  /** Missing when the visitor gave only a phone number. */
+  email?: string;
+  /** Missing when the visitor gave only an email address. */
+  phone?: string;
   locale: string;
   /** Ordered label/value pairs describing the submission. */
   fields: ReadonlyArray<readonly [label: string, value: string | null | undefined]>;
@@ -99,9 +101,11 @@ function buildSubject(lead: LeadNotification): string {
 function buildText(lead: LeadNotification): string {
   const lines = [
     `Name: ${lead.name}`,
-    `Email: ${lead.email}`,
-    `Phone: ${lead.phone}`,
-    `WhatsApp: https://wa.me/${lead.phone.replace(/\D/g, "")}`,
+    `Email: ${lead.email || "not given"}`,
+    `Phone: ${lead.phone || "not given"}`,
+    ...(lead.phone
+      ? [`WhatsApp: https://wa.me/${lead.phone.replace(/\D/g, "")}`]
+      : []),
     `Site language: ${lead.locale}`,
     "",
   ];
@@ -173,7 +177,7 @@ async function sendEmail({
   apiKey: string;
   to: string;
   from: string;
-  replyTo: string;
+  replyTo?: string;
   subject: string;
   text: string;
 }): Promise<boolean> {
@@ -190,7 +194,7 @@ async function sendEmail({
           .split(",")
           .map((address) => address.trim())
           .filter(Boolean),
-        reply_to: replyTo,
+        ...(replyTo ? { reply_to: replyTo } : {}),
         subject,
         text,
       }),

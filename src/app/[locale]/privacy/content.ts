@@ -13,13 +13,13 @@ export const privacySections: readonly ContentSection[] = [
         type: "list",
         items: {
           en: [
-            "We save what you type into our request form, contact form and newsletter form.",
+            "We save what you type into our request form and contact form.",
             "We do not save the CVs you upload to our career tools, or the text you paste into them.",
             "We use your details to reply to you and to do the work you ask for.",
             "We count visits to understand which pages help. The site does not show advertising.",
           ],
           ar: [
-            "نحفظ ما تكتبه في نموذج طلب الخدمة ونموذج التواصل ونموذج النشرة البريدية.",
+            "نحفظ ما تكتبه في نموذج طلب الخدمة ونموذج التواصل.",
             "لا نحفظ السير الذاتية التي ترفعها إلى أدواتنا المهنية، ولا النصوص التي تلصقها فيها.",
             "نستخدم بياناتك للرد عليك ولتنفيذ العمل الذي تطلبه.",
             "نحصي الزيارات لنعرف الصفحات المفيدة. ولا يعرض الموقع إعلانات.",
@@ -69,12 +69,12 @@ export const privacySections: readonly ContentSection[] = [
           },
           {
             en: [
-              "Newsletter",
+              "Newsletter (sign-up is closed)",
               "Your email address, the site language and the date you joined.",
               "Yes",
             ],
             ar: [
-              "النشرة البريدية",
+              "النشرة البريدية (التسجيل مغلق حالياً)",
               "بريدك الإلكتروني ولغة الموقع وتاريخ اشتراكك.",
               "نعم",
             ],

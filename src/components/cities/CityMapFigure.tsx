@@ -74,9 +74,9 @@ export function CityMapFigure({
               />
               <text
                 x={x}
-                y={y + 6.5}
+                y={y + 7}
                 textAnchor="middle"
-                fontSize="18"
+                fontSize="20"
                 fontWeight="700"
                 fill="#1b1304"
               >
@@ -101,7 +101,7 @@ export function CityMapFigure({
             stroke="#0a2a48"
             strokeWidth="2.5"
           />
-          <text x={scaleWidth / 2} y="-9" textAnchor="middle" fontSize="20">
+          <text x={scaleWidth / 2} y="-13" textAnchor="middle" fontSize="20">
             {`${scaleKm} ${locale === "ar" ? "كم" : "km"}`}
           </text>
         </g>

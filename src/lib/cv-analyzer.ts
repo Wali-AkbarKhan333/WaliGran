@@ -5,6 +5,14 @@ import type {
     CvAnalyzerSectionResult,
   } from "@/types/cv-analyzer";
   import type { Locale } from "@/types/common";
+  import {
+    countActionVerbs,
+    countKeyword,
+    countMeasurableEvidence,
+    extractWordForms,
+    groupKeywords,
+    normalizeText,
+  } from "@/lib/ats-scanner";
   
   interface SectionDefinition {
     id: string;
@@ -127,6 +135,38 @@ import type {
     "خفضت",
     "زادت",
   ];
+  
+  const stopWords = new Set([
+    "and",
+    "the",
+    "for",
+    "with",
+    "that",
+    "this",
+    "from",
+    "your",
+    "you",
+    "our",
+    "are",
+    "will",
+    "have",
+    "has",
+    "job",
+    "role",
+    "work",
+    "في",
+    "من",
+    "إلى",
+    "على",
+    "عن",
+    "مع",
+    "هذا",
+    "هذه",
+    "التي",
+    "الذي",
+    "وظيفة",
+    "عمل",
+  ]);
   
   const labels = {
     en: {
@@ -318,7 +358,7 @@ import type {
       )
       .map((section) => section.id);
   
-    const actionVerbCount = countMatches(
+    const actionVerbCount = countActionVerbs(
       text,
       actionVerbs
     );
@@ -331,27 +371,30 @@ import type {
     const measurableEvidenceCount =
       countMeasurableEvidence(text);
   
-    const targetKeywords = extractKeywords(
-      `${answers.targetRole} ${answers.jobDescription}`
+    const targetKeywords = groupKeywords(
+      `${answers.targetRole} ${answers.jobDescription}`,
+      stopWords
     );
-  
-    const cvKeywords = new Set(
-      extractKeywords(answers.cvText)
+
+    const cvWords = extractWordForms(
+      answers.cvText
     );
-  
-    const matchedKeywords =
-      targetKeywords.filter((keyword) =>
-        cvKeywords.has(keyword)
-      );
-  
-    const missingKeywords =
-      targetKeywords
-        .filter(
-          (keyword) =>
-            !cvKeywords.has(keyword)
-        )
-        .slice(0, 15);
-  
+
+    const matchedKeywords = targetKeywords
+      .filter(
+        (group) =>
+          countKeyword(group, cvWords) > 0
+      )
+      .map((group) => group.keyword);
+
+    const missingKeywords = targetKeywords
+      .filter(
+        (group) =>
+          countKeyword(group, cvWords) === 0
+      )
+      .map((group) => group.keyword)
+      .slice(0, 15);
+
     const keywordPercentage =
       targetKeywords.length > 0
         ? Math.round(
@@ -833,13 +876,6 @@ import type {
       .filter(Boolean).length;
   }
   
-  function normalizeText(value: string): string {
-    return value
-      .toLowerCase()
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-  
   function countMatches(
     text: string,
     phrases: readonly string[]
@@ -864,77 +900,6 @@ import type {
     }
   
     return text.split(phrase).length - 1;
-  }
-  
-  function countMeasurableEvidence(
-    text: string
-  ): number {
-    const patterns = [
-      /\b\d+%/g,
-      /\b\d+\+?\s+(users|clients|customers|projects|employees|students|systems|applications|reports|tasks)\b/g,
-      /\b(sar|usd|aed|pkr)\s?\d+/g,
-      /\b\d+\s?(hours|days|weeks|months)\b/g,
-      /\b\d+٪/g,
-      /\b\d+\s+(عميل|مستخدم|مشروع|موظف|طالب|نظام|تطبيق|تقرير|مهمة)\b/g,
-    ];
-  
-    return patterns.reduce(
-      (total, pattern) =>
-        total +
-        (text.match(pattern)?.length ?? 0),
-      0
-    );
-  }
-  
-  function extractKeywords(
-    value: string
-  ): string[] {
-    const stopWords = new Set([
-      "and",
-      "the",
-      "for",
-      "with",
-      "that",
-      "this",
-      "from",
-      "your",
-      "you",
-      "our",
-      "are",
-      "will",
-      "have",
-      "has",
-      "job",
-      "role",
-      "work",
-      "في",
-      "من",
-      "إلى",
-      "على",
-      "عن",
-      "مع",
-      "هذا",
-      "هذه",
-      "التي",
-      "الذي",
-      "وظيفة",
-      "عمل",
-    ]);
-  
-    return Array.from(
-      new Set(
-        value
-          .toLowerCase()
-          .replace(/[^\p{L}\p{N}+#. -]/gu, " ")
-          .split(/\s+/)
-          .map((word) => word.trim())
-          .filter(
-            (word) =>
-              word.length >= 3 &&
-              !stopWords.has(word)
-          )
-      )
-    ).slice(0, 50);
   }
   
   function getSectionTitle(

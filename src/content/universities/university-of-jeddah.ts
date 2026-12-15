@@ -7,8 +7,8 @@ export const universityOfJeddah = defineUniversity(
     name: t("University of Jeddah", "جامعة جدة"),
     shortName: t("UJ", "جامعة جدة"),
     summary: t(
-      "At the University of Jeddah, co-op is a graduation requirement for everyone: about 200 hours over at least two months. Most opportunities run through one platform, Forsi. Here is how to use it, and how to make 200 hours look like real experience.",
-      "التدريب التعاوني في جامعة جدة متطلب تخرج للجميع: نحو 200 ساعة خلال شهرين على الأقل. وتُعرض الفرص عبر منصة واحدة هي «فرصي». نوضح هنا كيف تستخدمها، وكيف تجعل من 200 ساعة خبرة حقيقية في سيرتك."
+      "At the University of Jeddah, co-op is a graduation requirement for everyone: about 200 hours over at least two months. The university lists opportunities on its Forsi platform. Here is how to use it, and how to turn 200 hours into proof you can show an employer.",
+      "التدريب التعاوني في جامعة جدة متطلب تخرج للجميع: نحو 200 ساعة خلال شهرين على الأقل. وتعرض الجامعة الفرص عبر منصة «فرصي». نوضح هنا كيف تستفيد منها، وكيف تخرج من 200 ساعة بإثبات تعرضه على جهة العمل."
     ),
     description: t(
       "An independent guide to the Forsi platform, co-op and first jobs for University of Jeddah students.",
@@ -152,23 +152,23 @@ export const universityOfJeddah = defineUniversity(
           {
             type: "paragraph",
             text: t(
-              "Committees choose co-op students by academic average and personal skills, so a blank profile wastes your grades. Before you apply:",
-              "تختار لجان متخصصة طلاب التدريب بحسب المعدل والمهارات الشخصية، والملف الفارغ يضيّع أثر معدلك. قبل التقديم:"
+              "Committees choose co-op students by academic average and personal skills, so grades alone are not enough. Before you apply:",
+              "تختار لجان متخصصة طلاب التدريب بحسب المعدل والمهارات الشخصية، فالمعدل وحده لا يكفي. قبل التقديم:"
             ),
           },
           {
             type: "steps",
             items: list(
               [
-                "Filter by field, then save three postings you would accept today.",
+                "Look through the openings in your field and note three you would accept today.",
                 "Underline the verbs in each posting and find your own proof for two of them.",
-                "Upload a one-page CV named with your full name and major.",
+                "Prepare a one-page CV and name the file with your full name and major.",
                 "Apply early in the window, then follow up once, politely, after a week.",
               ],
               [
-                "رشّح الفرص حسب المجال واحفظ ثلاثًا تقبل بها اليوم.",
+                "راجع الفرص في مجالك ودوّن ثلاثًا تقبل بها اليوم.",
                 "حدد الأفعال في كل إعلان وابحث عن إثبات لديك لاثنين منها.",
-                "ارفع سيرة من صفحة واحدة باسمك الكامل وتخصصك.",
+                "جهّز سيرة من صفحة واحدة، وسمِّ الملف باسمك الكامل وتخصصك.",
                 "قدّم في بداية الفترة، ثم تابع مرة واحدة بلباقة بعد أسبوع.",
               ]
             ),

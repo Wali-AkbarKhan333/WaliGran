@@ -6,14 +6,14 @@
     },
     "recipe": {
       "title": "What the 100 points are made of",
-      "labels": ["Length for your level", "Standard sections", "Action wording", "Numbers and results", "Target role near the top", "Enough content"],
+      "labels": ["Length for your level", "Standard sections", "Action wording", "Numbers and results", "Target role mentioned", "Enough content"],
       "note": "These weights are fixed and the same for everyone."
     },
     "form": {
       "cvTitle": "Add your CV",
       "targetTitle": "What are you aiming for?",
       "role": "Target job title",
-      "roleHint": "We check that these words appear near the top of your CV.",
+      "roleHint": "We check that these words appear in your CV.",
       "rolePlaceholder": "Project coordinator",
       "roleError": "Enter the job title you want.",
       "submit": "Score my CV",
@@ -41,8 +41,8 @@
         "fix": "Add a real number to at least two bullets: people served, records handled, hours saved, size of the project."
       },
       "relevance": {
-        "label": "Target role near the top",
-        "note": "Checks whether the words of your target job title are among roughly the first 50 different words of your CV.",
+        "label": "Target role mentioned",
+        "note": "Checks whether the words of your target job title appear anywhere in your CV.",
         "fix": "Put the job title you want in the headline under your name, then mention it once in the summary."
       },
       "content": {

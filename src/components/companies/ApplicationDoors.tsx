@@ -45,7 +45,7 @@ export function ApplicationDoors({
         >
           <span>
             <span className="block">{portalLabel}</span>
-            <span dir="ltr" className="block text-xl font-bold">
+            <span dir="ltr" className="block text-xl rtl:text-right font-bold">
               {route.portal.display}
             </span>
           </span>
