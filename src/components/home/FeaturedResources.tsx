@@ -10,6 +10,7 @@ import { HomeSectionHeader } from "@/components/home/HomeSectionHeader";
 import { ResourceCard } from "@/components/home/ResourceCard";
 import { Section } from "@/components/layout/Section";
 import { ButtonLink } from "@/components/ui/Button";
+import { Link } from "@/i18n/navigation";
 import type { ResourceFormat } from "@/types/resource";
 
 export interface FeaturedResourceItem {
@@ -23,12 +24,13 @@ export interface FeaturedResourceItem {
 }
 
 interface FeaturedResourcesProps {
-  eyebrow: string;
   title: string;
   description: string;
   action: string;
   viewAll: string;
   resources: readonly FeaturedResourceItem[];
+  exploreLabel: string;
+  exploreLinks: ReadonlyArray<{ href: string; label: string }>;
 }
 
 const formatIcons: Record<ResourceFormat, LucideIcon> = {
@@ -39,12 +41,13 @@ const formatIcons: Record<ResourceFormat, LucideIcon> = {
 };
 
 export function FeaturedResources({
-  eyebrow,
   title,
   description,
   action,
   viewAll,
   resources,
+  exploreLabel,
+  exploreLinks,
 }: Readonly<FeaturedResourcesProps>) {
   return (
     <Section
@@ -54,7 +57,6 @@ export function FeaturedResources({
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <HomeSectionHeader
           id="featured-resources-title"
-          eyebrow={eyebrow}
           title={title}
           description={description}
         />
@@ -87,6 +89,25 @@ export function FeaturedResources({
           );
         })}
       </div>
+
+      <nav
+        aria-label={exploreLabel}
+        className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-1"
+      >
+        <span className="font-bold text-[var(--text-primary)]">
+          {exploreLabel}
+        </span>
+
+        {exploreLinks.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] font-semibold text-[var(--color-primary)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+          >
+            {link.label}
+          </Link>
+        ))}
+      </nav>
     </Section>
   );
 }

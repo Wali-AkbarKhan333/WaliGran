@@ -44,7 +44,7 @@ export function LanguageSwitcher({
       aria-label={label}
       className={cn(
         "inline-flex min-h-10 items-center gap-2",
-        "rounded-[var(--radius-md)] px-3",
+        "rounded-[var(--radius-md)] px-2 sm:px-3",
         "text-sm font-semibold",
         "text-[var(--text-secondary)]",
         "transition-colors duration-200",
@@ -59,7 +59,7 @@ export function LanguageSwitcher({
     >
       <Languages
         aria-hidden="true"
-        className="h-4 w-4"
+        className="hidden h-4 w-4 sm:block"
       />
 
       <span>

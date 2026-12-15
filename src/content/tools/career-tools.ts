@@ -258,7 +258,7 @@ export const careerTools: readonly CareerTool[] = [
 
     seo: {
       title: {
-        en: "Career Advisor Tool | WaliGran",
+        en: "Career Advisor Tool | Wali Gran",
         ar: "أداة المستشار المهني | واليجران",
       },
       description: {
@@ -511,7 +511,7 @@ export const careerTools: readonly CareerTool[] = [
 
     seo: {
       title: {
-        en: "Career Match Assessment | WaliGran",
+        en: "Career Match Assessment | Wali Gran",
         ar: "تقييم مطابقة المسار المهني | واليجران",
       },
       description: {
@@ -750,7 +750,7 @@ export const careerTools: readonly CareerTool[] = [
 
     seo: {
       title: {
-        en: "CV Analyzer Tool | WaliGran",
+        en: "CV Analyzer Tool | Wali Gran",
         ar: "أداة تحليل السيرة الذاتية | واليجران",
       },
       description: {
@@ -987,7 +987,7 @@ export const careerTools: readonly CareerTool[] = [
 
     seo: {
       title: {
-        en: "ATS CV Scanner | WaliGran",
+        en: "ATS CV Scanner | Wali Gran",
         ar: "فاحص توافق السيرة الذاتية مع ATS | واليجران",
       },
       description: {
@@ -1225,7 +1225,7 @@ export const careerTools: readonly CareerTool[] = [
 
     seo: {
       title: {
-        en: "Cover Letter Builder | WaliGran",
+        en: "Cover Letter Builder | Wali Gran",
         ar: "منشئ خطاب التقديم | واليجران",
       },
       description: {
@@ -1475,7 +1475,7 @@ export const careerTools: readonly CareerTool[] = [
 
     seo: {
       title: {
-        en: "Interview Coach Tool | WaliGran",
+        en: "Interview Coach Tool | Wali Gran",
         ar: "أداة مدرب المقابلات | واليجران",
       },
       description: {
@@ -1732,7 +1732,7 @@ export const careerTools: readonly CareerTool[] = [
 
     seo: {
       title: {
-        en: "Skills Gap Analyzer | WaliGran",
+        en: "Skills Gap Analyzer | Wali Gran",
         ar: "محلل فجوة المهارات | واليجران",
       },
       description: {

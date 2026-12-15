@@ -81,37 +81,39 @@ export async function Header({ locale }: Readonly<HeaderProps>) {
       className={cn(
         "sticky top-0 z-50",
         "border-b border-[var(--border-color)]",
-        "bg-[color:rgba(255,255,255,0.95)]",
-        "backdrop-blur-md"
+        "bg-white"
       )}
     >
       <Container size="wide">
         <div className="relative flex min-h-18 items-center justify-between gap-4 py-3">
-        <Link
-  href="/"
-  aria-label={t("homeLabel")}
-  className={cn(
-    "inline-flex shrink-0 items-center",
-    "rounded-[var(--radius-md)]",
-    "focus-visible:outline-none",
-    "focus-visible:ring-2",
-    "focus-visible:ring-[var(--color-primary)]",
-    "focus-visible:ring-offset-2"
-  )}
->
-  <Image
-    src="/brand/waligran-logo.png"
-    alt="WaliGran"
-    width={800}
-    height={185}
-    priority
-    className={cn(
-      "h-auto w-[150px]",
-      "sm:w-[170px]",
-      "lg:w-[185px]"
-    )}
-  />
-</Link>
+          <Link
+            href="/"
+            className={cn(
+              "inline-flex shrink-0 flex-col items-center gap-1",
+              "rounded-[var(--radius-md)]",
+              "focus-visible:outline-none",
+              "focus-visible:ring-2",
+              "focus-visible:ring-[var(--color-primary)]",
+              "focus-visible:ring-offset-2"
+            )}
+          >
+            <Image
+              src="/brand/waligran-logo.svg"
+              alt={locale === "ar" ? "واليجران Wali Gran" : "Wali Gran"}
+              width={799}
+              height={142}
+              priority
+              unoptimized
+              className="h-auto w-[132px] sm:w-[170px] lg:w-[185px]"
+            />
+            <span
+              lang="en"
+              dir="ltr"
+              className="whitespace-nowrap font-[Georgia,'Times_New_Roman',serif] text-[0.5625rem] font-medium leading-none text-[#06153a] sm:text-[0.625rem] sm:tracking-[0.08em]"
+            >
+              Your Career. Our Guidance.
+            </span>
+          </Link>
 
           <DesktopNavigation
             items={primaryNavigation}
@@ -130,8 +132,8 @@ export async function Header({ locale }: Readonly<HeaderProps>) {
           <div className="flex shrink-0 items-center gap-1">
             <Link
               href="/search"
-              aria-label="Search"
-              title="Search"
+              aria-label={locale === "ar" ? "البحث" : "Search"}
+              title={locale === "ar" ? "البحث" : "Search"}
               className={cn(
                 "inline-flex h-10 w-10 items-center justify-center",
                 "rounded-[var(--radius-md)]",
@@ -152,7 +154,6 @@ export async function Header({ locale }: Readonly<HeaderProps>) {
               <LanguageSwitcher
                 locale={locale}
                 label={t("changeLanguage")}
-                className="hidden sm:inline-flex"
               />
             </Suspense>
 
@@ -190,14 +191,6 @@ export async function Header({ locale }: Readonly<HeaderProps>) {
             />
           </div>
         </div>
-
-        <Suspense fallback={null}>
-          <LanguageSwitcher
-            locale={locale}
-            label={t("changeLanguage")}
-            className="mb-3 sm:hidden"
-          />
-        </Suspense>
       </Container>
     </header>
   );

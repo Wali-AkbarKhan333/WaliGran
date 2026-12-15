@@ -67,7 +67,7 @@ export async function Footer({
               </span>
 
               <span className="text-2xl font-bold tracking-tight">
-                WaliGran
+                Wali Gran
               </span>
             </Link>
 

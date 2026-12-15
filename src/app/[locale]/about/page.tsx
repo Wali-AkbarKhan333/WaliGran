@@ -121,11 +121,12 @@ export default async function AboutPage({
         organizationId,
 
       name:
-        "WaliGran",
+        "Wali Gran",
 
       alternateName: [
         "WaliGran",
         "واليجران",
+        "والي جران",
       ],
 
       url:
@@ -172,7 +173,7 @@ export default async function AboutPage({
       description:
         currentLocale === "ar"
           ? "مهندس برمجيات ومدرّس ومؤسس واليجران، لديه خبرة في دعم الطلاب والخريجين والمهنيين في التعلم التقني والمشاريع والتطوير المهني."
-          : "Software engineer, tutor, and founder of WaliGran with experience supporting students, graduates, and professionals across technical learning, projects, and career development.",
+          : "Software engineer, tutor, and founder of Wali Gran with experience supporting students, graduates, and professionals across technical learning, projects, and career development.",
 
       jobTitle: [
         "Software Engineer",

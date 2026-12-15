@@ -17,8 +17,8 @@ export const solutions: readonly Solution[] = [
     },
 
     summary: {
-      en: "Structured one-to-one guidance for clarifying your direction and developing a practical career plan.",
-      ar: "إرشاد فردي منظم يساعدك على توضيح اتجاهك وبناء خطة مهنية عملية.",
+      en: "One-to-one guidance for current students and recent graduates who want a clear direction and a practical career plan.",
+      ar: "إرشاد فردي للطلاب الحاليين والخريجين الجدد لتوضيح الاتجاه وبناء خطة مهنية عملية.",
     },
 
     description: {
@@ -35,16 +35,16 @@ export const solutions: readonly Solution[] = [
 
     audience: {
       en: [
-        "Students choosing a professional direction",
+        "Current students choosing a professional direction",
         "Recent graduates entering the job market",
-        "Professionals planning a career transition",
-        "Individuals uncertain about their next step",
+        "Recent graduates deciding between several options",
+        "Students and recent graduates uncertain about their next step",
       ],
       ar: [
-        "الطلاب الذين يختارون اتجاههم المهني",
+        "الطلاب الحاليون الذين يختارون اتجاههم المهني",
         "الخريجون الجدد الذين يدخلون سوق العمل",
-        "المهنيون الذين يخططون للانتقال الوظيفي",
-        "الأفراد غير المتأكدين من خطوتهم القادمة",
+        "الخريجون الجدد الذين يقارنون بين عدة خيارات",
+        "الطلاب والخريجون الجدد غير المتأكدين من خطوتهم القادمة",
       ],
     },
 
@@ -178,7 +178,7 @@ export const solutions: readonly Solution[] = [
 
     seo: {
       title: {
-        en: "Career Consultation & Guidance in Saudi Arabia | WaliGran",
+        en: "Career Consultation & Guidance in Saudi Arabia | Wali Gran",
         ar: "الاستشارة والإرشاد المهني في السعودية | واليجران",
       },
     
@@ -209,7 +209,7 @@ export const solutions: readonly Solution[] = [
     },
 
     publishedAt: "2026-08-01T00:00:00.000Z",
-    updatedAt: "2026-08-01T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-01T00:00:00.000Z",
   },
 
@@ -388,7 +388,7 @@ export const solutions: readonly Solution[] = [
 
     seo: {
       title: {
-        en: "Professional CV Writing Service in Saudi Arabia | WaliGran",
+        en: "Professional CV Writing Service in Saudi Arabia | Wali Gran",
         ar: "خدمة كتابة السيرة الذاتية الاحترافية في السعودية | واليجران",
       },
     
@@ -439,8 +439,8 @@ export const solutions: readonly Solution[] = [
     },
 
     summary: {
-      en: "Structured preparation for communicating your experience, value, and suitability more confidently in interviews.",
-      ar: "استعداد منظم يساعدك على توضيح خبرتك وقيمتك ومدى ملاءمتك بثقة أكبر خلال المقابلات.",
+      en: "One-to-one mock interviews that help recent graduates present their projects, skills, and potential with confidence.",
+      ar: "مقابلات تجريبية فردية تساعد الخريجين الجدد على عرض مشاريعهم ومهاراتهم وإمكاناتهم بثقة.",
     },
 
     description: {
@@ -457,16 +457,16 @@ export const solutions: readonly Solution[] = [
 
     audience: {
       en: [
-        "Graduates preparing for first interviews",
-        "Professionals applying for competitive roles",
-        "Career changers explaining transferable experience",
-        "Candidates who struggle to structure answers",
+        "Recent graduates preparing for their first interviews",
+        "Recent graduates applying to graduate and entry-level programmes",
+        "Recent graduates explaining projects and internships instead of work experience",
+        "Recent graduates who struggle to structure their answers",
       ],
       ar: [
-        "الخريجون المستعدون لأول مقابلاتهم",
-        "المهنيون المتقدمون لوظائف تنافسية",
-        "الأفراد الذين يشرحون خبراتهم القابلة للنقل",
-        "المرشحون الذين يواجهون صعوبة في تنظيم الإجابات",
+        "الخريجون الجدد المستعدون لأول مقابلاتهم",
+        "الخريجون الجدد المتقدمون لبرامج الخريجين والوظائف المبتدئة",
+        "الخريجون الجدد الذين يعرضون مشاريعهم وتدريبهم بدلاً من الخبرة الوظيفية",
+        "الخريجون الجدد الذين يواجهون صعوبة في تنظيم إجاباتهم",
       ],
     },
 
@@ -602,13 +602,13 @@ export const solutions: readonly Solution[] = [
 
     seo: {
       title: {
-        en: "Interview Preparation & Mock Interview in Saudi Arabia | WaliGran",
-        ar: "الاستعداد للمقابلات والمقابلة التجريبية في السعودية | واليجران",
+        en: "Mock Interviews for Recent Graduates in Saudi Arabia | Wali Gran",
+        ar: "مقابلات تجريبية للخريجين الجدد في السعودية | واليجران",
       },
     
       description: {
-        en: "Prepare for job interviews with role-specific questions, structured answers, mock interview practice, communication improvement, and focused professional feedback.",
-        ar: "استعد للمقابلات الوظيفية من خلال أسئلة مرتبطة بالوظيفة وتنظيم الإجابات والمقابلات التجريبية وتحسين التواصل والحصول على ملاحظات مهنية مركزة.",
+        en: "One-to-one mock interviews for recent graduates in Saudi Arabia, with HR and role-specific questions, structured answers, and focused feedback.",
+        ar: "مقابلات تجريبية فردية للخريجين الجدد في السعودية تشمل أسئلة الموارد البشرية وأسئلة الوظيفة وتنظيم الإجابات وملاحظات مركزة.",
       },
     
       keywords: {
@@ -632,7 +632,7 @@ export const solutions: readonly Solution[] = [
       },
     },
     publishedAt: "2026-08-01T00:00:00.000Z",
-    updatedAt: "2026-08-01T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-01T00:00:00.000Z",
   },
   {
@@ -870,7 +870,7 @@ export const solutions: readonly Solution[] = [
   
     seo: {
       title: {
-        en: "Graduation & Senior Project Guidance | WaliGran",
+        en: "Graduation & Senior Project Guidance | Wali Gran",
         ar: "إرشاد مشروع التخرج لطلاب الجامعات | واليجران",
       },
     
@@ -1137,7 +1137,7 @@ export const solutions: readonly Solution[] = [
   
     seo: {
       title: {
-        en: "LinkedIn Profile Optimization in Saudi Arabia | WaliGran",
+        en: "LinkedIn Profile Optimization in Saudi Arabia | Wali Gran",
         ar: "تحسين ملف لينكدإن في السعودية | واليجران",
       },
     
@@ -1383,7 +1383,7 @@ export const solutions: readonly Solution[] = [
   
     seo: {
       title: {
-        en: "Job & Internship Search Support in Saudi Arabia | WaliGran",
+        en: "Job & Internship Search Support in Saudi Arabia | Wali Gran",
         ar: "دعم البحث عن الوظائف والتدريب في السعودية | واليجران",
       },
     
@@ -1423,23 +1423,23 @@ export const solutions: readonly Solution[] = [
     status: "published",
   
     title: {
-      en: "Job Application Support",
-      ar: "دعم التقديم على الوظائف",
+      en: "We Apply for Jobs on Your Behalf",
+      ar: "نقدّم على الوظائف نيابةً عنك",
     },
   
     shortTitle: {
-      en: "Application Support",
-      ar: "دعم التقديم",
+      en: "Job Applications",
+      ar: "التقديم على الوظائف",
     },
   
     summary: {
-      en: "Done-for-you job application support with selected opportunities and a CV customized for each vacancy.",
-      ar: "دعم متكامل للتقديم على الوظائف مع اختيار الفرص المناسبة وتخصيص السيرة الذاتية لكل وظيفة.",
+      en: "We find suitable jobs, customize your CV for each one, and submit the applications for you once you approve.",
+      ar: "نبحث عن الوظائف المناسبة ونخصص سيرتك الذاتية لكل وظيفة ونرسل الطلبات نيابةً عنك بعد موافقتك.",
     },
   
     description: {
-      en: "We identify suitable opportunities, review each vacancy, customize your CV to better match the role, and submit targeted applications according to the package you choose.",
-      ar: "نحدد الفرص المناسبة ونراجع كل وظيفة ونخصص سيرتك الذاتية لتتناسب بشكل أفضل مع متطلبات الوظيفة ثم نقدم الطلبات وفق الباقة التي تختارها.",
+      en: "We identify suitable opportunities, review each vacancy, customize your CV to better match the role, and, with your approval, submit the applications on your behalf. Choose a package of 5, 10, or 20 applications.",
+      ar: "نحدد الفرص المناسبة ونراجع كل وظيفة ونخصص سيرتك الذاتية لتتناسب بشكل أفضل مع متطلباتها، ثم نرسل الطلبات نيابةً عنك بعد موافقتك. اختر باقة من 5 أو 10 أو 20 طلباً.",
     },
   
     category: "job-search",
@@ -1511,8 +1511,8 @@ export const solutions: readonly Solution[] = [
           ar: "تقديم الطلبات",
         },
         description: {
-          en: "Applications are submitted according to the package you select.",
-          ar: "يتم تقديم الطلبات وفق الباقة التي تختارها.",
+          en: "We submit each approved application on your behalf, up to the number in your package.",
+          ar: "نرسل كل طلب توافق عليه نيابةً عنك، حتى العدد المحدد في باقتك.",
         },
       },
       {
@@ -1625,13 +1625,13 @@ export const solutions: readonly Solution[] = [
   
     seo: {
       title: {
-        en: "Job Application Support Service in Saudi Arabia | WaliGran",
-        ar: "خدمة دعم التقديم على الوظائف في السعودية | واليجران",
+        en: "Job Application Service in Saudi Arabia: We Apply for You | Wali Gran",
+        ar: "خدمة التقديم على الوظائف نيابةً عنك في السعودية | واليجران",
       },
     
       description: {
-        en: "Get targeted job application support with suitable opportunity selection, job-specific CV customization, application submission, and organized application tracking.",
-        ar: "احصل على دعم مخصص للتقديم على الوظائف يشمل اختيار الفرص المناسبة وتخصيص السيرة الذاتية لكل وظيفة وتقديم الطلبات ومتابعتها بصورة منظمة.",
+        en: "We find suitable jobs in Saudi Arabia, tailor your CV to each one, and submit the applications on your behalf with your approval. Packages of 5, 10, or 20 applications.",
+        ar: "نبحث عن الوظائف المناسبة في السعودية ونخصص سيرتك لكل وظيفة ونرسل الطلبات نيابةً عنك بعد موافقتك. باقات من 5 أو 10 أو 20 طلباً.",
       },
     
       keywords: {
@@ -1656,7 +1656,7 @@ export const solutions: readonly Solution[] = [
     },
   
     publishedAt: "2026-08-07T00:00:00.000Z",
-    updatedAt: "2026-08-07T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-07T00:00:00.000Z",
   },
   {
@@ -1874,7 +1874,7 @@ export const solutions: readonly Solution[] = [
   
     seo: {
       title: {
-        en: "Career Roadmap Planning in Saudi Arabia | WaliGran",
+        en: "Career Roadmap Planning in Saudi Arabia | Wali Gran",
         ar: "تخطيط خارطة الطريق المهنية في السعودية | واليجران",
       },
     
@@ -1925,8 +1925,8 @@ export const solutions: readonly Solution[] = [
     },
   
     summary: {
-      en: "Choose courses and learning paths that directly support your target career instead of collecting unrelated certificates.",
-      ar: "اختر الدورات ومسارات التعلم التي تدعم مسارك المهني المستهدف بدلاً من جمع شهادات غير مترابطة.",
+      en: "One-to-one guidance for current students and recent graduates on choosing courses that support a target career instead of collecting unrelated certificates.",
+      ar: "إرشاد فردي للطلاب الحاليين والخريجين الجدد لاختيار الدورات التي تدعم المسار المهني المستهدف بدلاً من جمع شهادات غير مترابطة.",
     },
   
     description: {
@@ -1945,14 +1945,12 @@ export const solutions: readonly Solution[] = [
       en: [
         "University students planning their learning path",
         "Recent graduates deciding which skills to learn next",
-        "Professionals preparing for a career transition",
-        "People overwhelmed by too many courses and certifications",
+        "Students and recent graduates overwhelmed by too many courses and certifications",
       ],
       ar: [
         "طلاب الجامعات الذين يخططون لمسارهم التعليمي",
         "الخريجون الجدد الذين يقررون المهارات التي يجب تعلمها بعد ذلك",
-        "المهنيون الذين يستعدون للانتقال إلى مسار جديد",
-        "من يشعرون بالحيرة بسبب كثرة الدورات والشهادات",
+        "الطلاب والخريجون الجدد الحائرون بسبب كثرة الدورات والشهادات",
       ],
     },
   
@@ -2106,7 +2104,7 @@ export const solutions: readonly Solution[] = [
   
     seo: {
       title: {
-        en: "Course & Certification Selection for Career Goals | WaliGran",
+        en: "Course & Certification Selection for Career Goals | Wali Gran",
         ar: "اختيار الدورات والشهادات للمسار المهني | واليجران",
       },
     
@@ -2137,7 +2135,7 @@ export const solutions: readonly Solution[] = [
     },
   
     publishedAt: "2026-08-08T00:00:00.000Z",
-    updatedAt: "2026-08-08T00:00:00.000Z",
+    updatedAt: "2026-12-15T00:00:00.000Z",
     reviewedAt: "2026-08-08T00:00:00.000Z",
   },
   
@@ -2322,7 +2320,7 @@ export const solutions: readonly Solution[] = [
   
     seo: {
       title: {
-        en: "Professional Cover Letter Writing Service | WaliGran",
+        en: "Professional Cover Letter Writing Service | Wali Gran",
         ar: "خدمة كتابة خطاب تغطية احترافي | واليجران",
       },
     
@@ -2563,7 +2561,7 @@ export const solutions: readonly Solution[] = [
   
     seo: {
       title: {
-        en: "GitHub & Developer Portfolio Review | WaliGran",
+        en: "GitHub & Developer Portfolio Review | Wali Gran",
         ar: "مراجعة GitHub وملف الأعمال التقني | واليجران",
       },
     

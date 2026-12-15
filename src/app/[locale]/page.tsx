@@ -79,11 +79,12 @@ export default async function LocaleHomePage({
         organizationId,
 
       name:
-        "WaliGran",
+        "Wali Gran",
 
       alternateName: [
         "WaliGran",
         "واليجران",
+        "والي جران",
       ],
 
       url:
@@ -117,11 +118,12 @@ export default async function LocaleHomePage({
         websiteId,
 
       name:
-        "WaliGran",
+        "Wali Gran",
 
       alternateName: [
         "WaliGran",
         "واليجران",
+        "والي جران",
       ],
 
       url:

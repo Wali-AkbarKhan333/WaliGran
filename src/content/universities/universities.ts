@@ -238,7 +238,7 @@ export const universities: readonly University[] = [
 
     seo: {
       title: {
-        en: "King Saud University Programs & Career Paths | WaliGran",
+        en: "King Saud University Programs & Career Paths | Wali Gran",
         ar: "برامج جامعة الملك سعود والمسارات المهنية | واليجران",
       },
     
@@ -510,7 +510,7 @@ export const universities: readonly University[] = [
 
     seo: {
       title: {
-        en: "KFUPM Programs & Career Paths in Saudi Arabia | WaliGran",
+        en: "KFUPM Programs & Career Paths in Saudi Arabia | Wali Gran",
         ar: "برامج جامعة الملك فهد والمسارات المهنية | واليجران",
       },
     
@@ -783,7 +783,7 @@ export const universities: readonly University[] = [
 
     seo: {
       title: {
-        en: "Prince Sultan University Programs & Career Paths | WaliGran",
+        en: "Prince Sultan University Programs & Career Paths | Wali Gran",
         ar: "برامج جامعة الأمير سلطان والمسارات المهنية | واليجران",
       },
     
@@ -1057,7 +1057,7 @@ export const universities: readonly University[] = [
   
     seo: {
       title: {
-        en: "King Abdulaziz University Programs & Career Paths | WaliGran",
+        en: "King Abdulaziz University Programs & Career Paths | Wali Gran",
         ar: "برامج جامعة الملك عبدالعزيز والمسارات المهنية | واليجران",
       },
       description: {
@@ -1324,7 +1324,7 @@ export const universities: readonly University[] = [
   
     seo: {
       title: {
-        en: "Princess Nourah University Programs & Career Paths | WaliGran",
+        en: "Princess Nourah University Programs & Career Paths | Wali Gran",
         ar: "برامج جامعة الأميرة نورة والمسارات المهنية | واليجران",
       },
       description: {
@@ -1593,7 +1593,7 @@ export const universities: readonly University[] = [
   
     seo: {
       title: {
-        en: "Imam Abdulrahman University Programs & Careers | WaliGran",
+        en: "Imam Abdulrahman University Programs & Careers | Wali Gran",
         ar: "برامج جامعة الإمام عبدالرحمن والمسارات المهنية | واليجران",
       },
       description: {
@@ -1861,7 +1861,7 @@ export const universities: readonly University[] = [
   
     seo: {
       title: {
-        en: "University of Jeddah Programs & Career Paths | WaliGran",
+        en: "University of Jeddah Programs & Career Paths | Wali Gran",
         ar: "برامج جامعة جدة والمسارات المهنية | واليجران",
       },
       description: {
@@ -2132,7 +2132,7 @@ export const universities: readonly University[] = [
   
     seo: {
       title: {
-        en: "Saudi Electronic University Programs & Careers | WaliGran",
+        en: "Saudi Electronic University Programs & Careers | Wali Gran",
         ar: "برامج الجامعة السعودية الإلكترونية والمسارات المهنية | واليجران",
       },
       description: {

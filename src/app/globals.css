@@ -1,66 +1,350 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 
-*,
-*::before,
-*::after{
-    box-sizing:border-box;
+/*
+ * Element defaults live in the base layer so Tailwind utilities
+ * (text colour, font size, display) can override them.
+ */
+@layer base {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        background: var(--background-page);
+        color: var(--text-primary);
+        font-family: var(--font-family);
+        line-height: 1.6;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+    }
+
+    button {
+        font: inherit;
+        cursor: pointer;
+    }
+
+    input,
+    textarea,
+    select {
+        font: inherit;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    ::selection {
+        background: var(--color-primary);
+        color: white;
+    }
 }
 
-html{
-    scroll-behavior:smooth;
+/*
+ * Arabic letters are joined, so tracking pulls words apart or makes them
+ * collide, and the tight Latin heading line-height clips marks and dots.
+ * Unlayered on purpose: this must win over the typography utilities.
+ */
+html[dir="rtl"] :where(*) {
+    letter-spacing: 0;
 }
 
-body{
-
-    margin:0;
-
-    background:var(--background-page);
-
-    color:var(--text-primary);
-
-    font-family:var(--font-family);
-
-    line-height:1.6;
-
-    text-rendering:optimizeLegibility;
-
-    -webkit-font-smoothing:antialiased;
+html[dir="rtl"] :is(h1, h2, h3) {
+    line-height: 1.35;
 }
 
-img{
-
-    display:block;
-
-    max-width:100%;
+/*
+ * Line that draws itself as the steps scroll into view. Browsers without
+ * scroll-driven animations, and reduced-motion users, see it fully drawn.
+ */
+.roadmap-line {
+    transform-origin: left center;
 }
 
-button{
-
-    font:inherit;
-
-    cursor:pointer;
+html[dir="rtl"] .roadmap-line {
+    transform-origin: right center;
 }
 
-input,
-textarea,
-select{
-
-    font:inherit;
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .roadmap-line {
+            animation: roadmap-draw linear both;
+            animation-timeline: view();
+            animation-range: entry 100% cover 55%;
+        }
+    }
 }
 
-a{
+@keyframes roadmap-draw {
+    from {
+        transform: scaleX(0);
+    }
 
-    color:inherit;
-
-    text-decoration:none;
+    to {
+        transform: scaleX(1);
+    }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
 
+/* Hero step progress bar. */
+.step-progress {
+    animation: step-progress linear both;
+    transform-origin: left center;
+}
 
-::selection{
+html[dir="rtl"] .step-progress {
+    transform-origin: right center;
+}
 
-    background:var(--color-primary);
+@keyframes step-progress {
+    from {
+        transform: scaleX(0);
+    }
+}
 
-    color:white;
+/*
+ * Service panels pile up like cards while scrolling. Only where the whole
+ * panel fits on screen, otherwise its lower half would be covered.
+ */
+@media (min-width: 1024px) and (min-height: 740px) {
+    .stack-panel {
+        position: sticky;
+        top: calc(6rem + var(--stack-index) * 1.25rem);
+        min-height: 36rem;
+    }
+}
+
+/* Service panel illustrations. The resting state is the finished drawing. */
+.route-traveller {
+    offset-distance: 100%;
+    offset-rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .flow-line {
+        stroke-dasharray: 14 180;
+        animation: flow-line 2.4s linear infinite;
+    }
+
+    .flow-line-2 {
+        animation-delay: 0.6s;
+    }
+
+    .flow-line-3 {
+        animation-delay: 1.2s;
+    }
+
+    .voice-bar {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: voice-bar 1.1s ease-in-out infinite alternate both;
+    }
+
+    .voice-bar-2 {
+        animation-delay: -0.4s;
+    }
+
+    .voice-bar-3 {
+        animation-delay: -0.8s;
+    }
+
+    .review-tick {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: review-tick 5s ease-in-out infinite both;
+    }
+
+    .review-tick-2 {
+        animation-delay: 0.35s;
+    }
+
+    .review-tick-3 {
+        animation-delay: 0.7s;
+    }
+
+    .review-tick-4 {
+        animation-delay: 1.05s;
+    }
+
+    .route-draw {
+        stroke-dasharray: 1;
+        animation: draw 5s ease-in-out infinite;
+    }
+
+    .route-traveller {
+        animation: travel 5s ease-in-out infinite;
+    }
+
+    /* Headings slide up as they enter. Position only: text is never hidden. */
+    @supports (animation-timeline: view()) {
+        .rise {
+            animation: rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+    }
+}
+
+@keyframes flow-line {
+    from {
+        stroke-dashoffset: 14;
+    }
+
+    to {
+        stroke-dashoffset: -180;
+    }
+}
+
+@keyframes voice-bar {
+    from {
+        transform: scaleY(0.25);
+    }
+}
+
+@keyframes draw {
+    0%,
+    8% {
+        stroke-dashoffset: 1;
+    }
+
+    50%,
+    90% {
+        stroke-dashoffset: 0;
+    }
+
+    100% {
+        stroke-dashoffset: -1;
+    }
+}
+
+@keyframes travel {
+    0%,
+    8% {
+        offset-distance: 0%;
+    }
+
+    50%,
+    100% {
+        offset-distance: 100%;
+    }
+}
+
+@keyframes review-tick {
+    0%,
+    10% {
+        transform: scale(0);
+    }
+
+    18% {
+        transform: scale(1.2);
+    }
+
+    24%,
+    88% {
+        transform: scale(1);
+    }
+
+    96%,
+    100% {
+        transform: scale(0);
+    }
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(3.5rem);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+/* WhatsApp button: falls from the top, bounces, then gets a red badge. */
+@media (prefers-reduced-motion: no-preference) {
+    .whatsapp-drop {
+        animation: whatsapp-drop 1.5s 0.6s both;
+    }
+
+    .whatsapp-badge {
+        animation: whatsapp-badge 0.45s 2.5s ease-out both;
+    }
+
+    .whatsapp-badge::after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border-radius: inherit;
+        background: #d92d20;
+        z-index: -1;
+        animation: whatsapp-ping 1.4s 2.9s ease-out 3 both;
+    }
+}
+
+@keyframes whatsapp-drop {
+    0% {
+        transform: translateY(calc(-100vh - 5rem));
+        animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+    }
+
+    45%,
+    75%,
+    92% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+    }
+
+    60% {
+        transform: translateY(-5.5rem);
+        animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+    }
+
+    84% {
+        transform: translateY(-1.5rem);
+        animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes whatsapp-badge {
+    from {
+        transform: scale(0);
+    }
+
+    60% {
+        transform: scale(1.35);
+    }
+}
+
+@keyframes whatsapp-ping {
+    from {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(2.1);
+    }
 }

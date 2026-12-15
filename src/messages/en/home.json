@@ -1,234 +1,190 @@
 {
   "Home": {
     "hero": {
-      "eyebrow": "Career guidance and professional development",
-      "title": "Build your career with",
-      "highlightedTitle": "clearer direction and stronger preparation.",
-      "description": "WaliGran provides career guidance and professional development support for students, graduates, and professionals in Saudi Arabia, covering career planning, CVs, LinkedIn, interviews, job applications, and career readiness.",
-      "primaryAction": "Book a Consultation",
-      "secondaryAction": "Explore Solutions",
-      "trust": {
-        "bilingual": "Arabic and English support",
-        "personalized": "Personalized career guidance",
-        "practical": "Practical, market-focused solutions"
+      "eyebrow": "Career services in Saudi Arabia",
+      "title": "We find the right jobs and apply for you.",
+      "description": "You approve each job, and we tailor your CV and submit the application on your behalf. We also write your CV and cover letter, optimise your LinkedIn, review your GitHub and portfolio, and plan your job search.",
+      "guidance": "Students and recent graduates also get one-to-one career consultations, a career roadmap, course guidance, and graduation project support. Recent graduates can practise with mock interviews.",
+      "primaryAction": "Book a consultation",
+      "whatsappAction": "Ask on WhatsApp",
+      "secondaryAction": "See all services",
+      "whatsappMessage": "Hello Tutor Wali, I would like to ask about your services.",
+      "fact": "Led by software engineer Tutor Wali, in Arabic and English.",
+      "steps": {
+        "cv": {
+          "label": "CV",
+          "description": "A clear CV, then a version tailored to each job.",
+          "action": "CV writing"
+        },
+        "linkedin": {
+          "label": "LinkedIn",
+          "description": "A headline, About section, and experience that match the job you want.",
+          "action": "LinkedIn optimisation"
+        },
+        "apply": {
+          "label": "Apply",
+          "description": "We submit applications on your behalf and keep a record of each one.",
+          "action": "Job applications"
+        },
+        "interview": {
+          "label": "Interview",
+          "description": "Recent graduates practise in a one-to-one mock interview.",
+          "action": "Mock interviews"
+        }
       },
-      "visual": {
-        "greeting": "Not sure what’s next? That’s why we’re here.",
-        "cv": "CV",
-        "skills": "Skills",
-        "interview": "Interview",
-        "career": "Career",
-        "job": "Your next opportunity"
+      "scene": {
+        "group": "Steps from CV to interview",
+        "play": "Play animation",
+        "pause": "Pause animation"
       },
-      "clock": {
-        "careerConsultation": "Career Consultation",
-        "coverLetter": "Cover Letter Writing",
-        "careerRoadmap": "Career Roadmap",
-        "cvWriting": "CV Writing",
-        "graduationProject": "Graduation / Senior Project",
-        "linkedin": "LinkedIn Optimization",
-        "jobSearch": "Job & Internship Search",
-        "applicationSupport": "Application Support",
-        "careerMatch": "Career Match",
-        "skills": "Skills Gap Analysis",
-        "interview": "Interview Preparation"
-      },
-      "headlines": {
-        "first": "Build your career with clearer direction and stronger preparation.",
-        "second": "Turn your skills and experience into stronger career opportunities.",
-        "third": "Move from career uncertainty to a practical next step."
+      "ar": {
+        "open": "See it in your room",
+        "title": "Your job search in AR",
+        "help": "Tap the button, then move your phone slowly over a table or the floor.",
+        "launch": "Place it in my room",
+        "unsupported": "This phone or browser does not support AR. You can still turn the model with your finger.",
+        "loading": "Loading the 3D model.",
+        "error": "The 3D model could not be loaded. Check your connection and try again.",
+        "close": "Close",
+        "modelAlt": "A paper plane climbing four steps: a CV, an online profile, an application envelope, and interview speech bubbles"
       }
     },
-    "stats": {
-      "title": "Career development built on practical guidance",
-      "description": "WaliGran combines structured guidance, bilingual support, and practical resources to help individuals make stronger career decisions.",
-      "items": {
-        "guidance": {
-          "value": "1:1",
-          "label": "Personalized guidance"
+    "needs": {
+      "title": "What can we do for you?",
+      "description": "Pick one service, or combine them.",
+      "groups": {
+        "applications": {
+          "audience": "For graduates, job seekers, and professionals",
+          "title": "We apply for jobs on your behalf",
+          "description": "We find roles that fit your background, tailor your CV to each one, and submit the application once you approve. You get a record of everything we sent.",
+          "action": "See how it works",
+          "links": {
+            "search": "Plan your own job search"
+          }
         },
-        "bilingual": {
-          "value": "2",
-          "label": "Supported languages"
+        "profile": {
+          "audience": "For graduates, job seekers, and professionals",
+          "title": "LinkedIn that shows your real value",
+          "description": "We rewrite your headline, About section, experience, and skills around the job you want. No account yet? We set one up with you.",
+          "action": "LinkedIn optimisation",
+          "links": {
+            "cv": "CV writing",
+            "coverLetter": "Cover letter",
+            "portfolio": "GitHub and portfolio review"
+          }
         },
-        "resources": {
-          "value": "20+",
-          "label": "Career resources"
+        "direction": {
+          "audience": "For current students and recent graduates",
+          "title": "One-to-one consultation and course guidance",
+          "description": "Talk through your options with a real person, then choose the courses and skills that lead to the job you want.",
+          "action": "Career consultation",
+          "links": {
+            "courses": "Course guidance",
+            "roadmap": "Career roadmap",
+            "match": "Career match tool",
+            "skills": "Skills gap tool"
+          }
         },
-        "support": {
-          "value": "24/7",
-          "label": "Platform availability"
+        "firstJob": {
+          "audience": "For recent graduates",
+          "title": "Mock interviews before the real one",
+          "description": "Practise HR and role-related questions one to one, and leave knowing exactly what to improve.",
+          "action": "Mock interviews",
+          "links": {
+            "project": "Still studying? Graduation project guidance"
+          }
         }
       }
-    },
-    "audience": {
-      "eyebrow": "Who we support",
-      "title": "Career support for every important stage",
-      "description": "Whether you are entering the job market or preparing for your next professional move, WaliGran provides structured support for your current stage.",
-      "items": {
-        "students": {
-          "label": "Students",
-          "title": "Prepare before graduation",
-          "description": "Build your professional profile, understand career options, and prepare for internships, cooperative training, and your first job."
-        },
-        "graduates": {
-          "label": "Graduates",
-          "title": "Enter the market with confidence",
-          "description": "Present your qualifications effectively, improve your applications, and develop a clearer strategy for securing suitable opportunities."
-        },
-        "professionals": {
-          "label": "Professionals",
-          "title": "Move forward strategically",
-          "description": "Strengthen your professional brand, prepare for career transitions, and make deliberate decisions about your next stage."
-        }
-      }
-    },
-    "solutions": {
-      "eyebrow": "Career solutions",
-      "title": "More than isolated career services",
-      "description": "Our solutions work together to strengthen how you understand, present, and develop your professional value.",
-      "viewAction": "View solution",
-      "allAction": "Explore all solutions"
     },
     "process": {
-      "eyebrow": "How WaliGran works",
-      "title": "A structured path toward career readiness",
-      "description": "Career progress becomes clearer when it is approached through deliberate stages rather than disconnected actions.",
+      "title": "How it works",
       "steps": {
-        "discover": {
-          "title": "Discover",
-          "description": "Understand your strengths, objectives, current position, and the opportunities most relevant to you."
+        "share": {
+          "title": "Tell us your goal",
+          "description": "Send your CV or LinkedIn link and the kind of job you want, through the form or WhatsApp."
         },
-        "prepare": {
-          "title": "Prepare",
-          "description": "Develop the professional materials, skills, positioning, and confidence required to compete effectively."
+        "plan": {
+          "title": "Agree on a plan",
+          "description": "You get a clear scope and price before any work starts."
         },
-        "grow": {
-          "title": "Grow",
-          "description": "Continue improving your professional value as your experience, goals, and market conditions evolve."
+        "work": {
+          "title": "We get to work",
+          "description": "We write, improve, and apply. You approve each job before we submit."
         }
       }
     },
-    "platform": {
-      "eyebrow": "Explore the platform",
-      "title": "Make better career decisions with connected information",
-      "description": "Explore connected information about career paths, universities, companies, industries, career resources, and professional development in Saudi Arabia.",
-      "items": {
-        "careerPaths": {
-          "title": "Career Paths",
-          "description": "Understand roles, progression opportunities, skills, and potential directions across different professions."
+    "sample": {
+      "title": "What a stronger CV looks like",
+      "description": "The same person and the same job, described better. Drag the handle to compare.",
+      "disclaimer": "An illustrative example, not a real client.",
+      "sliderLabel": "Compare the CV before and after",
+      "before": "Before",
+      "after": "After",
+      "name": "Sara M.",
+      "labels": {
+        "summary": "Summary",
+        "experience": "Experience",
+        "skills": "Skills"
+      },
+      "beforeCv": {
+        "role": "Accountant",
+        "summary": "Hard-working accountant looking for a new challenge in a good company.",
+        "experience": "Responsible for monthly reports and other accounting tasks.",
+        "skills": "Computer, teamwork, accounting"
+      },
+      "afterCv": {
+        "role": "Senior accountant, retail",
+        "summary": "Accountant with five years in retail, focused on month-end closing and VAT reporting.",
+        "experience": "Cut month-end closing from nine days to five by automating bank reconciliation for 12 branches.",
+        "skills": "SAP, Excel, VAT returns, IFRS"
+      },
+      "notes": {
+        "target": {
+          "title": "A clear target",
+          "description": "The reader knows the role in one line."
         },
-        "universities": {
-          "title": "Universities",
-          "description": "Explore universities in Saudi Arabia, major program areas, developed skills, and career paths for students and graduates."
+        "evidence": {
+          "title": "Evidence, not duties",
+          "description": "The result is there in numbers, not just the task."
         },
-        "companies": {
-          "title": "Companies",
-          "description": "Explore major employers in Saudi Arabia, their industries, work environments, valued skills, and career areas."
-        },
-        "resources": {
-          "title": "Career Resources",
-          "description": "Access practical guidance designed to improve career preparation and professional decision-making."
+        "skills": {
+          "title": "Specific skills",
+          "description": "Named tools match the words in job descriptions."
         }
       },
-      "exploreAction": "Explore"
+      "action": "Improve my CV"
     },
-    "trust": {
-      "eyebrow": "Why WaliGran",
-      "title": "Professional guidance designed for long-term growth",
-      "description": "Everything on WaliGran is designed to provide structured, practical, and reliable career support.",
+    "about": {
+      "title": "You work with Tutor Wali",
+      "description": "Tutor Wali is a software engineer who has spent more than four years supporting over 500 students in Saudi Arabia. Wali Gran brings that same one-to-one care to job applications, LinkedIn profiles, CVs, and career decisions, for graduates and working professionals too.",
+      "promise": "No guaranteed jobs or interviews. Just careful applications, honest feedback, and a plan you can follow.",
+      "action": "Read the full story"
+    },
+    "resources": {
+      "title": "Start with a guide",
+      "description": "Practical reading you can use today.",
+      "readTime": "{minutes} min read",
+      "actions": {
+        "read": "Read guide",
+        "viewAll": "All guides"
+      }
+    },
+    "explore": {
+      "title": "Explore by",
       "items": {
-        "guidance": {
-          "title": "Personalized Guidance",
-          "description": "Recommendations tailored to each individual's career stage and goals."
-        },
-        "quality": {
-          "title": "High-quality Resources",
-          "description": "Practical tools focused on real career preparation rather than generic advice."
-        },
-        "bilingual": {
-          "title": "Arabic & English",
-          "description": "A fully bilingual experience without sacrificing usability or accessibility."
-        },
-        "practical": {
-          "title": "Practical First",
-          "description": "Designed to help users take meaningful actions rather than simply consume information."
-        }
+        "careerPaths": "Career paths",
+        "universities": "Universities",
+        "companies": "Companies",
+        "industries": "Industries",
+        "cities": "Cities",
+        "tools": "Career tools"
       }
     },
     "finalCta": {
-      "title": "Your career should not be left to chance.",
-      "description": "Take a structured first step toward a stronger professional identity, clearer direction, and better preparation.",
-      "primaryAction": "Book Your Consultation",
-      "secondaryAction": "Explore Career Paths"
-    },
-    "featuredPaths": {
-      "eyebrow": "Featured career paths",
-      "title": "Explore professional directions with stronger clarity",
-      "description": "Review selected career paths, their core skills, and their general market relevance before exploring each path in greater detail.",
-      "labels": {
-        "demand": "Market outlook",
-        "skills": "Core skills"
-      },
-      "actions": {
-        "view": "Explore career path",
-        "viewAll": "View all career paths"
-      },
-      "demand": {
-        "strong": "Strong demand",
-        "growing": "Growing demand",
-        "high": "High demand"
-      }
-    },
-    "resources": {
-      "eyebrow": "Career resources",
-      "title": "Learn continuously with practical resources",
-      "description": "Explore structured guides and articles designed to improve career preparation, professional positioning, and decision-making.",
-      "readTime": "{minutes} min read",
-      "actions": {
-        "read": "Read resource",
-        "viewAll": "Browse all resources"
-      }
-    },
-    "testimonials": {
-      "eyebrow": "Success stories",
-      "title": "Real progress through structured career support",
-      "description": "See how practical guidance and focused preparation can help people move forward with greater confidence.",
-      "ratingLabel": "Rated five out of five stars",
-      "items": {
-        "graduate": {
-          "quote": "WaliGran helped me understand which roles matched my abilities and showed me how to prepare for them in a clear sequence.",
-          "name": "Amina",
-          "role": "Recent graduate",
-          "result": "Secured her first professional interview"
-        },
-        "professional": {
-          "quote": "The resume and interview guidance helped me present my experience more clearly and approach applications with a better strategy.",
-          "name": "Omar",
-          "role": "Operations professional",
-          "result": "Moved into a higher-responsibility role"
-        },
-        "careerChanger": {
-          "quote": "I was uncertain about changing fields, but the career-path guidance helped me identify realistic options and the skills I needed.",
-          "name": "Sara",
-          "role": "Career transition learner",
-          "result": "Started a structured technology pathway"
-        }
-      },
-      "metrics": {
-        "interviews": {
-          "value": "3x",
-          "label": "Stronger interview readiness"
-        },
-        "learners": {
-          "value": "500+",
-          "label": "Learners supported"
-        },
-        "confidence": {
-          "value": "92%",
-          "label": "Reported greater career clarity"
-        }
-      }
+      "title": "Not sure where to start?",
+      "description": "Send a short message about your situation and we will suggest the right next step.",
+      "primaryAction": "Book a consultation",
+      "secondaryAction": "View pricing"
     },
     "newsletter": {
       "eyebrow": "Career insights",
@@ -242,59 +198,12 @@
       },
       "success": {
         "title": "You are subscribed",
-        "description": "Your email has been added successfully. You will receive future WaliGran career updates."
+        "description": "Your email has been added successfully. You will receive future Wali Gran career updates."
       },
       "validation": {
         "invalidEmail": "Enter a valid email address."
       },
       "privacy": "You can unsubscribe at any time. We do not share your email address."
-    },
-    "quickLinks": {
-      "eyebrow": "Quick access",
-      "title": "What do you need help with?",
-      "description": "Go directly to the service or tool that matches your current career goal.",
-      "items": {
-        "consultation": {
-          "title": "Career Consultation",
-          "description": "Get focused guidance for your career decisions and next steps."
-        },
-        "cvWriting": {
-          "title": "CV Writing",
-          "description": "Build a clear, professional, and job-focused CV."
-        },
-        "coverLetter": {
-          "title": "Cover Letter Writing",
-          "description": "Create a tailored cover letter for a specific opportunity."
-        },
-        "linkedinOptimization": {
-          "title": "LinkedIn Optimization",
-          "description": "Improve your profile, positioning, and professional visibility."
-        },
-        "jobInternshipSearch": {
-          "title": "Job & Internship Search",
-          "description": "Find suitable vacancies and internship opportunities."
-        },
-        "applicationSupport": {
-          "title": "Application Support",
-          "description": "Get help preparing and submitting stronger applications."
-        },
-        "skillsGap": {
-          "title": "Skills Gap Assessment",
-          "description": "Identify the skills missing between you and your target role."
-        },
-        "interviewPreparation": {
-          "title": "Interview Preparation",
-          "description": "Prepare structured answers and improve interview confidence."
-        },
-        "careerMatch": {
-          "title": "Career Match",
-          "description": "Explore career options that align with your interests and strengths."
-        },
-        "fypGuidance": {
-          "title": "Graduation / Senior Project Guidance",
-          "description": "Choose an industry-relevant graduation or senior project that can strengthen your skills, portfolio, and career direction."
-        }
-      }
     }
   }
 }

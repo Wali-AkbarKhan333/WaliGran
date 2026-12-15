@@ -131,7 +131,7 @@ export const resources: readonly Resource[] = [
     author: {
       id: "author-waligran-editorial",
       name: {
-        en: "WaliGran Editorial Team",
+        en: "Wali Gran Editorial Team",
         ar: "فريق تحرير واليجران",
       },
       role: {
@@ -140,7 +140,7 @@ export const resources: readonly Resource[] = [
       },
     },
 
-    readingTimeMinutes: 7,
+    readingTimeMinutes: 2,
 
     careerPathIds: [
       "career-software-engineer",
@@ -165,7 +165,7 @@ export const resources: readonly Resource[] = [
 
     seo: {
       title: {
-        en: "How to Write a Professional CV | CV Guide | WaliGran",
+        en: "How to Write a Professional CV | CV Guide | Wali Gran",
         ar: "كيفية كتابة سيرة ذاتية احترافية | دليل شامل | واليجران",
       },
     
@@ -331,7 +331,7 @@ export const resources: readonly Resource[] = [
     author: {
       id: "author-waligran-editorial",
       name: {
-        en: "WaliGran Editorial Team",
+        en: "Wali Gran Editorial Team",
         ar: "فريق تحرير واليجران",
       },
       role: {
@@ -340,7 +340,7 @@ export const resources: readonly Resource[] = [
       },
     },
 
-    readingTimeMinutes: 8,
+    readingTimeMinutes: 2,
 
     careerPathIds: [
       "career-software-engineer",
@@ -365,7 +365,7 @@ export const resources: readonly Resource[] = [
 
     seo: {
       title: {
-        en: "How to Prepare for a Job Interview | WaliGran",
+        en: "How to Prepare for a Job Interview | Wali Gran",
         ar: "كيفية الاستعداد للمقابلة الوظيفية | واليجران",
       },
     
@@ -532,7 +532,7 @@ export const resources: readonly Resource[] = [
     author: {
       id: "author-waligran-editorial",
       name: {
-        en: "WaliGran Editorial Team",
+        en: "Wali Gran Editorial Team",
         ar: "فريق تحرير واليجران",
       },
       role: {
@@ -541,7 +541,7 @@ export const resources: readonly Resource[] = [
       },
     },
 
-    readingTimeMinutes: 6,
+    readingTimeMinutes: 2,
 
     careerPathIds: [
       "career-software-engineer",
@@ -566,7 +566,7 @@ export const resources: readonly Resource[] = [
 
     seo: {
       title: {
-        en: "How to Improve Your LinkedIn Profile | WaliGran",
+        en: "How to Improve Your LinkedIn Profile | Wali Gran",
         ar: "كيفية تحسين ملف لينكدإن المهني | واليجران",
       },
     

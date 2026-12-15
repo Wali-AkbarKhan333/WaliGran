@@ -202,7 +202,7 @@ export const cities: readonly City[] = [
 
     seo: {
       title: {
-        en: "Career Opportunities in Riyadh | WaliGran",
+        en: "Career Opportunities in Riyadh | Wali Gran",
         ar: "الفرص المهنية في الرياض | واليجران",
       },
     
@@ -437,7 +437,7 @@ export const cities: readonly City[] = [
 
     seo: {
       title: {
-        en: "Career Opportunities in Jeddah | WaliGran",
+        en: "Career Opportunities in Jeddah | Wali Gran",
         ar: "الفرص المهنية في جدة | واليجران",
       },
     
@@ -675,7 +675,7 @@ export const cities: readonly City[] = [
 
     seo: {
       title: {
-        en: "Career Opportunities in Dammam & Eastern Province | WaliGran",
+        en: "Career Opportunities in Dammam & Eastern Province | Wali Gran",
         ar: "الفرص المهنية في الدمام والمنطقة الشرقية | واليجران",
       },
     

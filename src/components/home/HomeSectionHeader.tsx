@@ -25,7 +25,7 @@ export function HomeSectionHeader({
   return (
     <div
       className={cn(
-        "max-w-3xl",
+        "rise max-w-3xl",
         isCentered && "mx-auto text-center",
         className
       )}

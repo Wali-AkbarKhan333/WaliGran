@@ -62,7 +62,7 @@ export async function generateMetadata({
       description: t("description"),
 
       url: pageUrl,
-      siteName: "WaliGran",
+      siteName: "Wali Gran",
 
       locale:
         currentLocale === "ar"
@@ -81,7 +81,7 @@ export async function generateMetadata({
           width: 1200,
           height: 630,
           alt:
-            "WaliGran - Your Career. Our Guidance.",
+            "Wali Gran - Your Career. Our Guidance.",
         },
       ],
     },

@@ -10,7 +10,7 @@ interface PageMetadataOptions {
   type?: "website" | "article";
 }
 
-const SITE_NAME = "WaliGran";
+const SITE_NAME = "Wali Gran";
 
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -81,7 +81,7 @@ export function createPageMetadata({
           width: 1200,
           height: 630,
           alt:
-            "WaliGran - Your Career. Our Guidance.",
+            "Wali Gran - Your Career. Our Guidance.",
         },
       ],
     },

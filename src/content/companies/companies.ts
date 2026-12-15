@@ -234,7 +234,7 @@ export const companies: readonly Company[] = [
 
     seo: {
       title: {
-        en: "Saudi Aramco Careers & Career Guide | WaliGran",
+        en: "Saudi Aramco Careers & Career Guide | Wali Gran",
         ar: "دليل المسارات المهنية في أرامكو السعودية | واليجران",
       },
     
@@ -505,7 +505,7 @@ export const companies: readonly Company[] = [
 
     seo: {
       title: {
-        en: "stc Careers & Career Guide | WaliGran",
+        en: "stc Careers & Career Guide | Wali Gran",
         ar: "دليل المسارات المهنية في stc | واليجران",
       },
     
@@ -777,7 +777,7 @@ export const companies: readonly Company[] = [
 
     seo: {
       title: {
-        en: "SABIC Careers & Career Guide | WaliGran",
+        en: "SABIC Careers & Career Guide | Wali Gran",
         ar: "دليل المسارات المهنية في سابك | واليجران",
       },
     

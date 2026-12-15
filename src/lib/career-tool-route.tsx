@@ -117,7 +117,7 @@ export async function createCareerToolMetadata({
 
       url: pageUrl,
 
-      siteName: "WaliGran",
+      siteName: "Wali Gran",
 
       locale:
         currentLocale === "ar"
@@ -136,7 +136,7 @@ export async function createCareerToolMetadata({
           width: 1200,
           height: 630,
           alt:
-            "WaliGran - Your Career. Our Guidance.",
+            "Wali Gran - Your Career. Our Guidance.",
         },
       ],
     },
@@ -282,7 +282,7 @@ export async function renderCareerToolPage({
 
     publisher: {
       "@type": "Organization",
-      name: "WaliGran",
+      name: "Wali Gran",
       url: siteUrl,
     },
   };

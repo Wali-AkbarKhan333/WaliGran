@@ -63,7 +63,7 @@ export async function notifyNewLead(
         to: emailTo,
         from:
           process.env.LEAD_NOTIFY_EMAIL_FROM ||
-          "WaliGran <onboarding@resend.dev>",
+          "Wali Gran <onboarding@resend.dev>",
         replyTo: lead.email,
         subject,
         text,

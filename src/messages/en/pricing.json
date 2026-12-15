@@ -1,8 +1,8 @@
 ﻿{
   "PricingPage": {
     "metadata": {
-      "title": "Career Services Pricing in Saudi Arabia | WaliGran",
-      "description": "View WaliGran pricing for career consultation, CV writing, LinkedIn optimization, job search support, interview preparation, project guidance, and career tools in Saudi Arabia."
+      "title": "Career Services Pricing in Saudi Arabia | Wali Gran",
+      "description": "View Wali Gran pricing for career consultation, CV writing, LinkedIn optimization, job search support, interview preparation, project guidance, and career tools in Saudi Arabia."
     },
     
     "eyebrow": "Career services pricing",
@@ -36,7 +36,7 @@
       },
       "freeTools": {
         "eyebrow": "Career Tools",
-        "title": "Explore WaliGran career tools",
+        "title": "Explore Wali Gran career tools",
         "description": "Use available career tools to explore career options, review your CV, identify skills gaps, and prepare for applications and interviews without a service fee."
       }
     },
@@ -44,7 +44,7 @@
     "services": {
       "careerConsultation": {
         "title": "Career Consultation & Guidance",
-        "description": "One-to-one guidance for clarifying your direction, evaluating options, and planning practical next steps."
+        "description": "One-to-one guidance for current students and recent graduates: clarifying your direction, evaluating options, and planning practical next steps."
       },
       "careerRoadmap": {
         "title": "Career Roadmap",
@@ -52,7 +52,7 @@
       },
       "courseSelection": {
         "title": "Course Selection & Career Alignment",
-        "description": "Choose courses and learning paths that support your target role and long-term career goals."
+        "description": "One-to-one guidance for current students and recent graduates on the courses and learning paths that support their target role."
       },
 
       "cvWriting": {
@@ -94,7 +94,7 @@
       },
       "mockInterview": {
         "title": "Mock Interview Session",
-        "description": "One-to-one interview preparation covering HR questions, role-related questions, feedback, and improvement guidance."
+        "description": "For recent graduates: one-to-one interview practice covering HR questions, role-related questions, feedback, and improvement guidance."
       },
 
       "fypDirection": {
@@ -113,7 +113,7 @@
 
       "careerAdvisor": {
         "title": "Career Advisor",
-        "description": "Get structured career guidance using the WaliGran career advisor tool."
+        "description": "Get structured career guidance using the Wali Gran career advisor tool."
       },
       "careerMatch": {
         "title": "Career Match",

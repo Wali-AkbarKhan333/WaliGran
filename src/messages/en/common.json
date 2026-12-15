@@ -1,5 +1,5 @@
 {"Navigation": {
-  "homeLabel": "WaliGran homepage",
+  "homeLabel": "Wali Gran homepage",
 
   "groups": {
     "explore": "Explore",
@@ -34,13 +34,13 @@
 
     "resources": "Resources",
     "consultation": "Book a Consultation",
-    "about": "About WaliGran",
+    "about": "About Wali Gran",
     "contact": "Contact Us",
     "fypGuidance": "Graduation / Senior Project Guidance",
     "linkedinOptimization": "LinkedIn Profile Optimization",
     "pricing": "Pricing",
     "jobInternshipSearch": "Job & Internship Search",
-    "jobApplicationSupport": "Job Application Support",
+    "jobApplicationSupport": "We Apply for Jobs for You",
     "careerRoadmap": "Career Roadmap",
 
     "courseSelection": "Course Selection & Career Alignment",
@@ -58,7 +58,7 @@
   "mobileNavigation": "Mobile navigation"
 },
   "Footer": {
-    "homeLabel": "WaliGran homepage",
+    "homeLabel": "Wali Gran homepage",
     "description": "A bilingual career platform in Saudi Arabia for career guidance, professional development, career paths, universities, companies, tools, and practical resources.",
     "changeLanguage": "Change language",
     "footerNavigationLabel": "Footer navigation",
@@ -78,19 +78,19 @@
       "universities": "Universities",
       "cities": "Cities",
       "industries": "Industries",
-      "about": "About WaliGran",
+      "about": "About Wali Gran",
       "contact": "Contact",
       "accessibility": "Accessibility",
       "privacy": "Privacy Policy",
       "terms": "Terms of Use"
     },
-    "copyright": "© {year} WaliGran. All rights reserved.",
+    "copyright": "© {year} Wali Gran. All rights reserved.",
     "tagline": "Build a clearer professional future."
   },
   "Metadata": {
     "home": {
-      "title": "Career Guidance in Saudi Arabia | WaliGran",
-      "description": "Get career guidance in Saudi Arabia for students, graduates, and professionals, including career planning, CV writing, LinkedIn, interviews, and job application support."
+      "title": "Job Application, LinkedIn & CV Services in Saudi Arabia | Wali Gran",
+      "description": "We find suitable jobs in Saudi Arabia and apply on your behalf. LinkedIn optimisation and CV writing for professionals, plus one-to-one guidance for students and graduates."
     }
   },
   "Errors": {
@@ -109,8 +109,8 @@
     }
   },
   "WhatsApp": {
-    "label": "Contact WaliGran on WhatsApp",
+    "label": "Contact Wali Gran on WhatsApp",
     "expandedText": "Chat with us on WhatsApp",
-    "message": "Hello WaliGran, I would like to ask about your career services."
+    "message": "Hello Wali Gran, I would like to ask about your career services."
   }
 }

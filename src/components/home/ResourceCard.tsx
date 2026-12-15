@@ -84,20 +84,20 @@ export function ResourceCard({
           variant="ghost"
           size="sm"
           className="group/action"
+          trailingIcon={
+            <ArrowRight
+              focusable="false"
+              className={cn(
+                "h-4 w-4 transition-transform",
+                "motion-reduce:transition-none",
+                "group-hover/action:translate-x-1",
+                "rtl:rotate-180",
+                "rtl:group-hover/action:-translate-x-1"
+              )}
+            />
+          }
         >
           {action}
-
-          <ArrowRight
-  aria-hidden="true"
-  focusable="false"
-  className={cn(
-    "h-4 w-4 transition-transform",
-    "motion-reduce:transition-none",
-    "group-hover/action:translate-x-1",
-    "rtl:rotate-180",
-    "rtl:group-hover/action:-translate-x-1"
-  )}
-/>
         </ButtonLink>
       </CardFooter>
     </Card>

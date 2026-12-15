@@ -201,7 +201,7 @@ export const industries: readonly Industry[] = [
 
     seo: {
       title: {
-        en: "Technology Careers in Saudi Arabia | WaliGran",
+        en: "Technology Careers in Saudi Arabia | Wali Gran",
         ar: "المسارات المهنية في قطاع التقنية بالسعودية | واليجران",
       },
     
@@ -435,7 +435,7 @@ export const industries: readonly Industry[] = [
 
     seo: {
       title: {
-        en: "Energy Careers in Saudi Arabia | WaliGran",
+        en: "Energy Careers in Saudi Arabia | Wali Gran",
         ar: "المسارات المهنية في قطاع الطاقة بالسعودية | واليجران",
       },
     
@@ -672,7 +672,7 @@ export const industries: readonly Industry[] = [
 
     seo: {
       title: {
-        en: "Finance Careers in Saudi Arabia | WaliGran",
+        en: "Finance Careers in Saudi Arabia | Wali Gran",
         ar: "المسارات المهنية في القطاع المالي بالسعودية | واليجران",
       },
     

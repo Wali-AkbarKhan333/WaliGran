@@ -70,7 +70,7 @@ export const messages = {
         ...arCommon,
         ...arHome,
         ...arPages,
-        ...enForms,
+        ...arForms,
         ...arCareerPaths,
         ...arSolutions,
         ...arResources,

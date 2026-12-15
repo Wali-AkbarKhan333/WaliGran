@@ -115,7 +115,7 @@ export async function generateMetadata({
     
       url: pageUrl,
     
-      siteName: "WaliGran",
+      siteName: "Wali Gran",
     
       locale:
         currentLocale === "ar"
@@ -134,7 +134,7 @@ export async function generateMetadata({
           width: 1200,
           height: 630,
           alt:
-            "WaliGran - Your Career. Our Guidance.",
+            "Wali Gran - Your Career. Our Guidance.",
         },
       ],
     
@@ -241,7 +241,7 @@ export default async function CityRoute({
 
     publisher: {
       "@type": "Organization",
-      name: "WaliGran",
+      name: "Wali Gran",
       url: siteUrl,
     },
   };

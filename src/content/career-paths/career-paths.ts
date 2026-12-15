@@ -241,7 +241,7 @@ export const careerPaths: readonly CareerPath[] = [
 
     seo: {
       title: {
-        en: "Software Engineer Career Path in Saudi Arabia | WaliGran",
+        en: "Software Engineer Career Path in Saudi Arabia | Wali Gran",
         ar: "المسار المهني لمهندس البرمجيات في السعودية | واليجران",
       },
       description: {
@@ -493,7 +493,7 @@ export const careerPaths: readonly CareerPath[] = [
 
     seo: {
       title: {
-        en: "Data Analyst Career Path in Saudi Arabia | WaliGran",
+        en: "Data Analyst Career Path in Saudi Arabia | Wali Gran",
         ar: "المسار المهني لمحلل البيانات في السعودية | واليجران",
       },
       description: {
@@ -723,7 +723,7 @@ export const careerPaths: readonly CareerPath[] = [
 
     seo: {
       title: {
-        en: "Cybersecurity Specialist Career in Saudi Arabia | WaliGran",
+        en: "Cybersecurity Specialist Career in Saudi Arabia | Wali Gran",
         ar: "المسار المهني لأخصائي الأمن السيبراني في السعودية | واليجران",
       },
       description: {
